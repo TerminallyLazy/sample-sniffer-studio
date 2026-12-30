@@ -1,0 +1,104 @@
+/* The long transports and the excerpt player share the same clock. */
+#case .labScope { min-width:0 }
+#case .labSignal {
+ position:relative; isolation:isolate; padding:1.04cqw 1.12cqw;
+ border-radius:.68cqw; border:1px solid #242422;
+ background:linear-gradient(134deg,#202323,#111516 43%,#171b1a 83%,#1d201f);
+ box-shadow:0 -1px 1px #363736,0 2px 1px #fff9,inset 0 3px 7px #000,inset 1px 0 1px #000b,inset 0 -1px 1px #000b;
+}
+.labSignal:after {
+ content:""; position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
+ background:linear-gradient(162deg,#fff1,transparent 28%,transparent 80%,#ffffff08);
+ box-shadow:inset 0 1px #ffffff13;
+}
+#case .labSignal>div {font-size:clamp(11px,1.05cqw,16px)}
+#case .labSignal strong {font-weight:500;letter-spacing:-.015em}
+#case .labSignal .cap {height:clamp(25px,2.25cqw,40px)!important; font-size:clamp(11px,1cqw,15px)}
+#case #labPlay {width:clamp(36px,3.2cqw,55px)}
+#case #labPlay[data-on="true"] {filter:brightness(1.12);box-shadow:inset 0 2px 4px #ad370d,0 1px 6px #ff571d6e}
+#labRefClock {color:#ffd08e}
+#labTime {color:#ff985e}
+#labRefClock,#labTime {font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap}
+.labPlayhead {pointer-events:none;box-shadow:0 0 5px #0007}
+.labPlayhead:before {content:"";position:absolute;left:-3px;top:0;border-width:5px 4px 0;border-style:solid;border-color:white transparent transparent}
+#case .labMaster .labWave {height:6.35cqw; margin:.78cqw 0 .37cqw}
+#case .labTestScreen .labWave {height:4.3cqw}
+#case .labSignal .labSpec {cursor:default}
+#labSong {cursor:pointer}
+#case .labRange {gap:.62cqw}
+#case .labRange label {display:flex;align-items:center;gap:.36cqw;min-width:0}
+#case .labRange input {box-shadow:inset 1px 2px 3px #0009,0 1px 1px #fff7}
+#case .labRange .cap {white-space:nowrap}
+#case .labLoad {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex}
+#case .labLoad:active {transform:translate(-50%,calc(-50% + 2px))}
+.labLibrary {min-width:0;display:flex;flex-direction:column;gap:.82cqw}
+#case #labRefs {max-height:15cqw;min-height:6.4cqw;padding:2px 0;overscroll-behavior:contain}
+#case #labRefs button {font-size:clamp(11px,.97cqw,14px);min-width:0;white-space:nowrap;padding:.3cqw;border:0;background:none;min-height:22px;width:auto}
+#case #labRefs .labRefDrop {
+ width:100%;height:clamp(74px,8.8cqw,145px);display:flex;justify-content:center;align-items:center;
+ border-radius:.55cqw;border:1px dashed #666866;color:#464745;
+ background:#413f3608;box-shadow:0 1px 1px #fff8,inset 0 2px 5px #0001;
+}
+#case #labRefs .labRefDrop:hover {background:#fffc;border-color:#454644}
+.labRecord {
+ display:grid;align-items:center;column-gap:.51cqw;row-gap:.5cqw;
+ grid-template-columns:auto minmax(0,1fr) auto auto;
+ padding:.75cqw .46cqw .7cqw .65cqw;
+ border-top:1px solid #fff9;border-bottom:1px solid #0003;
+}
+.labRecord[data-chosen=true] {background:#ffffff4d;box-shadow:inset 3px 0 #fa6122}
+#case #labRefs .labRefPlay {
+ grid-row:1/3; grid-column:1; justify-content:center;border:1px solid #3738394f;border-top-color:white;
+ width:clamp(30px,2.6cqw,43px);height:clamp(30px,2.6cqw,43px);
+ background:linear-gradient(153deg,#fafaf7,#dededb);
+}
+#case #labRefs .labRefPlay[data-on=true] {background:linear-gradient(135deg,#ff8b50,#fa5118)}
+#case #labRefs .labRefName {cursor:grab;grid-column:2/4;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:clamp(12px,1.1cqw,16px);font-weight:600;padding:0}
+#case #labRefs .labTest,#case #labRefs .labPromote {grid-column:4;justify-self:end;font-weight:600;letter-spacing:-.025em}
+#case #labRefs .labTest {font:clamp(10px,.91cqw,14px) var(--mono);border-radius:3px;background:#2223;padding-inline:.5cqw;justify-content:center}
+#case #labRefs .labRecord button:not(.labRefPlay):hover {color:#932e03;text-decoration:underline}
+#labRefs time {grid-column:3;grid-row:2;white-space:nowrap;font:clamp(10px,.91cqw,14px) var(--mono);letter-spacing:-.04em}
+#labRefs input[type=range] {
+ appearance:none; min-width:0;width:100%;margin:0;height:18px;padding:0;border:0;background:none;cursor:pointer;
+ grid-column:2;grid-row:2;accent-color:#f45c23;
+}
+#labRefs input[type=range]::-webkit-slider-runnable-track {height:4px;background:#484948;border-radius:3px;box-shadow:inset 0 1px 2px #161617,0 1px #fffe}
+#labRefs input[type=range]::-webkit-slider-thumb {appearance:none;height:14px;width:10px;border:1px solid #903910;margin-top:-5px;border-radius:3px;background:linear-gradient(#ff994d,#fa5118);box-shadow:0 1px 2px #0007,inset 0 1px #ffcb99}
+#labFit:empty {display:none}
+#case .labTitle .refBtns {gap:.55cqw}
+#case .labGrid .cap, #case .labRange label,#case .labRange input,#labLog,#bandValues {font-size:clamp(11px,1.02cqw,16px)}
+#case .labTitle b {font-size:clamp(14px,1.37cqw,20px)}
+#case #labLog {min-height:6.1cqw}
+@media(min-width:821px) and (max-width:1080px), (min-width:821px) and (max-height:740px) {
+ #case .labRange .cap {padding-inline:.67cqw}
+ #case .labGrid .cap {height:max(26px,2.55cqw)}
+ #case .labRange label {flex-direction:column;align-items:flex-start}
+ #case .labRange input {width:8.35cqw}
+}
+@media(max-width:820px){
+ #case .labMaster .labWave {height:clamp(64px,14cqw,105px);margin-block:9px}
+ #case .labTestScreen .labWave {height:clamp(48px,10cqw,90px);margin-block:7px}
+ #case .labSignal {padding:12px;border-radius:6px}
+ #case .labSignal>div,#case .labRange label,#case .labRange input {font-size:12px}
+ #case .labRange {overflow:visible;flex-wrap:wrap;gap:8px}
+ #case .labSelection label {align-items:flex-start}
+ #case .labRange input {width:74px;padding:6px}
+ #case .labRange .cap {height:31px}
+ #case .labTitle .refBtns {gap:7px}
+ #case #labRefs {max-height:220px}
+ #case .labLibrary {gap:10px}
+ .labRecord {column-gap:10px;row-gap:4px;padding:9px}
+ #case #labLog {min-height:80px}
+ #case [data-gear=changeSong] {white-space:nowrap}
+ #case [data-gear=changeSong],#case .labGrid .cap {padding-inline:1.1cqw}
+}
+@media(max-width:420px){
+ #case .labRange .cap {padding-inline:1.24cqw;min-width:26px;font-size:10px}
+ #case .labPlayer strong {font-size:12px}
+ #labTime,#labRefClock {font-size:10px}
+ #case .labRange {gap:6px}
+ #case .labPlayer {gap:8px}
+ #case .labPlayer .cap {min-width:29px}
+ #case [data-gear=changeSong] {padding-inline:3px}
+ .labRecord {column-gap:7px}
+}

@@ -1,0 +1,167 @@
+/* Set the scopes into graphite. Keep the audio channels colour-coded
+   throughout the editor, overview, zoom window and transport. */
+:root{
+ --plateEdge:inset 0 1.5px 1px #ffffff42,inset 1px 0 #ffffff13,inset -1px -1px #0005,
+    0 2px #232321,0 3px #0a0b0b,0 7px 8px #0006,0 19px 33px #0005;
+ --pilot:var(--keyGlass);
+ --glassWell:linear-gradient(161deg,#ffffff08,transparent 23%,#ffffff03 56%,transparent 56.2%),linear-gradient(113deg,#101517,#0b0f10 68%,#101112);
+ --alloy:var(--grain),linear-gradient(142deg,#eeeae2,#c8c4b8 69%,#d0cdc4 96%);
+}
+#motionDesk,#runPanel{
+ color:var(--silver);background:var(--shell);border-color:#0b0c0c;box-shadow:var(--plateEdge);backdrop-filter:none
+}
+#motionDesk.wide{box-shadow:var(--plateEdge),0 0 0 101vmax #090907cd}
+#motionDesk #motionHandle>svg,#motionDesk button,#mapBar #evidenceCount{color:var(--fog)}
+#motionDesk #motionHandle #motionTitle{color:#f7f3ed;text-shadow:0 1px 2px #000a}
+#motionDesk :is(#motionHelp,#motionClose,#motionExpand):enabled:hover{background:#ffffff0f;color:#fff}
+#motionDesk #motionRecord{
+ background:linear-gradient(#131513,#1c1c1b);border:1px solid #0c0b0a;color:var(--filament);
+ box-shadow:inset 0 2px 4px #0008,0 1px #ffffff24
+}
+#motionDesk .motionTransport button:not(#motionPrev,#motionNext),
+#motionDesk #mapSummary button,#motionDesk #mapInspector button,#motionDesk #motionAll,
+#motionDesk #mapZoom #mapFit,#mapBar .mapWatch,#mapBar #runApply,#runStrip #runStop,
+#motionDesk #motionFollow,#runStrip #runFollow{
+ background:var(--enamel);border:1px solid #10100f;box-shadow:var(--panelKey);color:#e5e2dc;
+ font-weight:550;text-shadow:0 1px 1px #0c0b0b;
+}
+#motionDesk #mapZoom #mapFit{color:#ffe1bb}
+#motionDesk #mapInspect svg,#motionDesk #motionAll svg,#mapBar .mapWatch svg{color:var(--filament)}
+#motionDesk .motionTransport #motionSource{color:#acf9dc}
+#motionDesk .motionTransport #motionTarget{color:#b0dbff}
+#motionDesk .motionTransport button.sounding{background:var(--smoked),#132322;box-shadow:inset 0 2px 3px #000!important}
+#motionDesk :is(.motionTransport,#mapInspector,#mapSummary) button:enabled:hover,
+#motionDesk :is(#motionFollow,#motionAll):enabled:hover,#mapBar .mapWatch:hover{filter:brightness(1.17)}
+:is(#motionDesk,#mapBar) #traceViews,#listenMode{
+ color:var(--fog);background:#0e0f0f;box-shadow:0 1px #fff3,0 -1px #080808,inset 0 1px 4px #000;border-color:#111211
+}
+:is(#motionDesk,#mapBar) #traceViews button{
+ color:#cecbc4;background:linear-gradient(#363735,#2c2c2a);
+ box-shadow:inset 0 1px #ffffff29,inset 0 -1px #0004
+}
+:is(#motionDesk,#mapBar) #traceViews button:hover:enabled{color:#fff;background:#434440}
+:is(#motionDesk,#mapBar) #traceViews button[aria-pressed=true],
+#motionDesk #motionFollow[aria-pressed=true],#runStrip #runFollow[aria-pressed=true],
+#motionDesk #mapSummary #mapList[aria-pressed=true],#listenMode button[aria-pressed=true]{
+ background:var(--pilot);box-shadow:inset 0 1px 4px #000,inset 0 0 0 1px #ffc78e3b;
+ color:#ffdab0;text-shadow:var(--digitBloom)
+}
+#motionDesk #traceViews button[aria-pressed=true] svg,#mapBar #traceViews button[aria-pressed=true] svg,
+#mapBar .icon[aria-pressed=true]{color:#ffbb7e;filter:drop-shadow(0 0 3px #ff6015a6)}
+#mapBar :is(.icon,.mapWatch),#quickEdit button,#listenMode{color:#e2e0d9}
+#mapBar,#mapTools{text-shadow:0 1px 3px #000}
+#mapStats{color:#e2ded6;letter-spacing:0}
+#mapStats b{color:#ffdaa3;text-shadow:var(--digitBloom);font-weight:400}
+#motionDesk #mapInspector,#motionDesk #motionTimes{color:#e7e3db}
+#motionDesk #mapInspector #mapNumber,#motionDesk #mapZoomLevel,#motionDesk #motionIndex{
+ color:var(--phosphor);text-shadow:var(--digitBloom);font:12px var(--mono);
+ background:var(--pilot);box-shadow:inset 0 2px 2px #000b,0 1px #fff2,inset 0 0 0 1px #101010;
+ padding-block:6px;border-radius:5px;text-align:center
+}
+#motionDesk #motionIndex{padding-inline:7px}
+#motionDesk #mapZoom{gap:3px}
+#motionDesk #mapZoomLevel{font-size:clamp(10px,1.36cqw,12px)}
+#motionDesk #mapZoom button:not(#mapFit){border-color:#141413;box-shadow:var(--panelKey);background:var(--enamel)}
+#mapStages,#motionDesk #motionCanvas{
+ border-color:#111313;background:var(--glassWell);box-shadow:var(--gasket)
+}
+#mapStages :is(#mapLanes,#mapTable){scrollbar-color:#746c61 #161716}
+#mapStages .mapLane{border-bottom-color:#ffffff19}
+#mapStages .mapRail{background-image:repeating-linear-gradient(90deg,#e8dfc512 0 1px,transparent 1px 12.5%)}
+#mapStages .mapRail .sourceLength{background:#0c1011e6;color:#e7ded2}
+#mapStages #mapTarget{
+ background:linear-gradient(135deg,#192022,#151b1d 78%);border-top-color:#7d8c8e4d;
+ box-shadow:inset 0 1px #070808,inset 0 -2px 5px #0003,0 -3px 9px #0002
+}
+#mapStages .mapLabel strong{color:#f2f0eb;letter-spacing:-.022em}
+#mapStages .mapLabel small,#mapStages .mapClock,#mapInspector #mapDetail small{color:#deddd6}
+#mapStages .mapLabel span i{
+ box-shadow:inset 0 1px #fffe,0 1px 2px #000b,0 0 9px color-mix(in srgb,var(--row) 25%,transparent);
+ background:linear-gradient(#ffffff47,transparent 47%,#0001),var(--row)
+}
+#mapStages #mapTable table{color:#cccac4}
+#mapStages #mapTable thead{background:#222422;color:#e7e3da;box-shadow:0 1px 3px #0008}
+#mapStages #mapTable tr.selected{background:color-mix(in srgb,var(--row) 10%,transparent)}
+#mapStages #mapOverview{background:#090b0b;box-shadow:inset 0 2px 4px #000a,0 1px #fff2}
+#mapStages #mapWindow{background:#ffaf4e20;border-color:#ffd59f;box-shadow:0 0 0 5000px #0306067a}
+#mapStages .creditRow :is(span,small){color:var(--filament)}
+#mapStages .creditRow strong{color:var(--silver)}
+@container(max-width:600px){
+ #motionDesk #mapZoom{gap:1px}
+ #motionDesk #mapInspector #mapNumber{font-size:11px;padding-block:4px}
+}
+
+/* The popovers, console and activity drawer use the same material library. */
+#runStrip #runStop{color:#ffb082}
+#runStrip #runResume{background:var(--keyFire);box-shadow:var(--orangeEdge)}
+#runPanel #runEvents{background:var(--glassWell);box-shadow:var(--gasket);border-radius:8px;padding:12px}
+#runPanel #runMonitor,#runPanel #runSources{color:#dedbd1}
+#runPanel #runEvents time{color:var(--filament)}
+#case #caseRackStatus{
+ background:var(--glassWell);color:#ece9df;box-shadow:var(--gasket);border-radius:6px;
+ border-color:var(--heater)
+}
+#case #caseRackStatus>div{color:#dfd9cb}
+#case #caseRackStatus button{color:var(--filament);background:var(--enamel);box-shadow:var(--panelKey)}
+#fileActions.studioMenu,#case .studioMenu,#cratePanel,
+body #dialog:not(:has(.caseDialog,#vstRoot,.trimDeck)):not(.detailsView){
+ background:var(--shell);color:#ece9e2;border-color:#121312;
+ box-shadow:var(--plateEdge),0 24px 68px #0008
+}
+#fileActions.studioMenu button,#case .studioMenu :is(button,label),#case #labRefs .studioMenu button{color:#edebe3}
+.studioMenu svg{color:#d2c7b4}
+#fileActions.studioMenu button:hover svg,#case .studioMenu button:hover svg{color:#ffd79a}
+body #remote,body #dialog:has(.caseDialog),#space #agent{
+ background:var(--alloy);border-color:#dedad2;
+ box-shadow:inset 1px 1px 2px #fff,inset 0 -3px 3px #382f2869,0 2px 1px #868174,0 3px 1px #151511,0 7px 9px #0007,0 21px 47px #0007
+}
+body #remote .remoteCap{background:var(--shell);border-bottom:1px solid #121312;color:#efebe3;box-shadow:0 1px #ffffff8c,inset 0 1px #ffffff32}
+#remote .remoteCap #closeRemote,#remote .remoteCap .engine{color:#ece6db}
+#remote .controlScreen,#remote #messages:not(:empty),#remote #promptForm{box-shadow:var(--gasket)}
+#remote #promptForm button,#dialog .inspectTrack .dialogActions #findAgent{
+ color:#251409;background:var(--keyFire);box-shadow:var(--orangeEdge)
+}
+#dialog .inspectTrack #inspectRefs{background:var(--glassWell);border-color:#141613;color:var(--silver)}
+#dialog .inspectTrack details.optionalRefs,#dialog .inspectTrack .agentConsent details summary{color:#cbc7bc}
+#dialog .inspectTrack .agentConsent details summary:hover{color:#ffe2b6}
+#dialog .inspectTrack :is(input[type=checkbox],input[type=radio]){accent-color:var(--heater)}
+body #dialog .inspectTrack #findLocal{color:#dbd4c7}
+body #dialog:not(:has(.caseDialog,#vstRoot)):not(.detailsView) .btn.primary{
+ color:#22160d!important;background:var(--keyFire)!important;box-shadow:var(--orangeEdge);border-color:#452311!important
+}
+body #dialog:not(:has(.caseDialog,#vstRoot)):not(.detailsView) p{color:#d9d7d0}
+body #dialog .helperUpdate{color:#ffc387}
+#dialog::backdrop,#cratePanel::backdrop{background:#080807a6;backdrop-filter:blur(5px)}
+#gallery .rgTop{background:linear-gradient(180deg,#0d1011e8,#101315b3);border-bottom-color:#fce4c41a}
+#gallery .rgDetails{
+ background:radial-gradient(ellipse 54% 96% at 50% 48%,#090e12e0,#080e126e 59%,transparent 96%)
+}
+#gallery :is(.rgFacts,#rgTitle,#rgBlank h2){text-shadow:0 1px 2px #020508,0 0 9px #010306}
+#mapRoom :is(.ticks,.discBox .name,#mapHint){text-shadow:0 1px 2px #040808,0 0 4px #030506}
+
+
+/* The edit surface uses the same dark lens as the overview. Keep the
+   backdrop outside the hit paths and both waveform plates. */
+#mapRoom:before,#mapRoom #traceView:before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ inset:clamp(5px,.8vh,10px) 2.6vw clamp(7px,1.5vh,14px);border-radius:14px;
+ background:var(--shell);box-shadow:var(--plateEdge);border:1px solid #121313
+}
+#mapRoom #traceView:before{
+ inset:3px 3.5vw 10px;border-radius:9px;border-color:#090a0a;
+ background:var(--glassWell);box-shadow:var(--gasket)
+}
+#mapBar #mapRatio{background:var(--pilot);color:var(--filament);text-shadow:var(--digitBloom);box-shadow:inset 0 1px 3px #000,0 1px #ffffff26;border-radius:5px}
+#listenMode button{color:var(--fog)}
+#listenMode button.active{background:var(--pilot);color:var(--filament);text-shadow:var(--digitBloom);box-shadow:inset 0 1px 2px #0009}
+#mapBar .sep,#quickEdit .sep{background:#141513;box-shadow:1px 0 #ffffff24}
+@media(max-width:865px){
+ #mapRoom:before{inset:0;border:0;border-radius:0}
+ #mapRoom #traceView:before{inset:1px 1vw 6px}
+}
+@container sourceRows (height >= 240px){
+ #mapLanes:not(:has(.mapLane:nth-child(3))) .mapLabel strong{-webkit-line-clamp:4}
+}
+@container sourceRows (height >= 390px){
+ #mapLanes:not(:has(.mapLane:nth-child(5))) .mapLabel strong{-webkit-line-clamp:3}
+}

@@ -1,0 +1,100 @@
+/* Timeline controls live with the waveform. The desk scale is independent. */
+#arrangeZoom{flex:none;gap:2px;padding:2px;border-radius:7px;background:#151613;box-shadow:inset 0 2px 4px #030302,0 1px #fff3}
+#arrangeZoom button{width:28px;min-width:0;height:27px;border-radius:5px;color:var(--silver);background:var(--enamel);border:1px solid #0a0a09;box-shadow:var(--panelKey);padding:0}
+#arrangeZoom button:hover:enabled{filter:brightness(1.24)}
+#arrangement .rail #modes .choice{white-space:nowrap}
+#arrangeZoom button svg{width:16px}
+#arrangeZoom #arrangeScale{width:49px;background:var(--pilot);color:var(--filament);text-shadow:var(--digitBloom);font:12px var(--mono);box-shadow:inset 0 1px 4px #000d,0 1px #ffffff24}
+#arrangeZoom #zoom{width:clamp(62px,6cqw,90px);margin:0 9px}
+#arrangeZoom #zoom::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff9344 var(--value),#060707 var(--value));height:5px;box-shadow:0 1px #fff2}
+#arrangeZoom #zoom::-webkit-slider-thumb{border-radius:3px;background:linear-gradient(#f1ede4,#968f87);height:14px;width:10px;margin-top:-5px;box-shadow:0 1px 3px #000}
+#arrangeZoom #zoom::-moz-range-progress{background:#ff9344}
+#cutReadout{font:12px var(--mono);color:#e4e5e5;gap:8px;letter-spacing:-.04em;padding:4px 8px;border-radius:5px;white-space:nowrap;background:#121414;box-shadow:inset 0 2px 3px #0009,0 1px #ffffff20}
+#cutReadout b{font-weight:600;color:var(--c)}
+#cutReadout svg{color:var(--filament)}
+#cutReadout:hover{background:#222524;color:white}
+#studio .tracksub,.axisReadout{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.axisReadout{color:#aeb8bc;font:10.5px var(--mono);letter-spacing:-.04em}
+.deck .track:has(.arrangePan) .lane,.arrangePan{grid-column:2;grid-row:1}
+.arrangePan{
+ position:relative;z-index:7;align-self:end;min-width:0;height:13px;background:linear-gradient(#030505,#181c1d);
+ border-top:1px solid #000;box-shadow:0 -1px #ffffff24;cursor:ew-resize
+}
+.arrangePan i{
+ position:absolute;top:2px;bottom:2px;min-width:12px;border-radius:4px;
+ background:linear-gradient(#888982,#52534f);box-shadow:inset 0 1px #fff4,0 1px 2px #000
+}
+.arrangePan:is(:hover,:focus-within) i{background:linear-gradient(#ffc48c,#de762c)}
+.arrangePan input{position:absolute;inset:0;width:100%;height:100%;appearance:none;opacity:0;cursor:ew-resize;margin:0;touch-action:none}
+.arrangePan input::-webkit-slider-thumb{appearance:none;width:var(--grip);height:13px}
+.arrangePan input::-moz-range-thumb{width:var(--grip);height:13px}
+#studio .lane:has(+.arrangePan:not([hidden])){margin-bottom:13px}
+#source .under{inset:0;height:100%;opacity:.53}
+#studio .piece{container:chop / size;min-width:1px;padding:0}
+#studio .piece.cut{bottom:auto;clip-path:inset(1px 1px 1px 0 round 4px)}
+#studio .piece.cut:before{inset:1px 1px 1px 0;border-radius:4px}
+#studio .piece:is(.corresponding,.related,.sounding){z-index:3;box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 29%,#101718)}
+#studio .piece.corresponding{z-index:4;filter:brightness(1.24)}
+#studio .piece.corresponding:before{box-shadow:inset 0 0 0 1px #fff}
+#studio .marker{height:4px;bottom:3px;min-width:1px;border-right-width:1px}
+#studio .marker:is(.related,.corresponding){height:auto;top:0;bottom:0;opacity:1;border-inline:1px solid var(--c);z-index:1;background:color-mix(in srgb,var(--c) 25%,transparent)}
+/* Single-pixel passages remain selectable. Retain the full waveform when
+   there isn't room for a printed key or a bevel. */
+#studio .piece.fine{clip-path:none;border-radius:0;box-shadow:inset 1px 0 color-mix(in srgb,var(--c) 54%,transparent)}
+#studio .piece.fine:before{display:none}
+#studio .piece.fine:is(.related,.corresponding,.sounding,.selected,:focus-visible){box-shadow:inset 0 0 0 1px #fff}
+@container chop (width < 35px) or (height < 38px){
+ #studio .piece :is(.letter,.changes,.cuttime){display:none}
+ #studio .piece .wave{top:1px;height:calc(100% - 2px)}
+}
+@container chop (width >= 48px) and (height >= 17px) and (height < 38px){
+ #studio .piece .letter{display:flex;top:50%;transform:translateY(-50%);left:3px;height:13px;font-size:10px;min-width:15px;padding:0 3px}
+}
+@container chop (width < 85px){
+ #studio .piece .changes{display:none}
+}
+@container (min-width:1010px){
+ #arrangement>.rail #modes{position:absolute;left:50%;transform:translateX(-50%)}
+}
+@container (max-width:1100px){
+ #arrangeZoom #zoom{display:none}
+ #cutReadout{font-size:11px;gap:5px}
+ #toolbar .evidenceBtn{margin:0}
+}
+@container (max-width:980px){
+ #toolbar .evidenceBtn{display:none}
+ #arrangement .rail #watch{font-size:0;gap:0}
+ #arrangement .rail{gap:5px}
+ #arrangement .rail #watch{padding-inline:7px}
+ #arrangement .axisReadout{font-size:9px}
+}
+@container (max-width:815px){
+ #arrangement>.rail>svg.iAudioLines,#cutReadout svg{display:none}
+ #arrangement .trackinfo{padding-inline:8px}
+ #arrangeZoom button{width:23px}
+ #arrangeZoom #arrangeScale{width:40px;font-size:11px}
+ #arrangement #toolbar .hint{font-size:0;gap:0}
+}
+@container (max-width:720px){
+ #cutReadout{font-size:10px;gap:4px;padding:4px}
+ #arrangement>.rail h2{font-size:12px}
+ #arrangement>.rail .modes .choice{padding-inline:5px}
+ #arrangement>.rail>svg.iGripVertical{display:none}
+}
+@container (max-height:350px){
+ #arrangement .trackinfo{gap:3px}
+ #arrangement .axisReadout{font-size:9px}
+}
+@media(max-width:620px){
+ #arrangement .axisReadout{display:none}
+ #arrangement .rail #watch{font-size:0;gap:0}
+ #arrangement .rail{gap:4px}
+ #arrangement .rail .winActions{gap:2px}
+ #arrangement .rail .winActions button{width:22px;min-width:22px}
+ #arrangement .trackbtn{font-size:12px}
+ #cutReadout{display:none}
+}
+@media(max-width:390px){
+ #arrangement>.rail h2{font-size:11px}
+ #arrangement>.rail{padding-inline:5px;gap:2px}
+}

@@ -1,0 +1,212 @@
+/* One workbench, one set of shared controls. */
+#mast .actions{gap:9px;white-space:nowrap}
+#mast .actions .dbtn{height:36px;gap:7px;padding-inline:12px;font:550 14px Inter,system-ui}
+#mast #fileMenu{background:none;border:0;box-shadow:none;color:#c5c6c6}
+#mast #fileMenu svg{width:14px}
+#mast .actions #analyzeTrack{color:#21140d;background:#ff6c32;box-shadow:inset 0 1px #ffaf80,0 1px 2px #0005;border-color:#ed6325}
+#mast .actions #analyzeTrack:hover{background:#ff854b}
+#mast #runNotes{background:#282a2c;border:1px solid #44484a;color:#d4dbdc}
+#mast .actions button[hidden],#runStep[hidden],#traceViews[hidden],.studioMenu [hidden]{display:none!important}
+#mast #runNotes svg,#mast #analyzeTrack svg{width:16px}
+#consoleBase .projectBlock .title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#consoleBase .projectBlock .title #title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#consoleBase #agentLaunch .keyWords{min-width:0}
+#consoleBase #agentLaunch .keyWords small,#consoleBase #agentLaunch .keyDeck{display:none}
+#consoleBase #agentLaunch{min-height:0;height:36px;color:#d0d4d4;background:#232426;border:1px solid #404345;box-shadow:none;padding:0 10px}
+#consoleBase #agentLaunch kbd{font:11px var(--mono);color:#b2bbbc;background:transparent;box-shadow:none;border:none;padding:0}
+#runMedia{margin:0 5px;display:inline-flex;flex:none;position:relative;align-items:center}
+#runStrip:has(#runStep[hidden]) #runMedia{margin-right:auto}
+#runStrip #runStep{pointer-events:none;white-space:nowrap}
+#runStrip[data-phase=complete] #runDismiss:hover{background:#ffffff12}
+#runStrip #runDismiss{margin-left:auto}
+#runStrip[data-phase=local] #runStep{margin-right:auto}
+#mast #fileMenu:is([aria-expanded=true],:hover){color:white;background:#ffffff0f}
+#fileActions.studioMenu,#case .studioMenu{
+ display:none;position:fixed;inset:auto;box-sizing:border-box;margin:0;min-width:195px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);
+ padding:5px;background:#202629;color:#e3edef;border:1px solid #4a5458;border-radius:10px;
+ box-shadow:0 14px 38px #0007,0 3px 8px #0004;font:500 14px Inter,system-ui;
+}
+#fileActions.studioMenu:popover-open,#case .studioMenu:popover-open{display:grid;gap:1px}
+#fileActions.studioMenu hr,#case .studioMenu hr{margin:4px 6px;border:0;border-top:1px solid #fff2}
+#fileActions.studioMenu button,#case .studioMenu :is(button,label),#case #labRefs .studioMenu button{
+ border:none;box-shadow:none;display:flex;align-items:center;justify-content:flex-start;gap:10px;white-space:nowrap;
+ font:500 14px Inter,system-ui;color:#e3edef;padding:0 12px;border-radius:6px;height:37px;width:100%;background:transparent;text-decoration:none;cursor:pointer;
+}
+#case #labRefs .studioMenu button:hover,#case .studioMenu :is(button,label):hover,#fileActions.studioMenu button:hover{background:#ffffff12;color:white;text-decoration:none}
+.studioMenu svg{width:16px;height:16px;color:#aec0c7}
+.studioMenu input[type=checkbox]{accent-color:#fd7436}
+#case #labRefs .studioMenu{min-width:211px}
+#bench[data-surface=sniff] #switchrack{display:none}
+#case .labPlayback{align-items:center;gap:8px}
+#case .labPlayback #bandValues{flex:1;min-width:0}
+#case .labPlayback .cap{min-width:38px}
+#case .labPlayback [data-gear=silence] svg{fill:currentColor;width:11px}
+#case .labSide .labLibrary{flex:1}
+#case .labSide #labRefs{max-height:32cqw}
+#case #labRefs .labRecord{grid-template-columns:auto minmax(0,1fr) auto auto}
+#case #labRefs .labRefName{grid-column:2/4;grid-row:1;min-width:0;color:#1b1c1b;letter-spacing:-.02em}
+#case #labRefs .labMore{grid-column:4;grid-row:1/3;min-width:30px;height:32px;justify-content:center;border-radius:5px;color:#454645}
+#case #labRefs .labMore:hover{background:#0001}
+#case #labRefs .labScore{font:11px var(--mono);grid-row:3;grid-column:2/4;color:#4b565a}
+#case .labGrid .labSide #labLog{
+ display:block;flex:none;border-radius:0;margin:0;padding:0;min-height:0;max-height:none;color:#454747;background:none;box-shadow:none;
+ font:12px/1.4 var(--mono);overflow:hidden
+}
+#case .labGrid .labSide #labLog li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#case .labGrid .labSide #labLog:empty,#labFit:empty{display:none}
+#case .labSelection{justify-content:flex-start}
+#case .labSelection [data-gear=excerpt]{margin-left:auto}
+#case .voiceTop [popovertarget]{min-width:38px}
+#gallery #rgDetails .rgActions #rgAnalyze{background:#ff7037;color:#201811;border-color:#fc762c}
+#gallery #rgDetails .rgActions #rgSong{background:#303333;color:#e2e5e4}
+#gallery .rgActions button[hidden]{display:none}
+#dialog .inspectTrack .dialogActions{display:flex;gap:9px;flex-wrap:nowrap}
+#dialog .inspectTrack .dialogActions .btn{height:42px;padding-inline:13px;width:auto;flex:none}
+#dialog .inspectTrack .dialogActions #findAgent{flex:1;justify-content:center;color:#1d1713;background:#ff773b;box-shadow:inset 0 1px #ffae7c}
+#dialog .inspectTrack .dialogActions #findLocal{color:#c2d1d9;background:transparent;box-shadow:none}
+#chosenCount{color:#8be7cd;font:12px var(--mono);margin-left:4px}
+#dialog .inspectTrack .agentConsent details{margin:0}
+#dialog .inspectTrack .agentConsent details summary{color:#b6c1c6}
+#dialog .inspectTrack details.optionalRefs #inspectRefs{max-height:clamp(132px,26dvh,252px)}
+#motionDesk.docked #motionHandle>svg,#motionDesk.docked.overview #motionTitle,body.activityDock #motionDesk.docked:has(#traceViews:not([hidden])) #motionClose{display:none}
+#mapBar #runApply{color:#96e8d8;border:1px solid #9aefe850;border-radius:6px;padding-inline:10px;white-space:nowrap}
+#mapBar button[hidden],#mapRoom.noCuts #traceStrip,#mapRoom.noCuts #quickEdit>:not([data-act=manual]),#mapRoom.noCuts #listenMode{display:none}
+#mapRoom.noCuts{--controlH:0px}
+#motionDesk.docked #motionHandle{cursor:default;gap:8px;padding:0;min-height:53px}
+#motionDesk.docked #motionHandle #traceViews{margin-right:9px}
+#motionDesk.docked.overview #motionHelp{margin-left:auto}
+#motionDesk.docked #motionHandle #motionTitle{margin-right:auto;min-width:0}
+#motionDesk.docked #motionHandle #motionRecord{max-width:32%}
+#motionDesk #traceViews,#mapBar #traceViews{
+ display:inline-flex;align-items:center;gap:2px;border:1px solid #9ab9c438;padding:3px;border-radius:8px;background:#07151dc4;flex:none
+}
+#motionDesk #traceViews button,#mapBar #traceViews button{
+ color:#a3b9c5;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:28px;
+ padding:0 13px;border:none;border-radius:5px;background:none;box-shadow:none;font:550 13px Inter,system-ui;text-shadow:none
+}
+#traceViews button svg{width:15px;height:15px}
+#motionDesk #traceViews button[aria-pressed=true],#mapBar #traceViews button[aria-pressed=true]{background:#294451;color:#c5f9f1;box-shadow:0 1px 2px #0003}
+#motionDesk #traceViews button:enabled:hover,#mapBar #traceViews button:enabled:hover{background:#476d7d60;color:white}
+#motionDesk #mapInspector{padding-right:0}
+#motionDesk #mapInspector:empty{display:none}
+#motionDesk.overview #mapStats{font-variant-numeric:tabular-nums}
+#motionDesk #mapSummary{padding:3px 5px 0}
+#mapBar #evidenceCount{font:12px var(--mono);color:#9db8c8}
+#motionDesk #motionStop:disabled{opacity:.32}
+@media(min-width:931px) and (max-width:1330px){
+ #mast{grid-template-columns:auto 1fr auto}
+ #tabs{justify-content:center;gap:7px}
+ #tabs button{gap:6px;padding-inline:5px;font-size:13px}
+ #mast .brand{font-size:18px}
+ #mast .actions .dbtn{font-size:13px;padding-inline:9px}
+}
+@media(min-width:681px) and (max-width:1080px){
+ #tabs button svg,#mast #runNotes svg,#mast #analyzeTrack svg{display:none}
+ #mast .actions{gap:4px}
+ #mast .actions .dbtn{min-width:0;font-size:12px;padding-inline:8px}
+ #mast .actions .dbtn span{display:inline}
+ #mast #fileMenu svg{display:none}
+ #mast .actions #fileMenu{padding-inline:4px}
+ #mast{gap:6px}
+}
+@media(max-width:865px){
+ #consoleBase #agentLaunch{padding:0 7px}
+ #consoleBase #agentLaunch .keyDeck{display:inline-block;width:32px;height:26px}
+ #mast .brand{font-size:15px}
+ #mast .actions .dbtn{font-size:12px;height:31px}
+}
+@media(max-width:820px){
+ #case .labSide #labRefs{max-height:312px}
+ #case .labRange.labPlayback{flex-wrap:wrap}
+ #case .labRange.labPlayback #bandValues{flex-basis:100%}
+ #case #labRefs .labRecord{column-gap:8px;row-gap:5px;padding-block:8px}
+ #case .labRange.labSelection{gap:6px}
+ #case .labRange.labSelection .cap{padding-inline:7px}
+}
+@media(max-width:680px){
+ #mast{grid-template-columns:1fr auto}
+ #mast .actions{gap:5px}
+ #mast .actions .dbtn{font-size:12px;padding-inline:7px;min-width:0}
+ #mast .actions .dbtn span{display:inline}
+ #mast #fileMenu svg,#mast #runNotes svg,#mast #analyzeTrack svg{display:none}
+ #mapBar #traceViews button,#motionDesk #traceViews button{padding-inline:9px}
+ #mapBar #traceViews button svg,#motionDesk #traceViews button svg{display:none}
+ #motionDesk.docked #motionHandle{gap:3px}
+ #motionDesk.docked #motionHandle #motionTitle{display:none}
+ #motionDesk.docked #motionHandle #motionRecord{margin-left:auto;max-width:min(42%,calc(100% - 235px))}
+ #mapBar{overflow-x:auto}
+}
+@media(max-width:452px){
+ #mast .brand{font-size:0;gap:0}
+ #mast .brand svg{width:34px;height:26px}
+ #tabs button{font-size:12px;padding:0 4px}
+ #mast .actions .dbtn{font-size:12px;padding-inline:7px}
+ #mapBar #traceViews button,#motionDesk #traceViews button{padding-inline:7px;font-size:12px}
+ #motionDesk.docked #motionHandle #traceViews{margin-right:0}
+ #motionDesk.docked #motionHandle #motionRecord{max-width:calc(100% - 202px)}
+ #motionDesk.docked #motionHelp{display:none}
+ #motionDesk.docked.overview #motionExpand{margin-left:auto}
+}
+@container (min-width:1220px){
+ #motionDesk.docked.overview:not(.wide) #mapInspector{min-height:46px;margin-right:300px}
+ #motionDesk.docked.overview:not(.wide):has(#mapInspector:not(:empty)) .motionTransport{align-self:flex-end;margin-top:-46px}
+}
+@media(max-width:740px){
+ #runStrip:has(#runMedia:not([hidden])) #runStep{order:4;min-width:100%}
+ #runStrip:has(#runMedia:not([hidden])) #runFollow{margin-left:auto}
+ #runStrip #runMedia{margin-inline:0}
+ #runStrip:has(#runStep[hidden]){height:40px}
+ body.runOpen:has(#runStep[hidden]){--runH:40px}
+}
+@media(max-width:430px){
+ #runStrip:has(#runMedia:not([hidden])) #runFollow span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #runStrip:has(#runMedia:not([hidden])) #runFollow{width:30px}
+}
+@media(max-width:345px){
+ #runStrip:has(#runMedia:not([hidden])) #runHistory{padding-right:0;gap:4px}
+}
+@media(max-width:820px){
+ #case .labGrid{min-width:0}
+ #case:has(#passageTools) .voiceTop{flex-direction:row;align-items:center;gap:6px}
+ #case:has(#passageTools) .voiceTop .plate{min-width:0}
+}
+@container (max-width:450px){
+ #mapStats{column-gap:11px}
+ #mapLanes .mapLabel small{font-size:9px}
+}
+#dialog:has(>.evidenceNotes){width:min(680px,calc(100vw - 24px))}
+#dialog .evidenceNotes{overflow-wrap:anywhere}
+#dialog .evidenceNotes > p{margin:2px 0 15px;color:#9eaeb6}
+#dialog .evidenceNotes details{border-top:1px solid #92afbd38;padding-block:2px;margin:0}
+#dialog .evidenceNotes summary{display:list-item;cursor:pointer;line-height:1.48;font-weight:540;color:#d6e3e9;padding:10px 0}
+#dialog .evidenceNotes summary::marker{color:#9db7bd}
+#dialog .evidenceNotes summary:hover,#dialog .evidenceNotes details[open]>summary{color:#a4f0db}
+#dialog .evidenceNotes details p{white-space:pre-wrap;color:#c2d1d7;line-height:1.55;font-size:14px;margin:0 0 14px}
+#dialog .evidenceNotes .pastEvidence>summary,#dialog .evidenceNotes small{color:#9daeb5}
+#dialog .evidenceNotes small{display:block;margin:0 0 6px}
+#dialog .evidenceNotes .btn{margin:0 5px 10px 0}
+#dialog .evidenceNotes :is(.pastEvidence,.evidenceGroup) details{margin-left:14px}
+#dialog .evidenceNotes :is(.pastEvidence,.evidenceGroup) details:not([open]) summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dialog .evidenceNotes :is(.pastEvidence,.evidenceGroup) details summary{list-style-position:inside;font-size:14px}
+#dialog #clearFindings{width:auto;flex:none;height:32px;padding:0 4px;background:transparent;color:#b7c4c8;box-shadow:none;border:0;font-size:13px}
+#dialog #clearFindings:hover{color:#ffb399}
+
+#mast .analysisActions{display:inline-flex;align-items:center;gap:0}
+#mast .analysisActions:has(#analyzeTrack[hidden]){display:none}
+#mast .analysisActions:has(#analysisOptions:not([hidden])) #analyzeTrack{border-radius:6px 0 0 6px;border-right:0}
+#mast .actions #analysisOptions{
+ padding-inline:6px;border:1px solid #ed6325;border-left:1px solid #b74718;border-radius:0 6px 6px 0;
+ min-width:28px;color:#21140d;background:#ff6c32;box-shadow:inset 0 1px #ffaf80,0 1px 2px #0005
+}
+#mast .actions #analysisOptions:hover{background:#ff854b}
+#mast .actions #analysisOptions svg{width:14px;display:block}
+@media(max-width:420px){
+ #mast .actions{gap:3px}
+ #mast .actions #analysisOptions{min-width:23px;padding-inline:4px}
+}
+#dialog .evidenceNotes a{color:#91dcee;text-underline-offset:3px}
+#mapStats .limitedScan{color:#ffc990}
+@media(max-width:450px){
+ #dialog .inspectTrack .dialogActions{flex-wrap:wrap}
+ #dialog .inspectTrack .dialogActions .btn{justify-content:center;min-width:100%}
+}

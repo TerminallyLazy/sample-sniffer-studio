@@ -1,0 +1,492 @@
+/* Shared materials. Draw at native pixel density and keep the studio usable
+   offline. Warm light is reserved for actions, cathodes and calibrated values. */
+:root{
+ --heater:#ff6523;--filament:#ffdaaa;--ready:#9affd8;--silver:#eeeae4;--fog:#d1cec6;
+ --anode:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='10.392' viewBox='0 0 6 10.392'%3E%3Cpath fill='none' stroke='%23ffd9a2' stroke-width='.43' stroke-opacity='.23' d='M0 0v1.732l3 1.732v3.464L0 8.66v1.732M6 0v1.732L3 3.464m0 3.464L6 8.66v1.732'/%3E%3C/svg%3E");
+ --grilleBore:radial-gradient(circle,#070807 1px,#050504e8 1.45px,#04040433 1.8px,transparent 1.95px);
+ --grilleEdge:radial-gradient(circle at 50% 55%,#cdc7b823 1.4px,#e4dece13 1.61px,transparent 2px);
+ --perforations:var(--grilleBore) 0 0/6px 10px fixed,var(--grilleBore) 3px 5px/6px 10px fixed,
+  var(--grilleEdge) 0 0/6px 10px fixed,var(--grilleEdge) 3px 5px/6px 10px fixed;
+ --smoked:linear-gradient(90deg,#04030266,#fff1 2px,#0000 5px,#0000 calc(100% - 5px),#0004 calc(100% - 1px),#fff2),
+  linear-gradient(180deg,#fff3,#fff0 13%,#fff3da09 36%,#0d080627 39%,#12080544 85%,#ffc97815),
+  radial-gradient(ellipse 63% 3.3% at 34% 6%,#fffced66,transparent 83%),
+  radial-gradient(ellipse 47% 48% at 50% 52%,#28150987,#160f0944 73%,#13090212),
+  var(--perforations);
+ --keyGlass:var(--smoked),radial-gradient(ellipse at 31% 55%,#66381c,#3b271a 48%,#1a1612 87%);
+ --keyGlassEdge:inset 0 0 0 1px #ae93755c,inset 0 2px 4px #000b,inset 1px 1.2px 1px #fff4,inset -1px -1px 1px #ffeccd23,0 1px #ffffff18;
+ --grain:repeating-linear-gradient(0deg,#ffffff03 0 1px,#00000005 1px 2px,#ffffff02 2px 3px);
+ --shell:var(--grain),linear-gradient(110deg,#333331 0%,#292a29 29%,#252525 59%,#303030);
+ --enamel:linear-gradient(176deg,#444542,#373835 38%,#2e2e2c 87%,#272726);
+ --panelKey:inset 0 1px .35px #fff3,inset 1px 0 .5px #fff1,inset -1px -2px 1px #0003,0 1px #080808,0 2.5px 3px #0006;
+ --keyFire:linear-gradient(165deg,#ff9b5e,#ff7832 26%,#ff5b1d 81%,#f55114);
+ --orangeEdge:inset 0 1px 1px #ffe3afa6,inset .5px 0 1px #ffd69991,inset 0 -2px #c9390f9e,0 1px #12100d,0 2px 4px #0007;
+ --gasket:inset 0 2px 4px #000d,inset 0 0 0 1px #89807752,0 -1px 1px #000,0 1px 1px #ffffff50,0 0 0 2px #0b0b0b;
+ --phosphor:#ffdbab;--digitBloom:0 1px 1.5px #060403,0 0 2px #ff681f70,0 0 6px #ff721854
+}
+body,body.rackMode{background:#101112;color:#f2efea}
+/* Recessed speaker grille. Its pitch stays fixed at any viewport ratio.
+   The holes, their lower bevels and the tiny light sources share the grid. */
+body #atmo,body.rackMode #atmo,body.galleryMode #atmo{
+ display:block;inset:0;overflow:hidden;
+ background:
+ radial-gradient(ellipse 85% 115% at 32% -42%,#51524c,transparent 84%),
+ radial-gradient(ellipse 51% 79% at 112% 67%,#242525,transparent 89%),
+ linear-gradient(127deg,#242626,#1b1d1d 47%,#121414);
+}
+#atmo:before,#atmo:after{content:"";position:absolute;inset:0}
+#atmo:before{background:var(--perforations)}
+/* The points of light are behind the holes. Only the light changes, never
+   the position or the shape of the perforations. */
+#phosphorField{
+ position:absolute;inset:0;z-index:1;
+ --beam:radial-gradient(circle,#000 .69px,#000a 1.02px,transparent 1.47px);
+ mask:var(--beam) 0 0,var(--beam) 3px 5px;
+ mask-size:6px 10px;
+ opacity:.73;transition:opacity .62s ease-out;
+}
+#phosphorField:before,#phosphorField:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(circle var(--radius) at var(--edge) var(--base),#e4ebff63,#a9b9ca29 37%,#8098aa08 69%,transparent),
+ radial-gradient(circle var(--radius) at calc(100% - var(--edge)) var(--base),#e4ebff63,#a9b9ca29 37%,#8098aa08 69%,transparent);
+}
+#phosphorField:after{
+ background:radial-gradient(circle var(--radius) at 50% var(--base),#ffce9d73,#ff9b3936 28%,#ed672a0b 64%,transparent)
+}
+/* A single lamp behind the grille. The GPU draws one local patch. The
+   fallback uses two stationary grids with parallax inside each bore. */
+.grilleFlight,.grilleCast{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.grilleFlight{z-index:2;--lamp:222 235 250;--hot:253 254 255}
+.grilleFlight.warm{--lamp:255 188 112;--hot:255 227 170}
+.grilleOptics,.grilleAir{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.grilleAir{mix-blend-mode:screen}
+.grilleRear{position:absolute;inset:0}
+.grilleCast,.grilleRear{
+ --aperture:radial-gradient(circle,#000 1.28px,#000d 1.45px,#0003 1.65px,transparent 1.82px);
+ mask:var(--aperture) 0 0,var(--aperture) 3px 5px;
+ mask-size:6px 10px
+}
+.grilleSource{
+ position:absolute;left:-236px;top:-236px;width:472px;height:472px;
+ will-change:opacity,transform;opacity:0;
+ background:radial-gradient(circle closest-side,
+  white 0 8%,rgb(var(--hot)) 16%,rgb(var(--lamp) / .87) 27%,
+  rgb(var(--lamp) / .48) 36%,rgb(var(--lamp) / .31) 52%,
+  rgb(var(--lamp) / .145) 74%,transparent)
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.grilleFlight{display:none}}
+#atmo .grilleGlint{
+ position:absolute;z-index:2;left:-1px;top:-1px;width:2px;height:2px;pointer-events:none;
+ opacity:0;background:currentColor;will-change:transform,opacity
+}
+@media(prefers-reduced-motion:no-preference){
+ #phosphorField:before,#phosphorField:after{animation:rackSpill 23s ease-in-out infinite alternate}
+ #phosphorField:after{animation-delay:-14s;animation-duration:18s}
+ @keyframes rackSpill{0%{opacity:.72;transform:translateY(12px)}100%{opacity:1;transform:translateY(-12px)}}
+}
+@media(prefers-reduced-motion:reduce){#phosphorField{transition:none}}
+@media(forced-colors:active){#phosphorField,#atmo:before,#atmo:after{display:none}}
+#atmo:after{
+ background:radial-gradient(ellipse 90% 87% at 39% 24%,#11100d14,transparent 55%,#00000068 100%);
+ box-shadow:inset 0 11vh 7vh #0808078a,inset 0 -8vh 8vh #05060599,inset 0 0 6vw #0304036b
+}
+body:before,body.rackMode:before,body.galleryMode:before{
+ display:block;background:linear-gradient(180deg,#0008 0,transparent 23%,transparent 79%,#0003)
+}
+body:after{opacity:.042}
+#space{background-image:radial-gradient(circle,#e7e5de24 .85px,transparent 1.16px)}
+#gallery{background:radial-gradient(ellipse 58% 65% at 50% 84%,#090908aa,transparent 87%)}
+#mast,#consoleBase{background:var(--shell);color:var(--silver);border-color:#080909}
+#mast{box-shadow:inset 0 1px #ffffff13,inset 0 -1px #ffffff0a,0 2px 5px #0007}
+#mast .brand{font-weight:680;gap:.45em;color:#faf5ec;letter-spacing:-.052em;text-shadow:0 1px 2px #0009}
+#mast .brand .identity{height:1.38em;width:1.74em;filter:drop-shadow(0 1px 1px #140802) drop-shadow(0 0 5px #ff64112e)}
+#consoleBase{box-shadow:inset 0 1px #ffffff24,inset 0 -2px #191a18,0 -3px 9px #0005}
+body :focus-visible{outline-color:#9dffda;outline-offset:3px}
+
+/* The five illuminated keys share one recessed switch bank. */
+#tabs{
+ height:clamp(40px,5.4vh,54px);padding:3px;gap:2px;border-radius:11px;
+ background:#101010;box-shadow:0 1px 1px #ffffff38,0 -1px #090909,inset 0 1px 4px #000;
+}
+#tabs button{
+ isolation:isolate;overflow:hidden;border-radius:8px;padding:0 clamp(9px,1.1vw,22px);gap:8px;
+ color:#dfddd6;font-weight:540;letter-spacing:-.016em;text-shadow:0 -1px #131313;
+ background:linear-gradient(#343532,#2d2e2c 60%,#2a2b29);
+ box-shadow:inset 0 1px #ffffff1e,inset 1px 0 #ffffff08,inset 0 -1.5px #0004;
+}
+#tabs button[aria-pressed=true],#tabs button[aria-pressed=true]:hover{
+ color:#ffe5c2;text-shadow:0 1px 2px #100804,0 0 8px #ff74115a;
+ background:var(--keyGlass);box-shadow:var(--keyGlassEdge);
+}
+#tabs button[aria-pressed=true]:before{
+ z-index:-1;inset:0;border-radius:inherit;box-shadow:none;
+ height:auto;background:radial-gradient(ellipse 42px 28px at 24% 59%,#ff6b0036,transparent);
+ opacity:.61;pointer-events:none
+}
+#tabs button[aria-pressed=true]:after{
+ display:block;content:'';pointer-events:none;position:absolute;inset:2px 10% auto;
+ height:1px;border-radius:100%;background:linear-gradient(90deg,#fff8,#fff1 32%,#fff0 63%,#fff3)
+}
+#tabs button:hover:not([aria-pressed=true]){color:white;background:linear-gradient(#40403d,#34332f)}
+.panelIcon{flex:none;stroke-width:1.55;pointer-events:none;overflow:hidden}
+.panelIcon .litWire{display:none;stroke:#ffd694;stroke-width:1.24}
+.panelIcon .wirePoint{stroke-width:2.8}
+#tabs .panelIcon{color:#d2d0c8;width:clamp(19px,1.4vw,24px);height:auto;filter:drop-shadow(0 1px .5px #000)}
+#tabs [aria-pressed=true] .panelIcon{color:#ff925a;filter:none}
+#tabs [aria-pressed=true] .glassWire{stroke:#ff5509;stroke-width:2.65;filter:drop-shadow(0 0 1.9px #ff5400)}
+#tabs [aria-pressed=true] .litWire{display:inline}
+#tabs [aria-pressed=true] .wirePoint{stroke:var(--ready)}
+#tabs button:active,.actions .dbtn:active{transform:translateY(1px)}
+#mast .actions :is(#fileMenu,#runNotes),#consoleBase #agentLaunch{
+ background:var(--enamel);border:1px solid #11110f;color:#edeae2;box-shadow:var(--panelKey);
+ border-radius:7px;font-weight:550;text-shadow:0 1px #0007
+}
+#mast .actions :is(#fileMenu,#runNotes):is(:hover,[aria-expanded=true]),#consoleBase #agentLaunch:is(:hover,[aria-pressed=true]){
+ background:linear-gradient(#4a4742,#373633);color:#fff3df
+}
+#mast .actions .dbtn .panelIcon{width:17px;height:17px;stroke-width:1.8}
+#mast #runNotes .panelIcon{color:var(--filament)}
+#mast #fileMenu svg:not(.panelIcon){width:12px;color:#c8c5bd}
+#mast .analysisActions{
+ box-shadow:0 0 0 1px #0d0d0d,0 1.3px 2px 1px #07070788,0 0 11px #ff5d0017;border-radius:7px
+}
+#mast .actions :is(#analyzeTrack,#analysisOptions){
+ color:#24150d;background:var(--keyFire);border:0;box-shadow:inset 0 1px #ffe6bdc2,inset 0 -2.5px 1px #94280359;
+ font-weight:665;letter-spacing:-.015em
+}
+#mast .actions #analysisOptions{border-left:1px solid #992f0b99}
+#mast .actions :is(#analyzeTrack,#analysisOptions):hover{background:linear-gradient(#ffac6d,#ff6b2c 86%)}
+#mast .actions .icon[data-act=help]{color:#cfccc5}
+#mast .actions .icon[data-act=help]:hover{color:#fff2dc}
+
+/* Indicator envelopes and instrumentation. The screen-reader text remains
+   current even at the narrow widths where only the wire symbols fit. */
+#runStrip{background:linear-gradient(#171817,#20211f 85%,#1c1d1b);border-bottom:1px solid #050605;box-shadow:inset 0 1px 3px #020202,0 1px 0 #ffffff0c,0 4px 11px #0003}
+#runPhase,.litDial>:is(#time,#runClock){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.glassEnvelope,#runStrip #runHistory{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;flex:none;
+ background:linear-gradient(#0c0c0bad,#1a110d30),var(--anode),radial-gradient(ellipse at 50% 54%,#432410,#100f0e 78%);
+ box-shadow:var(--gasket);border-radius:25px;overflow:hidden;
+}
+.glassEnvelope:after,.glassEnvelope:before{content:'';border-radius:inherit;position:absolute;inset:1px;pointer-events:none}
+.glassEnvelope:after{
+ background:linear-gradient(180deg,#edf8ff2e,#f2f4ff07 10%,#ffdcca0a 23%,#fdfcfa00 31%,#fff0 72%,#ff9c3514 90%,#0007);
+ box-shadow:inset 0 -1px #ffeed129,inset 0 1px 1px #ffffff45,inset .9px 0 1px #fff2,inset -1px 0 1px #bbad961f;z-index:2
+}
+.glassEnvelope:before{inset:2px 14% auto;height:1px;background:linear-gradient(90deg,#fbfbffc7,transparent 26%,#ffffff52 27%,transparent 55%,transparent 80%,#fff6);opacity:.56}
+#runStrip #runHistory{height:32px;min-height:0;padding:0 8px 0 4px!important;margin-inline:2px;gap:4px}
+#runStrip #runHistory:hover,#runStrip #runHistory[aria-expanded=true]{box-shadow:var(--gasket),0 0 0 2.5px #b5906d}
+#runStrip #runHistory>svg:last-child{width:12px;color:#c2aa8b;transition:transform .18s}
+#runStrip #runHistory[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+#runStrip #runHistory #runLamp{display:block;width:56px;height:30px;flex:none;animation:none;overflow:hidden}
+#runLamp .phaseMark>*{display:none}
+#runLamp .phaseMark{color:#ffb357;stroke:currentColor;filter:drop-shadow(0 0 2.1px #ff6100)}
+#runLamp .localMark,#runStrip:is([data-phase=local],[data-phase=idle]) .astraMark{display:none}
+#runStrip:is([data-phase=local],[data-phase=idle]) .localMark{display:block}
+#runHistory:is([data-signal=complete],[data-signal=ready],[data-signal=idle]) .finished,
+#runHistory:is([data-signal=connecting],[data-signal=starting]) .linking,
+#runHistory:is([data-signal=running],[data-signal=finishing]) .advancing,
+#runHistory[data-signal=failed] .faulted,#runHistory[data-signal=offline] .disconnected,
+#runHistory[data-signal=recovering] .recovering,#runHistory[data-signal=stopped] .halted{display:block}
+#runHistory:is([data-signal=complete],[data-signal=ready],[data-signal=idle]) .phaseMark{color:var(--ready);filter:drop-shadow(0 0 2.6px #23f7a4)}
+#runHistory:is([data-signal=failed],[data-signal=offline]) .phaseMark{color:#ff987c;filter:drop-shadow(0 0 2.5px #ff2900)}
+#runHistory :is(.advancing,.recovering){transform-origin:41px 15px}
+#runHistory .elapsedTube:not(.litDial){display:none}
+#runHistory .elapsedTube{position:relative;padding-inline:3px}
+#runStrip #runHistory .wireDial{width:57px;height:19px;display:block}
+#runStrip #runStep{color:#d1ccc0;font-size:12px}
+#runStrip #runDismiss{color:#b3afa7}
+#runHistory .tubeField,#runMedia:not([data-state=verified]) .tubeField{display:none}
+#runHistory[data-signal=complete] .tubeField{display:block}
+.wireDial{display:block;overflow:hidden;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.wireDial .coldWire{stroke:#ffbc87;stroke-width:.68;opacity:.13}
+.wireDial .tubeHot{stroke:#ffe5bd;stroke-width:1.09}
+.wireDial .tubeHalo{stroke:#ff5d0d;stroke-width:2.15;filter:drop-shadow(0 0 1.38px #ff4d00)}
+.wireDial .wireStops path{stroke-width:2.4}
+.tubeField,.discharge,.wellGlass{pointer-events:none}
+.currentWave{filter:drop-shadow(0 0 1px #ffc267) drop-shadow(0 0 1.9px #ff8f2eac)}
+#runLamp .currentWave:last-child{filter:drop-shadow(0 0 1.3px #aaffed) drop-shadow(0 0 2px #18efaec4)}
+.wireDial .currentWave{filter:drop-shadow(0 0 1px #fff6db) drop-shadow(0 0 1.8px #ff942c)}
+.wellAnchor{position:relative}
+body svg.wellGlass{position:absolute!important;display:block;overflow:hidden;max-height:none;max-width:none;z-index:1;filter:none!important;color:transparent;pointer-events:none!important}
+.tubeField path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tubeField .ionAir{stroke:#a3dfff;stroke-width:1.06;opacity:.69;filter:drop-shadow(0 0 1.06px #65bfff)}
+.tubeField .ionWire{stroke:#faffff;stroke-width:.46}
+.tubeField .ionFork{stroke:#c3eeff;stroke-width:.31;opacity:.93}
+.tubeField .ionJunction{fill:#fffde9;filter:drop-shadow(0 0 .8px #f6fbff)}
+@media(prefers-reduced-motion:no-preference){
+ #runMedia[data-state=verified],.transportGlass.litDial{cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){.tubeField,.wellGlass{display:none!important}}
+#tabs [aria-pressed=false] .tubeField{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #runHistory :is(.advancing,.recovering){animation:runSweep 2.6s linear infinite}
+ #runHistory .astraMark .tubeHalo,#runMedia[data-state=verified] .tubeWire .tubeHalo,
+ #tabs [aria-pressed=true] .glassWire,.transportGlass .wireNumber .tubeHalo{animation:heaterDrift 8.7s ease-in-out infinite alternate}
+ #runMedia[data-state=verified] .tubeOrbit .tubeHalo{animation-delay:-4.3s}
+ #tabs [aria-pressed=true] .glassWire{animation-delay:-3.2s}
+}
+@keyframes runSweep{to{transform:rotate(360deg)}}
+@keyframes heaterDrift{from{opacity:.87}to{opacity:1}}
+@media(forced-colors:active){
+ .wireDial,.tubeField{display:none!important}
+ .litDial>:is(#time,#runClock),#runPhase{position:static;clip-path:none;width:auto;height:auto}
+}
+
+/* The main transport is mechanical. Its counter is a continuous glass tube. */
+#consoleBase .controls{gap:clamp(5px,.65vw,11px)}
+#consoleBase .controls .icon:not(.go){
+ color:#e4e0d8;height:clamp(31px,4.1vh,40px);width:clamp(32px,2.8vw,48px);border-radius:7px;
+ border:1px solid #151514;background:var(--enamel);box-shadow:var(--panelKey)
+}
+#consoleBase .controls .icon:not(.go) svg{width:16px;height:16px}
+#consoleBase .controls #loop.active{
+ color:#ffce8d;border-color:#14110d;box-shadow:var(--keyGlassEdge);background:var(--keyGlass)
+}
+#consoleBase .controls #loop.active svg{filter:drop-shadow(0 0 3px #ff5d15)}
+#consoleBase .controls #play.go,#consoleBase .controls #play.go:hover{
+ background:var(--keyFire)!important;color:#25160e!important;border-color:#21150d!important;
+ box-shadow:var(--orangeEdge),0 0 0 2px #1a1919,0 1.5px 0 2px #fff3!important;
+}
+#consoleBase .controls #play.go:hover{filter:brightness(1.08)}
+#consoleBase .controls #play.go[aria-label^=Pause],#consoleBase .controls #play.go[aria-label^=Stop]{box-shadow:var(--orangeEdge),0 0 0 2px #1a1919,0 0 9px #ff742777!important}
+#consoleBase .controls .icon:active{transform:translateY(1.3px)}
+#consoleBase .clock{overflow:visible}
+.transportGlass{
+ width:clamp(138px,10.6vw,179px);height:clamp(38px,4.7vh,50px);padding-inline:11px;color:var(--filament);
+ background:linear-gradient(90deg,#090706aa,#0000 16%,#0000 85%,#0e0c0a99),
+  linear-gradient(#0c0c0b77,#1a110d10),var(--anode),radial-gradient(ellipse at 50% 54%,#482411,#100f0e 85%)
+}
+.transportGlass .wireDial{width:100%;height:100%;max-height:85%}
+#consoleBase .clock .total{color:#d0cec7;margin-left:10px;font-size:13px;letter-spacing:-.01em}
+#consoleBase .clock .sep{height:24px;width:1px;background:#151614;box-shadow:1px 0 #ffffff16;margin-inline:clamp(12px,1.25vw,23px)}
+#consoleBase .clock #meta{color:#d7d2c9}
+#consoleBase .projectBlock .title{color:#eee9de}
+#consoleBase .projectBlock .cover{border-radius:6px;box-shadow:0 1px 1px #ffffff4a,0 -1px #000,0 0 0 2px #111}
+#consoleBase #agentLaunch kbd{color:#b6b2ac}
+#consoleBase #agentLaunch .keyDeck{color:#ffbe84}
+#rackMonitor button[aria-pressed=true]{background:var(--enamel);color:var(--filament);text-shadow:var(--digitBloom);box-shadow:var(--panelKey)}
+@media(min-width:1081px) and (max-width:1610px){
+ #mast{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(11px,1.65vw,32px);padding-inline:2.25vw}
+ #tabs{justify-self:center}
+ #tabs button{padding-inline:clamp(6px,1vw,16px);gap:6px}
+}
+@media(min-width:1081px) and (max-width:1230px){
+ #mast .actions .dbtn{padding-inline:8px}
+ #mast #fileMenu .panelIcon{display:none}
+ #mast .actions{gap:6px}
+ #tabs button{padding-inline:7px}
+ #mast .brand{font-size:17px}
+}
+@media(min-width:681px) and (max-width:1080px){
+ #mast{grid-template-columns:auto minmax(0,1fr) auto;padding-inline:1.75vw;gap:10px}
+ #tabs{justify-self:center}
+ #tabs button{padding-inline:clamp(5px,1vw,10px);font-size:13px}
+ #tabs button .panelIcon{display:block;width:16px;height:16px}
+ #tabs button{gap:4px;padding-inline:6px}
+ #mast .actions #fileMenu{padding-inline:8px}
+ #consoleBase .controls{gap:4px}
+ .transportGlass{width:124px;height:37px}
+}
+@media(min-width:681px) and (max-width:910px){
+ #mast .brand{font-size:0;gap:0}
+ #mast .brand .identity{width:34px;height:25px}
+ #tabs button{font-size:12px;padding-inline:.85vw}
+ #tabs button .panelIcon{width:15px;height:15px}
+ #tabs{height:37px}
+ #mast .actions .dbtn{font-size:12px;height:32px}
+ #mast .actions #fileMenu,#mast .actions #runNotes,#mast .actions #analyzeTrack{padding-inline:6px}
+ #mast .actions #analysisOptions{min-width:22px;padding-inline:5px}
+}
+@media(min-width:681px) and (max-width:776px){
+ #tabs button{flex-direction:column;gap:0;line-height:1}
+}
+@media(max-width:1020px){
+ #runHistory .elapsedTube{display:none}
+ #runStrip #runHistory{gap:1px}
+}
+@media(max-width:680px){
+ #tabs{width:100%;height:39px;align-self:start;border-radius:9px;padding:2px}
+ #tabs button{flex:1 0 auto;border-radius:7px;font-size:12px;padding-inline:4px;gap:4px}
+ #tabs .panelIcon{width:16px}
+ #mast .actions .icon[data-act=help] .panelIcon{width:19px}
+ #consoleBase .controls{gap:2px}
+ #consoleBase .controls .icon:not(.go){border:0;width:27px;min-width:27px;background:transparent;box-shadow:none}
+ #consoleBase .controls #loop.active{background:none;box-shadow:none}
+ #consoleBase .controls #play.go{width:34px;height:34px;min-width:34px;margin-inline:3px}
+ #consoleBase .controls #play.go svg{width:16px}
+ #consoleBase .transport{gap:7px}
+ #consoleBase .transport .clock{flex:none}
+ .transportGlass{width:109px;height:32px;padding:0 8px}
+ #consoleBase #agentLaunch{width:40px}
+ #consoleBase #agentLaunch .keyDeck{width:27px}
+}
+@media(max-width:452px){
+ #mast .brand .identity{width:34px;height:25px}
+ #tabs .panelIcon{display:none}
+ #tabs button{font-size:clamp(10.5px,3vw,12.5px);padding-inline:2px}
+ #consoleBase{padding-inline:9px}
+ #consoleBase .projectBlock{min-width:0}
+ #consoleBase .controls{gap:0}
+ .transportGlass{width:99px;height:30px;padding:0 7px}
+ #consoleBase #agentLaunch{width:34px;height:31px}
+ #consoleBase .controls #loop{min-width:24px}
+}
+@media(max-width:370px){
+ #mast{padding-inline:8px}
+ #runStrip #runHistory{padding-inline:1px 4px!important}
+ #runStrip #runHistory #runLamp{width:49px}
+ #consoleBase .controls .icon:not(.go){width:22px;min-width:22px}
+ #consoleBase .controls #play.go{width:30px;height:30px;min-width:30px}
+ .transportGlass{width:89px;height:29px}
+ #consoleBase .transport{gap:4px}
+ #consoleBase{padding-inline:6px}
+}
+
+
+/* The eight faceplates share one graphite extrusion. Keytops, piano keys and
+   pad skins keep their tactile contrast. */
+#case{
+ color:#eae7e1;
+ background:var(--grain),radial-gradient(ellipse 120% 90% at 21% -22%,#ffffff19,transparent),
+ linear-gradient(124deg,#44433f 0%,#353634 44%,#272927 91%,#30312f);
+ box-shadow:
+  inset 0 1.5px 1px #ffffff78,inset 1.5px 0 1px #ffffff25,inset -1.5px -1.5px 1.5px #0005,
+  0 0 0 1px #0c0d0c,0 2px #32322f,0 4px #222220,0 5px #131412,0 7px #080909,
+  0 9px 6px #0008,0 22px 39px #0007,0 38px 66px #0005;
+}
+#case:after{opacity:.105;mix-blend-mode:soft-light}
+#case .fastener{filter:brightness(.82);box-shadow:0 1px #ffffff36,0 -1px 2px #0b0b0a;border-radius:50%}
+#case .plate{color:#c9c6bc;letter-spacing:.04em;font-size:clamp(10px,.87cqw,15px)}
+#case .plate strong{
+ color:#f4eee4;font-family:Inter,system-ui;font-size:2.64cqw;letter-spacing:-.07em;font-weight:680;
+ text-shadow:0 1.5px 1px #1119;white-space:nowrap
+}
+#case .plate .slashMark{background:repeating-linear-gradient(90deg,#ff7332 0 .57cqw,#0000 .57cqw .85cqw);filter:drop-shadow(0 0 4px #ee4f1344)}
+#case .perfs{background:radial-gradient(circle,#0d0c0b .14cqw,#161716 .16cqw,#ffffff26 .2cqw,transparent .215cqw) 0 0/.65cqw .65cqw}
+#case .plate span:empty{display:none}
+#case :focus-visible{outline:2px solid var(--ready);outline-offset:3px}
+#case .cap{color:#23221e;border-color:#141412;letter-spacing:-.016em;box-shadow:var(--panelKey)}
+#case .cap:is(.tangerine,.down),#case .cap.tangerine:not(:active),#case .seqKeys .cap.lit{
+ background:var(--keyFire);border-color:#271c17;color:#25150c;box-shadow:var(--orangeEdge)
+}
+#case .cap:not(.down,.tangerine,.coal,.lit,:active){
+ color:#2a2721;background:linear-gradient(157deg,#f3f1e9,#ddd9cd 52%,#c6c3ba);
+ border-color:#161614;box-shadow:inset 1px 1.5px 1px #fff9,inset -1px -2.5px 1px #322f2a3b,0 1px #111,0 2px 3px #0009,0 .26cqw .35cqw #0004
+}
+#case .cap.coal:not(.down){color:#eee8de;border-color:#151513;background:var(--enamel);box-shadow:var(--panelKey)}
+#case .cap.down:not(.tangerine,.lit,.scan),#case .cap.coal.down{
+ color:#ffd2a0;text-shadow:var(--digitBloom);border-color:#0d0d0c;
+ background:var(--keyGlass);box-shadow:var(--keyGlassEdge)
+}
+#case .cap:not(:disabled):active{box-shadow:inset 0 1px 3px #0004,0 1px 2px #0009;transform:translateY(1.5px)}
+#case .leftDeck:after{background:#131412;box-shadow:1px 0 0 #ffffff20}
+#case #stepRack{background:linear-gradient(#00000016,#00000005);border-top:1px solid #141413;box-shadow:inset 0 1px #ffffff1f}
+#case .laneTitle span,#case .bankStrip label,#case .rotary label{font-weight:590;color:#d7d3c9;letter-spacing:.045em;font-size:clamp(9px,.91cqw,13px)}
+#case :is(.rotary,.busRow,.autoStrip) output,#case #stepName{
+ color:var(--phosphor);text-shadow:var(--digitBloom);letter-spacing:-.014em;font-weight:400
+}
+#case .dialTicks:before{background:repeating-conic-gradient(from -141deg,#ded7c9 0deg 1.4deg,#0000 1.8deg 14deg)}
+#case .rotary:nth-child(odd) .dialTicks:before{opacity:.85}
+#case .rotary:not(.ivoryCap,.orange) .dialTicks i:after{
+ background:#ffd693;box-shadow:0 0 3px #ff6d0399,0 0 8px #ff4d0c6b
+}
+#case .rotary .dialTicks button:focus-visible{outline-offset:.3cqw}
+/* Moulded ivory rubber. Keep the orange selection and the individual
+   voice lights separate from the pad face. */
+#case .rubber:not(.chosen){
+ --rise:min(.46cqw,6%);color:#252522;
+ background:linear-gradient(#cfcec6,#afada3 86%,#828078 96%,#53534e);
+ box-shadow:inset 0 1px #fffffccc,inset 0 -1px 2px #24241f66,0 0 0 1px #10110f;
+}
+#case .rubber:not(.chosen):before{
+ content:"";position:absolute;inset:0 0 var(--rise);z-index:-1;pointer-events:none;
+ border-radius:inherit;
+ background:radial-gradient(ellipse 112% 88% at 20% -18%,#fffefa96,transparent),
+ linear-gradient(152deg,#f1f0eb,#e2e0da 73%,#d3d2cd);
+ box-shadow:inset .13cqw .17cqw .25cqw #fff,inset -.12cqw -.18cqw .29cqw #49474070,
+ inset 0 0 .3cqw #77756a57,0 .06cqw .12cqw #2627225c;
+}
+#case .rubber:not(.chosen):after{display:block;inset:1% 1% var(--rise);opacity:.085;mix-blend-mode:multiply}
+#case .rubber:not(.chosen) :is(b,kbd){text-shadow:0 1px #fff7}
+#case .rubber kbd{font-size:max(11px,1cqw)}
+#case .rubber:not(.chosen) kbd{opacity:.89}
+@media(max-width:820px){
+ #case .rubber kbd{font-size:max(10px,2.2cqw)}
+ #case .mpGrid:not(.beatGrid) .rubber b{font-size:max(14px,3.5cqw)}
+ #case .beatGrid .rubber b{font-size:max(10px,2.7cqw)}
+}
+#case .rubber:not(.chosen):hover:not(:active,.struck){filter:brightness(1.045) drop-shadow(.08cqw .26cqw .18cqw #000b)}
+#case .rubber.chosen{color:#190e07}
+#case .rubber.chosen kbd{opacity:1}
+#case .beatGrid .rubber>i{bottom:max(1.3cqw,11%)}
+#case .rubber:not(.chosen,.repeating)>i{
+ box-shadow:inset 0 1px 1px #0005,0 -1px #3c3b36bf,0 1px #fff8,0 0 0 1px #353634be
+}
+#case .mpGrid:not(.beatGrid) .rubber:not(.chosen,.vacant,.repeating,.struck,.sounding)>i{background:#6de6c0}
+#case .rubber:not(.chosen):is(.struck,.sounding)>i{background:#fff9dd;box-shadow:0 0 .64cqw 1px #ff7b22,0 0 0 1px #bf5814}
+#case .ivory:not(.ebony){color:#211f1a}
+#case .ivory.chosen:before,#case .ivory.struck:before{box-shadow:0 0 4px #ff6915}
+#case .busRow section,#case .synthLine .knobBank,#case .autoStrip label{border-color:#121210;box-shadow:inset 1px 0 #fff1}
+#case .busRow section:first-child{box-shadow:none}
+#case .seqKeys .cap.occupied i{background:#ff5e19;box-shadow:0 0 3px #ff5e19,0 0 0 1px #27140844}
+#case .seqKeys .cap.lit i{background:#572009;box-shadow:none}
+#case .seqKeys .cap.scan i{background:#e1fff7;box-shadow:0 0 5px 2px #40ffc3}
+#case .seqKeys .cap.scan{outline-color:#69ffce}
+#devices{padding:3px;gap:2px;border-radius:9px;background:#101110;box-shadow:0 1px #fff3,inset 0 1px 4px #000}
+#switchrack #devices button{border-radius:6px;background:var(--enamel);box-shadow:inset 0 1px #ffffff21;color:#dbd8d0;text-shadow:0 1px 1px #0008}
+#switchrack #devices button[aria-pressed=true]{
+ background:var(--keyGlass);color:#ffdfbc;box-shadow:var(--keyGlassEdge);
+ text-shadow:var(--digitBloom)
+}
+#switchrack #devices button:hover{filter:brightness(1.2)}
+#switchrack #tap{background:var(--enamel);box-shadow:var(--panelKey)}
+#switchrack #musicBpm,#switchrack #musicKey{color:var(--filament);text-shadow:var(--digitBloom)}
+#switchrack #musicBpm small{color:#cdcbc2;text-shadow:none}
+
+/* Keep readouts sharp. Reflections sit above the glass and do not catch input. */
+#case .labSignal,#case .studioBrowse,#case .vfd,#case #bandValues .frequencyLCD,#case #signalLCD{
+ border-color:#0a0a09;
+ background:linear-gradient(135deg,#161a19,#0a0e0e 52%,#101413);
+ box-shadow:var(--gasket);
+}
+#case .labSignal:after,#case .studioBrowse:before{
+ background:linear-gradient(162deg,#fff1,transparent 24%,transparent 70%,#ffffff06),linear-gradient(173deg,#fff0 20%,#ffffff04 44%,#0000 44.3%);
+ box-shadow:inset 0 1px #ffffff19;pointer-events:none
+}
+#case .labSignal .labPlayer strong,#case .labSignal strong{color:#f0ece1;letter-spacing:0}
+#case .labSignal :is(time,#labTime,#labRefClock){color:var(--filament);text-shadow:var(--digitBloom)}
+#case #labHead{background:#ffd18e;box-shadow:0 0 3px #ff6914}
+#case #labHead:before{border-top-color:#ffd18e}
+#case .labRange input,#case .autoStrip select{
+ background:linear-gradient(#ffffff14,transparent 39%),var(--anode),#141312;
+ color:#ffd49b;text-shadow:var(--digitBloom);border-color:#111;box-shadow:inset 0 2px 2px #000a,0 1px #ffffff24;
+}
+#case .labSide{border-color:#141413;box-shadow:inset 1px 0 #ffffff1f}
+#case .labTitle b{font-weight:600;color:#f5f0e7;letter-spacing:-.03em}
+#case #labRefs{scrollbar-width:thin;scrollbar-color:#82766b #242523}
+#case #labRefs .labRefDrop{border:1px dashed #aaa4938c;background:#15171144;box-shadow:inset 0 2px 5px #0002,0 1px #ffffff16;color:#d5d2ca}
+#case #labRefs .labRefDrop:hover{border-color:#ffb885;color:#ffd3a4;background:#29221d}
+#case #labRefs .labRecord{border-color:#ffffff16 transparent #151615;border-radius:3px}
+#case #labRefs .labRecord[data-chosen=true]{background:#ff8a3311;box-shadow:inset 3px 0 #ff7935}
+#case #labRefs .labRecord .labRefName{color:var(--silver);font-weight:550}
+#case #labRefs :is(.labMore,.labScore){color:#d7d1c7}
+#case #labRefs .labRecord button:not(.labRefPlay):hover{background:#ffffff0d;color:var(--filament)}
+#case #labRefs time,#labFit{color:#e5d1b4}
+#case #labRefs input[type=range]::-webkit-slider-runnable-track{background:#1d1d1c;box-shadow:inset 0 1px 1px #0009,0 1px #ffffff19}
+#case #labRefs .labRecord .labRefPlay[data-on=true]{background:var(--keyFire);box-shadow:var(--orangeEdge)}
+#case .studioIntake .studioPick{border-color:#111;box-shadow:inset 1px 0 #ffffff21}
+#case .studioIntake .studioBrowse{
+ background:linear-gradient(#ffffff09,#0000),radial-gradient(ellipse at 45% 42%,#38221766,#080b0b 80%),var(--anode),#0c0d0c;
+ border-radius:1.2cqw;border-width:2px
+}
+#case .studioIntake .studioBrowse span{color:#fee4c3}
+#case .studioIntake .sniffEmblem{filter:drop-shadow(0 0 .28cqw #ff752539)}
+.studioList,.studioURL input{box-shadow:inset 0 2px 3px #000a,0 1px #ffffff2b;border-color:#121210;background:linear-gradient(120deg,#151717,#1c1c1a)}
+@media(max-width:820px){
+ #case .plate strong{font-size:clamp(19px,4.8cqw,35px)}
+ #case .plate .slashMark{width:17px;height:15px;background:repeating-linear-gradient(90deg,#ff7332 0 4px,transparent 4px 6.5px)}
+ #case .plate{letter-spacing:0}
+ #case .labSide,#case .studioIntake .studioPick{box-shadow:none}
+ #case .labTitle b{font-size:16px}
+ #case .labSignal,#case .studioIntake .studioBrowse{border-radius:9px}
+}

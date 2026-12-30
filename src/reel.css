@@ -1,0 +1,5 @@
+svg.reelDisplay{display:block;max-width:100%;height:auto;background:#060909}
+@media (prefers-reduced-motion:no-preference){
+  .reelDisplay.running .spool{transform-origin:0 0;animation-name:feedTape;animation-timing-function:linear;animation-iteration-count:infinite}
+  @keyframes feedTape{to{transform:rotate(-360deg)}}
+}

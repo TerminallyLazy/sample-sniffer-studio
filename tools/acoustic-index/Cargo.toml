@@ -1,0 +1,22 @@
+[package]
+name = "studio-signatures"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rusty-chromaprint = "=0.3.0"
+rustfft = { version = "=6.4.1", optional = true, features = ["wasm_simd"] }
+
+[features]
+simd = ["dep:rustfft"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = true

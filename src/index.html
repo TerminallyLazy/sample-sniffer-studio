@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d1d1c">
+<title>Sample Sniffer — Studio</title>
+<style>/* CSS */</style>
+</head>
+<body class="rackMode">
+<div id="atmo" aria-hidden="true"><div id="phosphorField"></div></div>
+<header id="mast">
+ <div class="brand"><svg class="identity" aria-hidden="true" viewBox="0 0 41 26">
+   <defs><linearGradient id="caseMark" x2="0" y2="1"><stop stop-color="#ffbc7d"/><stop offset=".14" stop-color="#ff8d41"/><stop offset=".53" stop-color="#ff591b"/><stop offset=".96" stop-color="#f5420a"/></linearGradient></defs>
+   <g fill="url(#caseMark)" stroke="#ff7b33" stroke-width=".6" transform="translate(10 2) skewX(-20)">
+    <rect width="7.4" height="22" rx="1.2"/><rect x="10.65" width="7.4" height="22" rx="1.2"/><rect x="21.3" width="7.4" height="22" rx="1.2"/>
+    <path stroke="#ffdda2" opacity=".7" d="M1 1h5m5.65 0h5m5.65 0h5"/>
+   </g>
+  </svg>Sample Sniffer</div>
+ <nav id="tabs" aria-label="Workspaces">
+  <button id="labPage" aria-pressed="true"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-sniff" d="M3 8V5Q3 3 5 3H8M16 3h3q2 0 2 2v3M21 16v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M5 12h2.5l1.8-4 3.2 9 2.3-7.5 1.9 2.5H19"/><use class="litWire" href="#wire-sniff"/></svg>Sniff</button>
+  <button data-page="map" aria-pressed="false" title="Trace source samples"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-trace" d="M6 6.5C6 13 18 11 18 17.5M18 6.5c0 6.5-12 4.5-12 11M3.75 4.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0M15.75 4.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0M3.75 19.25a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0M15.75 19.25a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0"/><use class="litWire" href="#wire-trace"/></svg>Trace</button>
+  <button data-page="studio" aria-pressed="false"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-arrange" d="M5 3v3.5m0 4V21M12 3v11m0 4v3M19 3v6.5m0 4V21M2.8 7.1h4.4v3H2.8ZM9.8 14.4h4.4v3H9.8ZM16.8 10h4.4v3h-4.4Z"/><use class="litWire" href="#wire-arrange"/></svg>Arrange</button>
+  <button data-page="rack" aria-pressed="false"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-instruments" d="M4.5 3.4H9q1.1 0 1.1 1.1V9q0 1.1-1.1 1.1H4.5Q3.4 10.1 3.4 9V4.5Q3.4 3.4 4.5 3.4ZM15 3.4h4.5q1.1 0 1.1 1.1V9q0 1.1-1.1 1.1H15q-1.1 0-1.1-1.1V4.5q0-1.1 1.1-1.1ZM4.5 13.9H9q1.1 0 1.1 1.1v4.5q0 1.1-1.1 1.1H4.5q-1.1 0-1.1-1.1V15q0-1.1 1.1-1.1ZM15 13.9h4.5q1.1 0 1.1 1.1v4.5q0 1.1-1.1 1.1H15q-1.1 0-1.1-1.1V15q0-1.1 1.1-1.1Z"/><use class="litWire" href="#wire-instruments"/><path class="wirePoint" d="M6.7 6.7h.1"/></svg>Instruments</button>
+  <button data-page="gallery" aria-pressed="false"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-crates" d="M3 8.5h18l-1.4 12H4.4ZM6.2 8.2C7.7.9 16.3.9 17.8 8.2M9.7 8.2a2.4 2.4 0 0 1 4.6 0M9 12.5H15M5.5 5.6H3M18.5 5.6H21"/><use class="litWire" href="#wire-crates"/></svg>Crates</button>
+ </nav>
+ <div class="row actions">
+  <button class="dbtn" id="fileMenu" popovertarget="fileActions" title="Project files"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-file" d="M2.5 6.5q0-2 2-2h5l2.4 2.4h7.6q2 0 2 2V17q0 2-2 2h-15q-2 0-2-2ZM3 10h18"/><use class="litWire" href="#wire-file"/></svg>File<i data-i="ChevronDown"></i></button>
+  <button class="dbtn" id="runNotes" hidden><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-evidence" d="M14.3 3.3H6.5q-2 0-2 2v13.4q0 2 2 2h11q2 0 2-2V8.5ZM14 4v5h5M7.6 14h1.7l1-2 2.2 4.8 1.9-3.6 1 1h1"/><use class="litWire" href="#wire-evidence"/></svg><span>Evidence</span></button>
+  <div class="analysisActions" role="group" aria-label="Analysis">
+   <button class="dbtn" id="analyzeTrack" hidden><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-analyze" d="M10 3.5Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 3.5ZM18.5 2v6M15.5 5h6M19.5 17v4m-2-2h4"/><use class="litWire" href="#wire-analyze"/></svg><span>Analyze</span></button>
+   <button class="dbtn" id="analysisOptions" hidden title="Analysis options" aria-label="Analysis options" aria-haspopup="dialog"><i data-i="ChevronDown"></i></button>
+  </div>
+  <button class="icon" data-act="help" title="How to use Sample Sniffer (?)" aria-label="Help and shortcuts"><svg class="panelIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="glassWire" id="wire-help" d="M2.5 12a9.5 9.5 0 1 1 19 0a9.5 9.5 0 1 1-19 0M9.1 9.4C9.1 5.1 15 5.3 15 9c0 2.9-3 2.1-3 5"/><use class="litWire" href="#wire-help"/><path class="wirePoint" d="M12 17.6h.01"/></svg></button>
+ </div>
+</header>
+<div id="fileActions" popover="auto" class="studioMenu" role="group" aria-label="Project files">
+ <button data-act="newAnalysis" data-loaded><i data-i="Plus"></i>New analysis</button>
+ <button data-act="import"><i data-i="Upload"></i>Import song</button>
+ <button data-act="sourceDesk"><i data-i="LibraryBig"></i>Sources &amp; tools…</button>
+ <button data-act="sourceFolder"><i data-i="FolderOpen"></i>Source folder…</button>
+ <button data-act="collections"><i data-i="Library"></i>YouTube collections…</button>
+ <button data-act="recordingCoverage"><i data-i="Gauge"></i>Recording coverage…</button>
+ <button data-act="sources" data-loaded><i data-i="Library"></i>References</button>
+ <button data-act="unload" data-loaded><i data-i="X"></i>Unload recordings…</button>
+ <hr>
+ <button data-act="projectFile"><i data-i="FolderOpen"></i>Open project</button>
+ <button data-act="save" data-loaded title="Save project with audio"><i data-i="Save"></i>Save project</button>
+ <button data-act="chatReview" data-loaded><i data-i="AudioLines"></i>ChatGPT review…</button>
+ <hr data-loaded>
+ <button data-act="export" data-loaded><i data-i="Download"></i>Export WAV</button>
+ <button id="runApply" hidden title="Replace eligible mix cuts in the rebuild using measured links"><i data-i="Scissors"></i>Use linked cuts</button>
+ <button id="mapExport" hidden><i data-i="ListMusic"></i>Export passage map</button>
+</div>
+<div id="runStrip" hidden role="region" aria-label="Investigation">
+ <button id="runHistory" class="glassEnvelope" aria-label="Investigation activity" aria-describedby="runPhase" aria-controls="runPanel" aria-expanded="false" title="View activity">
+  <strong id="runPhase" role="status"></strong>
+  <svg id="runLamp" viewBox="0 0 56 30" width="56" height="30" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+   <defs>
+    <clipPath id="lampClearance"><rect x="2" y="1" width="52" height="28" rx="10"/></clipPath>
+    <path id="astraStar" d="M15 4Q16 13 24 15Q16 16 15 26Q14 16 6 15Q14 13 15 4ZM23 4v5m-2.5-2.5h5"/>
+    <path id="localTrace" d="M6 15h3l2-4 2.6 10 3.8-13.5 2.5 10L22 15h3"/>
+    <path id="loopSignal" d="M35 12a6.3 6.3 0 0 1 11-1l1.2 2m-4.6.1h4.8V8.6M47 18a6.3 6.3 0 0 1-11 1l-1.2-2m4.6-.1h-4.8v4.5"/>
+   </defs>
+   <g class="astraMark"><use href="#astraStar" class="tubeHalo"/><use href="#astraStar" class="tubeHot"/></g>
+   <g class="localMark"><use href="#localTrace" class="tubeHalo"/><use href="#localTrace" class="tubeHot"/></g>
+   <circle cx="41" cy="15" r="10.2" stroke="#e4c29c" stroke-opacity=".27" stroke-width="1.25" stroke-dasharray="1 3.01"/>
+   <g class="phaseMark" stroke-width="2.05">
+    <path id="finishedWire" class="finished" d="m35.6 15 3.7 3.8L46.8 11"/>
+    <g class="advancing"><path d="M41 8.5a6.5 6.5 0 1 1-6 9"/><circle cx="41" cy="15" r="1" fill="currentColor"/></g>
+    <path class="linking" d="m40 12 2-2a3.7 3.7 0 0 1 5 5l-2 2m-3 1-2 2a3.7 3.7 0 0 1-5-5l2-2m1.7 4.3 4.6-4.6"/>
+    <path class="faulted" d="M41 9V16.2m0 4.1v.4"/>
+    <path class="disconnected" d="M36 10l10 10m0-10L36 20"/>
+    <rect class="halted" x="36.2" y="10.2" width="9.6" height="9.6" rx="1.4"/>
+    <use class="recovering" href="#loopSignal"/>
+   </g>
+   <g class="tubeField" clip-path="url(#lampClearance)"></g>
+  </svg>
+  <span class="elapsedTube"><time id="runClock"></time></span><i data-i="ChevronDown"></i>
+ </button>
+ <span id="runMedia" hidden role="status" aria-atomic="true">
+  <span id="runMediaText"></span>
+  <svg class="mediaTube" viewBox="0 0 120 36" aria-hidden="true" focusable="false">
+   <defs>
+    <clipPath id="tubeClearance"><rect x="5" y="4" width="110" height="28" rx="14"/></clipPath>
+    <linearGradient id="tubeSocket" x1=".16" x2=".27" y2="1">
+     <stop stop-color="#0a0b0b"/><stop offset=".08" stop-color="#010202"/><stop offset=".62" stop-color="#191916"/>
+     <stop offset=".92" stop-color="#393733"/><stop offset="1" stop-color="#121310"/>
+    </linearGradient>
+    <linearGradient id="tubeNickel" x1="0" x2="1" y1=".19" y2=".33">
+     <stop stop-color="#847b6d"/><stop offset=".035" stop-color="#322e2c"/><stop offset=".105" stop-color="#aba297"/>
+     <stop offset=".215" stop-color="#302e2c"/><stop offset=".43" stop-color="#504b45"/><stop offset=".54" stop-color="#191a18"/>
+     <stop offset=".78" stop-color="#433d39"/><stop offset=".88" stop-color="#766a58"/><stop offset=".96" stop-color="#272626"/><stop offset="1" stop-color="#867f76"/>
+    </linearGradient>
+    <linearGradient id="tubeEnvelope" x2="0" y2="1">
+     <stop stop-color="#d4e6f7" stop-opacity=".13"/><stop offset=".06" stop-color="#e7ecff" stop-opacity=".04"/>
+     <stop offset=".21" stop-color="#f2f4ff" stop-opacity=".085"/><stop offset=".30" stop-opacity="0"/>
+     <stop offset=".59" stop-opacity="0"/><stop offset=".72" stop-color="#ffecc2" stop-opacity=".014"/>
+     <stop offset=".90" stop-color="#ff8c3b" stop-opacity=".12"/><stop offset="1" stop-color="#0a0908" stop-opacity=".84"/>
+    </linearGradient>
+    <linearGradient id="tubeSleeve" x2="1" y2="0">
+     <stop stop-color="#050607" stop-opacity=".98"/><stop offset=".058" stop-color="#1c1107" stop-opacity=".13"/>
+     <stop offset=".12" stop-opacity="0"/><stop offset=".9" stop-opacity="0"/><stop offset=".95" stop-color="#361901" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="tubeReflection" x2="1" y2="0">
+     <stop stop-color="#fffef8" stop-opacity=".8"/><stop offset=".093" stop-color="#fff" stop-opacity=".36"/>
+     <stop offset=".27" stop-color="#fff" stop-opacity=".07"/><stop offset=".38" stop-color="#fff" stop-opacity=".19"/>
+     <stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset=".91" stop-color="#fff" stop-opacity=".06"/>
+     <stop offset=".97" stop-color="#fff" stop-opacity=".48"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/>
+    </linearGradient>
+    <radialGradient id="tubeAmbient">
+     <stop stop-color="#ff6711" stop-opacity=".31"/><stop offset=".5" stop-color="#ff5308" stop-opacity=".15"/>
+     <stop offset=".84" stop-color="#e14602" stop-opacity=".04"/><stop offset="1" stop-color="#b44401" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tubeGrid" width="4.6" height="7.968" patternUnits="userSpaceOnUse">
+     <path id="tubeGridLink" d="M0 0v1.328l2.3 1.328v2.656L0 6.64v1.328m4.6 0V6.64L2.3 5.312m0-2.656 2.3-1.328V0" fill="none" stroke="#010101" stroke-opacity=".82" stroke-width=".48"/>
+     <use href="#tubeGridLink" transform="translate(0 .19)" stroke-width=".17"/>
+     <path d="M0 0v1.328l2.3 1.328v2.656L0 6.64v1.328m4.6 0V6.64L2.3 5.312m0-2.656 2.3-1.328V0" fill="none" stroke="#e8d9c3" stroke-opacity=".22" stroke-width=".21"/>
+    </pattern>
+    <g id="tubeAnchor">
+     <path fill="#060605" stroke="#b19f83" stroke-width=".16" d="M-1.15 0v1.85h.35V3H.8V1.85h.35V0"/>
+     <path d="M0 0V5" stroke="#12100f" stroke-width=".95"/><path d="M-.2 0V5" stroke="#877055" stroke-width=".3"/>
+     <path d="M-.67 3h1.34" stroke="#e8c198" stroke-width=".28"/>
+    </g>
+    <path id="tubeSignal" d="M16 17v2m3.5-5.5v9M23 10v16m3.5-11v6M30 12v12m3.5-8.5v5M37 17v2"/>
+    <g id="tubeEye">
+     <path d="M82.5 18Q94 3.4 105.5 18Q94 32.6 82.5 18Z"/>
+     <circle cx="94" cy="18" r="3.9"/>
+    </g>
+    <g id="tubeAtom">
+     <ellipse cx="60" cy="18" rx="12.8" ry="4.65"/>
+     <ellipse cx="60" cy="18" rx="12.8" ry="4.65" transform="rotate(60 60 18)"/>
+     <ellipse cx="60" cy="18" rx="12.8" ry="4.65" transform="rotate(-60 60 18)"/>
+    </g>
+   </defs>
+   <rect x=".35" y=".35" width="119.3" height="35.3" rx="17.65" fill="url(#tubeSocket)" stroke="#000" stroke-width=".6"/>
+   <rect x="1.6" y="1.5" width="116.8" height="33" rx="16.5" fill="#060606" stroke="url(#tubeNickel)" stroke-width=".43"/>
+   <rect x="3.3" y="2.55" width="113.4" height="30.9" rx="15.45" fill="#0b0a09" stroke="#000" stroke-width=".9"/>
+   <g clip-path="url(#tubeClearance)">
+    <rect width="120" height="36" fill="#120f0c"/>
+    <rect width="120" height="36" fill="url(#tubeGrid)"/>
+    <rect width="120" height="36" fill="url(#tubeSleeve)"/>
+    <use href="#tubeAnchor" transform="translate(43 4)"/><use href="#tubeAnchor" transform="translate(77 4)"/>
+    <use href="#tubeAnchor" transform="translate(43 32) rotate(180)"/><use href="#tubeAnchor" transform="translate(77 32) rotate(180)"/>
+    <use href="#tubeAnchor" transform="translate(5 18) rotate(-90)"/><use href="#tubeAnchor" transform="translate(115 18) rotate(90)"/>
+    <path d="M12 18h4m89 0h4M59 6v2m2 20v2" stroke="#705032" stroke-width=".66"/>
+   </g>
+   <g class="tubeWire" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="tubeSound">
+     <ellipse cx="26" cy="18" rx="21" ry="15" fill="url(#tubeAmbient)"/>
+     <use href="#tubeSignal" class="tubeHalo"/><use href="#tubeSignal" class="tubeCoil"/><use href="#tubeSignal" class="tubeHot"/>
+    </g>
+    <g class="tubeOrbit">
+     <ellipse cx="60" cy="18" rx="19" ry="15" fill="url(#tubeAmbient)"/>
+     <use href="#tubeAtom" class="tubeHalo"/><use href="#tubeAtom" class="tubeCoil"/><use href="#tubeAtom" class="tubeHot"/>
+    </g>
+    <g class="tubeSight">
+     <ellipse cx="94" cy="18" rx="21" ry="15" fill="url(#tubeAmbient)"/>
+     <use href="#tubeEye" class="tubeHalo"/><use href="#tubeEye" class="tubeCoil"/><use href="#tubeEye" class="tubeHot"/>
+    </g>
+    <g class="tubeFault"><path class="soundFault" d="m21 13 10 10m0-10L21 23"/><path class="sightFault" d="m89 13 10 10m0-10L89 23"/></g>
+   </g>
+   <circle class="tubeCore" cx="60" cy="18" r="2.35"/>
+   <g transform="rotate(-60 60 18)"><circle class="tubeElectron" r="1.85" fill="#fff1b0"/></g>
+   <g class="tubeField" clip-path="url(#tubeClearance)"></g>
+   <rect x="3.85" y="3.05" width="112.3" height="29.9" rx="14.95" fill="url(#tubeEnvelope)" stroke="url(#tubeNickel)" stroke-width=".38"/>
+   <g fill="none" stroke-linecap="round">
+    <path d="M4.9 18.3A13.8 13.8 0 0 1 18.7 4.5h82.6a13.8 13.8 0 0 1 13.8 13.8" stroke="url(#tubeReflection)" stroke-width=".42"/>
+    <path d="M6 18.7Q6 29.6 18.5 31H102Q113.5 29.7 114.3 18" stroke="#daa77a" stroke-opacity=".23" stroke-width=".33"/>
+    <path d="M12 6.9Q14 5.7 20 5.6H49M54 5.6H100Q105 5.6 108.8 8" stroke="url(#tubeReflection)" stroke-opacity=".64" stroke-width=".79"/>
+    <path d="M7.4 12Q8.7 8.8 13 6.9m2.7-.9 3.4-.46M107 28.4a12 12 0 0 0 4.6-4.1" stroke="#fafcff" stroke-opacity=".6" stroke-width=".29"/>
+    <path d="M21 31h12m17 0h21m14 0h9" stroke="#ff994e" stroke-opacity=".41" stroke-width=".31"/>
+   </g>
+   <path d="M8 12q3-6 11-7h24m2 0h17m38 0q6 0 10 4" stroke="#fff" stroke-opacity=".23" stroke-linecap="round" fill="none"/>
+   <path d="M7 16q-1 6 3 10m101-15q3 4 2 9m-8 10q-3 1-9 1H73" stroke="#ffe5cd" stroke-opacity=".2" stroke-linecap="round" fill="none"/>
+  </svg>
+ </span>
+ <span id="runStep" role="status"></span>
+ <button id="runFollow" hidden aria-pressed="true"><i data-i="Radio"></i><span>Following</span></button>
+ <button id="skipWebStem" hidden title="Keep the mix scan and skip separation this time">Mix only</button>
+ <button id="runStop" hidden><i data-i="Square"></i> Stop</button>
+ <button id="runResume" hidden>Resume</button>
+ <button id="runDismiss" hidden title="Hide status" aria-label="Hide status"><i data-i="X"></i></button>
+</div>
+<aside id="runPanel" hidden aria-label="Activity history">
+ <div class="runTitle"><strong>Activity</strong><button id="runClose" aria-label="Close activity"><i data-i="X"></i></button></div>
+ <label id="runMonitor" class="monitorChoice" hidden><input type="checkbox" id="runListen" aria-labelledby="runListenLabel" aria-describedby="runListenHint"><span><b id="runListenLabel">Monitor audio</b><small id="runListenHint">Hear Astra’s excerpts and A/B comparisons.</small></span></label>
+ <div id="runSources"></div><div id="runEvents"></div>
+</aside>
+<section id="equipment" aria-label="Instruments and mix">
+ <div id="bench">
+  <div id="switchrack"><nav aria-label="Choose instrument" id="devices"></nav><div class="spacer"></div><div class="rackHistory"><button data-act="undo" title="Undo (⌘ Z)" aria-label="Undo"><i data-i="Undo2"></i></button><button data-act="redo" title="Redo (⇧ ⌘ Z)" aria-label="Redo"><i data-i="Redo2"></i></button></div><button id="musicKey" title="Detected tempo, key and alternatives"></button><button id="musicBpm" title="Set tempo or inspect detection"></button><button id="tap" title="Tap along with the beat">Tap</button></div>
+  <div id="case" aria-live="off"><i class="fastener nw" aria-hidden="true"></i><i class="fastener ne" aria-hidden="true"></i><i class="fastener sw" aria-hidden="true"></i><i class="fastener se" aria-hidden="true"></i><div id="unit"></div><div id="stepRack"></div></div>
+ </div>
+ <div id="waitRack" hidden><i class="spinner"></i><span>Listening…</span><button data-act="cancel">Cancel</button></div>
+</section>
+<section id="mapRoom" aria-label="Interactive sample trace">
+ <button id="mapLoad" class="btn primary" data-drop-role="song" data-act="import" hidden><i data-i="Upload"></i>Import song</button>
+ <div id="mapBar" class="row">
+  <button class="mapWatch" data-act="watch" id="mapWatch"><i data-i="Clapperboard"></i>Replay cuts</button>
+  <div id="traceViews" role="group" aria-label="Trace view" hidden>
+   <button id="traceMap" aria-label="Source map" title="Source map"><i data-i="AudioWaveform"></i>Map</button>
+   <button id="mapList" aria-label="Passage list" title="Passage list"><i data-i="ListMusic"></i>List</button>
+   <button id="runMap" aria-label="Edit passages" title="Edit passage timing"><i data-i="Scissors"></i>Edit</button>
+  </div>
+  <button id="tryCompare" title="Play target, current and proposed audio" hidden>Hear A/B</button>
+  <span id="investigationStatus" aria-live="off" hidden></span>
+  <span id="evidenceCount"></span>
+  <div class="spacer"></div>
+  <div id="tracePlay" class="row"></div>
+  <div id="mapEdits" class="row">
+   <button class="icon" data-act="undo" title="Undo" aria-label="Undo"><i data-i="Undo2"></i></button>
+   <button class="icon" data-act="redo" title="Redo" aria-label="Redo"><i data-i="Redo2"></i></button>
+   <b class="sep"></b>
+   <button class="icon" data-act="snap" title="Snap chops to the beat grid (G)" aria-label="Snap to beat"><i data-i="Magnet"></i></button>
+  </div>
+  <b class="sep"></b>
+  <button class="icon" aria-label="Zoom out on trace" data-tm="out"><i data-i="Minus"></i></button>
+  <button id="mapRatio" data-tm="fit" title="Fit trace (F)" aria-label="Fit trace">100%</button>
+  <button class="icon" aria-label="Zoom in on trace" data-tm="in"><i data-i="Plus"></i></button>
+ </div>
+ <div id="traceView">
+  <div id="field">
+   <canvas id="dust" aria-hidden="true"></canvas>
+   <canvas id="pathways" aria-hidden="true"></canvas>
+   <canvas id="stream" aria-hidden="true"></canvas>
+   <svg id="hitPaths" xmlns="http://www.w3.org/2000/svg" aria-label="Paths from slices to hits"></svg>
+   <div id="originalPlate" class="tracePlate" data-plate="source">
+     <div class="discBox"></div>
+     <div class="land">
+      <div class="ticks" data-scale="source"></div>
+      <div class="glassLane"><canvas class="display"></canvas><div class="hits"></div><div class="hand"></div></div>
+      <div class="dots"></div>
+     </div>
+   </div>
+   <div id="beatPlate" class="tracePlate" data-plate="beat">
+     <div class="discBox"></div>
+     <div class="land">
+      <div class="ticks" data-scale="beat"></div>
+      <div class="glassLane"><canvas class="display"></canvas><div class="hits"></div><div class="hand"></div></div>
+      <div class="dots"></div>
+     </div>
+   </div>
+  </div>
+  <div id="traceSpin" hidden><span class="spinner"></span><span id="traceProgress">Analyzing…</span><button data-act="cancel">Cancel</button></div>
+  <div id="traceTip" hidden></div>
+ </div>
+ <div id="mapTools" class="row">
+  <div id="listenMode" class="row">
+   <button data-act="mode-source">Source</button>
+   <button data-act="mode-target">Target</button>
+   <button data-act="mode-rebuild">Rebuild</button>
+  </div>
+  <div id="mapHint"></div>
+  <div class="row" id="quickEdit">
+   <button data-act="manual" title="Create chop (C)" aria-label="Create chop"><i data-i="Plus"></i><span>Chop</span></button>
+   <button data-act="split" title="Split (S)" aria-label="Split"><i data-i="Scissors"></i><span>Split</span></button>
+   <button data-act="dup" title="Duplicate (D)" aria-label="Duplicate"><i data-i="Copy"></i></button>
+   <button data-act="delete" title="Delete chop" aria-label="Delete chop"><i data-i="Trash2"></i></button>
+   <b class="sep"></b>
+   <button data-act="detail" title="Trim and inspect the selected chop"><i data-i="SlidersHorizontal"></i><span>Edit chop</span></button>
+  </div>
+ </div>
+ <div id="traceStrip"></div>
+</section>
+<section id="gallery" hidden aria-label="Record gallery"></section>
+<aside id="remote" hidden aria-label="Floating agent console">
+ <div class="remoteCap row"><i data-i="GripVertical"></i><strong>Console</strong><div class="spacer"></div><span class="engine">Studio</span><button id="closeRemote" aria-label="Dismiss console" class="icon"><i data-i="X"></i></button></div>
+</aside>
+<div id="wheelMenu" hidden></div>
+<main id="space" aria-label="Studio canvas">
+<div id="plane">
+<aside id="crate" class="module rack" aria-label="Record crate">
+<div class="rail row"><i data-i="GripVertical"></i><button class="selectcrate" data-act="crates" title="Manage crates"><i data-i="Library"></i><span id="crateName">My crate</span><i data-i="ChevronDown"></i></button><div class="spacer"></div></div>
+<div class="rackface">
+<div id="shelf"></div>
+<div class="sleeveNav row"><button data-act="prevRecord" class="icon" aria-label="Previous sleeve"><i data-i="ChevronLeft"></i></button><button data-act="cue" id="recordTitle"></button><button data-act="nextRecord" class="icon" aria-label="Next sleeve"><i data-i="ChevronRight"></i></button></div>
+<button class="btn youtubebtn" data-act="addlink"><svg width="19" height="16" viewBox="0 0 20 15"><rect x="0" y="0" width="20" height="15" rx="4" fill="#fb624c"/><path d="M8 4.3v6.4L14 7.5Z" fill="#fff"/></svg>Add YouTube link</button>
+<div class="dock">
+<div id="deck" role="group" aria-label="Turntable" data-drop-role="crate">
+ <div class="deckBed" aria-hidden="true"></div>
+ <button id="platter" aria-label="Scratch record" aria-pressed="false" title="Drag the vinyl to scratch · Tap to start or stop">
+  <span class="recordRim"></span><span id="spindle"><span class="discLabel"><span></span></span></span><span class="discPin"></span>
+ </button>
+ <div class="armPivot"></div><span id="arm"><span class="headshell" title="Drag the needle to cue"></span></span>
+ <div class="pitchWell"><input type="range" min="-8" max="8" value="0" step=".1" id="deckPitch" aria-label="Turntable pitch" title="Pitch ±8% · Double-click to reset"></div>
+ <button id="deckStart" aria-label="Start turntable" title="Start turntable" aria-pressed="false"><i data-i="Play"></i></button>
+ <button id="deckSpeed" aria-label="45 rpm" aria-pressed="false" title="Switch to 45 rpm"><span>33</span><span>45</span></button>
+ <div class="cueWell"><canvas id="deckPeaks" aria-hidden="true" width="512" height="60"></canvas><input id="deckCue" type="range" aria-label="Cue record" title="Cue record" min="0" max="1000" value="0" step="1"></div>
+</div>
+<div class="meterrow row"><span id="lamp"></span><select id="deckRecord" aria-label="Turntable recording" hidden></select><time id="deckTime">00:00.00</time><div class="spacer"></div><div id="meters"><span></span></div></div>
+</div></div>
+</aside>
+<section class="module" id="arrangement" aria-label="Arrangement">
+<div class="rail row"><i data-i="GripVertical"></i><i data-i="AudioLines"></i><h2>Arrangement</h2><div class="spacer"></div><div class="modes row" id="modes"></div><div class="spacer"></div><div id="arrangeZoom" class="row" role="group" aria-label="Timeline zoom" hidden>
+ <button data-act="out" class="icon" aria-label="Zoom out" title="Zoom out (−)"><i data-i="Minus"></i></button>
+ <button id="arrangeScale" data-act="fitTimeline" aria-label="Fit entire timeline" title="Fit entire timeline (0)">1×</button>
+ <button data-act="in" class="icon" aria-label="Zoom in" title="Zoom in (+)"><i data-i="Plus"></i></button>
+ <input id="zoom" type="range" min="0" max="1" value="0" step="any" aria-label="Zoom timeline">
+</div><button class="btn compact" id="watch" data-act="watch" title="Replay cuts"><i data-i="Clapperboard"></i>Replay cuts</button></div>
+<div id="studio">
+<div class="deck">
+<div id="sourceRow" class="track"><div id="sourceInfo" class="trackinfo"></div><div id="source" class="lane"></div><div id="sourcePan" class="arrangePan" hidden><i></i><input type="range" min="0" max="100000" step="1" aria-label="Pan source recording"></div></div>
+<div class="track rule"><div id="beatInfo" class="trackinfo"></div><div id="ruler" class="lane"></div></div>
+<div class="track"><div id="targetInfo" class="trackinfo"></div><div id="target" class="lane"></div></div>
+<div class="track"><div id="rebuildInfo" class="trackinfo"></div><div id="rebuild" class="lane"></div><div id="trackPan" class="arrangePan" hidden><i></i><input type="range" min="0" max="100000" step="1" aria-label="Pan target and rebuild"></div></div>
+<div id="cursor"><b></b></div><div id="srcCursor"></div>
+</div>
+<div id="toolbar" class="row"></div>
+<div id="loading" hidden></div>
+</div>
+</section>
+<section class="module" id="sampler" aria-label="Sampler">
+<div class="rail row"><i data-i="GripVertical"></i><i data-i="Drum"></i><h2>Sampler</h2><div class="spacer"></div><span id="samplerLabel"></span><div class="slots"></div></div>
+<section id="inspector"></section>
+</section>
+<section class="module" id="output" aria-label="Master output">
+<div class="rail row"><i data-i="GripVertical"></i><i data-i="SlidersVertical"></i><h2>Master</h2><div class="spacer"></div><button class="icon" id="muteMaster" data-act="muteMaster" title="Mute master" aria-label="Mute master"><i data-i="Volume2"></i></button></div>
+<div class="masterface">
+<div class="vu"><div id="gauge" aria-hidden="true"></div></div>
+<div id="eq"></div>
+<div class="masterFade"><span class="faderRail"><span class="slide"></span><span class="fscale"></span><input type="range" id="volume" min="0" max="1" step=".01" value=".78" aria-label="Monitor volume"></span><output id="level"></output></div>
+</div>
+</section>
+<section class="module" id="agent" hidden aria-label="Agent console">
+<div class="rail row"><i data-i="GripVertical"></i><i data-i="Sparkles"></i><h2>Console</h2><div class="spacer"></div><span class="engine">Studio</span></div>
+<div id="agentbody">
+<div id="controlFace"></div><div id="hostcontrol"></div>
+<section id="reviewLive" class="row" hidden><span id="reviewLine"></span><button id="caseDetails" data-act="agent" class="btn compact" hidden>Activity</button><div class="spacer"></div><button class="btn compact" id="listenLive">Play comparisons</button><button class="icon" data-act="agent" title="Review options" aria-label="Review options"><i data-i="Settings2"></i></button></section>
+<div id="messages" aria-live="polite" role="log"></div>
+<div id="agenttools" class="row"></div>
+<form id="promptForm"><input aria-label="Studio command" id="prompt" autocomplete="off" maxlength="2000" placeholder="Type a studio command…"><button type="submit" aria-label="Run command"><i data-i="ChevronRight"></i></button></form>
+</div></section>
+</div>
+</main>
+<nav id="bar" aria-label="Workspace controls">
+<div class="row glass" id="camera">
+<button class="icon" data-cam="out" title="Zoom out on canvas" aria-label="Zoom out on canvas"><i data-i="Minus"></i></button>
+<button data-cam="reset" id="ratio" title="Reset canvas zoom">100%</button>
+<button class="icon" data-cam="in" title="Zoom in on canvas" aria-label="Zoom in on canvas"><i data-i="Plus"></i></button>
+<b class="sep"></b>
+<button class="icon" data-cam="fit" title="Fit all windows (F)" aria-label="Fit all windows"><i data-i="Scan"></i></button>
+</div>
+<div class="row glass" id="switcher">
+<button data-open="crate" aria-label="Crate" title="Show record crate"><i data-i="Library"></i><span>Crate</span></button>
+<button data-open="arrangement" aria-label="Arrangement" title="Show arrangement"><i data-i="AudioLines"></i><span>Arrange</span></button>
+<button data-open="sampler" aria-label="Sampler" title="Show sampler"><i data-i="Drum"></i><span>Sampler</span></button>
+<button data-open="output" aria-label="Master output" title="Show master"><i data-i="SlidersVertical"></i><span>Master</span></button>
+<b class="sep"></b>
+<button data-cam="tile" title="Tile studio windows (T)" id="tile"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.65" fill="none"><rect x="2" y="2" width="5" height="16" rx="1"/><rect x="10" y="2" width="8" height="7" rx="1"/><rect x="10" y="12" width="8" height="6" rx="1"/></svg><span>Tile</span></button>
+</div>
+</nav>
+<footer id="consoleBase">
+<div class="row projectBlock"><div class="cover"></div><div class="title"><span id="title">No song</span></div></div>
+<div class="transport row">
+<div class="row controls">
+<button class="icon" data-act="back" title="Previous beat (←)" aria-label="Previous beat"><i data-i="SkipBack"></i></button>
+<button class="icon go" data-act="play" id="play" title="Play or pause (Space)" aria-label="Play"><i data-i="Play"></i></button>
+<button class="icon" data-act="forward" title="Next beat (→)" aria-label="Next beat"><i data-i="SkipForward"></i></button>
+<button class="icon" id="loop" data-act="loop" title="Loop (L)" aria-label="Loop"><i data-i="Repeat"></i></button>
+</div>
+<div class="clock row"><span class="glassEnvelope transportGlass"><span id="time">00:00.00</span></span><span class="total"> / <span id="total">00:00.00</span></span><b class="sep"></b><button id="meta" aria-label="Tempo and key"></button><div id="rackMonitor" role="group" aria-label="Playback source"><button data-act="mode-target" title="Play the original track">Song</button><button data-act="mode-rebuild" title="Play the rebuild with layered patterns">Mix</button></div></div>
+</div>
+<button id="agentLaunch" data-open="agent" title="Open agent console (⌘ K)" class="glass"><svg class="keyDeck" viewBox="0 0 50 33" width="50" height="33" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+<circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="10"/><path d="M3 16 15 29H35L47 16M14 23H36" stroke="#c2d9ea"/><path d="M12 5v7l-6 3.5m6-3.5 6 3.5M33 7l5 5 6-2m-6 2-2 6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="38" cy="12" r="2" fill="currentColor"/><rect x="22" y="25" width="6" height="6" fill="#121215"/></svg>
+<span class="keyWords"><b>Console</b><small id="keyReading">Studio only</small></span><kbd>⌘ K</kbd></button>
+</footer>
+<div id="status" class="row" hidden></div>
+<input type="file" hidden id="deckFile" accept="audio/*,video/*,.mp3,.wav">
+<input type="file" hidden id="targetFile" multiple accept="audio/*,video/*,.mp3,.wav">
+<input type="file" hidden id="sourceFiles" multiple accept="audio/*,video/*,.mp3,.wav">
+<input type="file" hidden id="projectFile" accept=".sniff,.json">
+<section id="motionDesk" aria-label="Sample trace" hidden></section>
+<dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
+<div id="drop" hidden>Drop song</div>
+<script>(()=>{'use strict';
+/* SCRIPT */
+})();</script>
+<!-- LICENSES -->
+</body></html>

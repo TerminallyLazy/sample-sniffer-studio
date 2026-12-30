@@ -1,0 +1,127 @@
+/* The dial shafts have a stationary knurled collar, turned face and an
+   engraved index. The light source stays put as the index rotates. */
+:root{
+ --lathe:repeating-radial-gradient(circle at 50% 50%,#fff0 0 .68px,#ffffff16 1.02px,#0001 1.48px,#0000 1.96px);
+ --specular:conic-gradient(from -6deg,#ffffff2b,transparent 7%,#0002 15%,#ffffff1f 21%,
+   #fff5 24%,transparent 27%,#0002 32%,#fff1 38%,#fff4 40.5%,#fff1 44%,#0003 52%,
+   #ffffff05 62%,#fff4 66%,#0002 71%,#18130c12 76%,#fff5 83%,#ffffff18 87%,#0001 94%,#ffffff2b);
+ --knurl:repeating-conic-gradient(from 1deg,#ffffff5e 0deg,#0000 1.3deg,#0006 2.6deg,#0000 4deg);
+ --plated:conic-gradient(from 35deg,#393b3e,#c9c5bc 12%,#626362 15%,#383735 26%,#989691 35%,
+  #242422 42%,#444441 55%,#ebe5d9 65%,#99958e 74%,#f7f4ea 79%,#77736c 83%,#393b3e)
+}
+#case .dialTicks{
+ --metal:linear-gradient(142deg,#525355,#343638 46%,#242526 89%);
+ --lip:linear-gradient(145deg,#474849,#1e1e20 48%,#121214);
+ --index:#ffe09c;--indexLight:0 0 3px #ff691080,0 0 9px #ff771942;
+ --flare:.43;
+}
+#case .rotary.orange .dialTicks{
+ --metal:linear-gradient(146deg,#ff893a,#f15b15 70%,#c74506);
+ --lip:linear-gradient(142deg,#f97730,#aa340b 48%,#491406);
+ --index:#271608;--indexLight:0 1px .5px #ffd6a670;--flare:.56
+}
+#case .rotary.ivoryCap .dialTicks{
+ --metal:linear-gradient(150deg,#eee5d1,#c3b9a5 60%,#a09580);
+ --lip:linear-gradient(142deg,#bdb3a3,#6b6354 48%,#413c34);
+ --index:#251e15;--indexLight:0 1px #fff8;--flare:1
+}
+#case .rotary.blueCap .dialTicks{
+ --metal:linear-gradient(135deg,#6095ac,#385b78 39%,#223c53);
+ --lip:linear-gradient(142deg,#426381,#233849 48%,#0c1a26);
+ --index:#eeffff;--indexLight:0 0 3px #6bdbfe55;--flare:.7
+}
+#case .dialTicks button{
+ width:78%;height:78%;border:1px solid #171513;padding:0;
+ background:var(--knurl),var(--lip);filter:none;
+ box-shadow:inset 0 1px 1px #ffffff40,inset 0 -.26cqw .1cqw #0004,
+   0 .17cqw .06cqw #12120f,0 .19cqw .08cqw .06cqw #0b0c0c,0 .24cqw .08cqw .06cqw #ffffff40,
+   .16cqw .42cqw .37cqw #090807b0,.35cqw .58cqw .58cqw #0004
+}
+#case .dialTicks button:before,#case .dialTicks button:after{
+ content:"";display:block;position:absolute;inset:5.7% 6% 8.35%;pointer-events:none;
+ border-radius:50%;background:var(--metal);
+ box-shadow:inset 0 .12cqw .07cqw #fff8,inset .08cqw .07cqw .06cqw #fffc,
+  inset -.06cqw -.12cqw .07cqw #0007,0 0 .1cqw #000c,0 .16cqw .12cqw #0006
+}
+#case .dialTicks button:after{
+ background:var(--lathe),var(--specular);opacity:var(--flare);mix-blend-mode:normal;box-shadow:none
+}
+#case .dialTicks button:hover{filter:brightness(1.1)}
+#case .dialTicks button:active{filter:brightness(1.06)}
+#case .dialTicks i{transform-origin:50% 49%;z-index:1}
+#case .dialTicks button i:after,#case .rotary:not(.ivoryCap,.orange) .dialTicks i:after{
+ background:var(--index);width:max(2px,4.7%);height:28%;top:5%;left:50%;transform:translateX(-50%);
+ box-shadow:0 0 0 .06cqw #19150d99,inset 0 .13cqw .09cqw #0004,var(--indexLight);
+}
+#case .dialTicks:before{filter:drop-shadow(0 -.6px .3px #090a09)}
+#case .dialTicks:after{
+ content:'';pointer-events:none;position:absolute;inset:0;border-radius:50%;
+ background:repeating-conic-gradient(from -134deg,#d8d2c298 0deg .95deg,#0000 1.25deg 14deg);
+ mask:radial-gradient(closest-side,transparent 94%,black 95%) intersect,
+ conic-gradient(black 0 139deg,transparent 139deg 221deg,black 221deg)
+}
+#case .rotary label,#case .laneTitle span,#case .labTitle b{text-shadow:0 -.8px .4px #111}
+#case input[type=range].lever{
+ --rule:repeating-linear-gradient(#d6d1bfaa 0 1.2px,#0000 1.3px 10%);
+ --halfRule:repeating-linear-gradient(#e0d7c580 0 .8px,#0000 1px 5%);
+ background:
+  linear-gradient(#ffc280,#ff7334) left center/20% 2px no-repeat,
+  linear-gradient(#ffc280,#ff7334) right center/20% 2px no-repeat,
+  var(--rule) left top/20% 100% no-repeat,var(--rule) right top/20% 100% no-repeat,
+  var(--halfRule) left top/9% 100% no-repeat,var(--halfRule) right top/9% 100% no-repeat;
+}
+#case input.lever::-webkit-slider-runnable-track{
+ background:#0e0e0d;box-shadow:inset .12cqw .16cqw .11cqw #000,1px 1px 1px #ffffff4a,0 0 .25cqw #0006
+}
+#case input.lever::-moz-range-track{width:.5cqw;background:#0e0e0d;border-radius:1cqw;box-shadow:1px 1px 1px #ffffff4a}
+#case input.lever::-webkit-slider-thumb{filter:drop-shadow(0 .08cqw .13cqw #000b) drop-shadow(.18cqw .31cqw .26cqw #0009)}
+#case input.lever::-moz-range-thumb{filter:drop-shadow(0 .08cqw .13cqw #000b) drop-shadow(.18cqw .31cqw .26cqw #0009)}
+#case .busRow section{background:linear-gradient(90deg,#fff0,#fff1 60%,#0001);background-size:100% 200%;background-blend-mode:soft-light}
+
+/* Rolled lip, counterbores and a recessed rail around the panel. */
+#case:before{
+ content:"";pointer-events:none;position:absolute;inset:0;z-index:4;border-radius:inherit;
+ box-shadow:inset .8px 1.1px 1px #fff7,inset -1px -1.4px 1px #070706e0,inset 0 0 0 3px #22212057,
+ inset 0 0 0 4px #faf6e610,inset 0 0 9px 3px #12111030
+}
+#case:after{mix-blend-mode:overlay;opacity:.115}
+#case .fastener{background-size:91%;background-color:#0f1010;box-shadow:0 -.7px 1px #0a0a0a,0 1px 1px #fff7,inset 0 .04cqw .16cqw #080806}
+#case #labRefs .creditRow{border-color:#ffffff1a}
+#case #labRefs .creditRow strong{color:#f0e8db}
+#case #labRefs .creditRow span,#case .labGrid .labSide #labLog{color:#d5cec1}
+#case #labRefs .creditRow small{color:var(--filament)}
+#case #labRefs .videoCandidate button{color:#251409}
+#case .studioIntake #recordSeat,#case .labSide #recordSeat{isolation:isolate}
+#deck{background:var(--grain),linear-gradient(128deg,#62605a 8%,#3f3f3d 44%,#2b2b2a 80%,#494741)}
+.deckBed:before,.deckBed:after{
+ background:linear-gradient(138deg,transparent 35%,#121211 41% 55%,#bab9ac 60%,transparent 62%),var(--plated);
+ box-shadow:0 1px 1px #fff4,0 -1px 1px #070707,0 0 0 .34cqw #151412
+}
+#deck .deckBed:after{transform:rotate(79deg)}
+#deck .discPin{
+ background:radial-gradient(circle at 34% 32%,#fefff9,transparent 39%),var(--plated);
+ box-shadow:0 0 0 .51cqw #161312,inset 0 0 .3cqw #fff9,0 .88cqw .67cqw .3cqw #1009008f
+}
+.discPin:before{content:'';position:absolute;inset:12%;border-radius:50%;background:linear-gradient(133deg,#eee7db,#b2ab9d 57%,#73706b);box-shadow:0 .12cqw .1cqw #0008}
+#deck .discLabel{
+ background:var(--lathe),radial-gradient(circle,#e04918 0 28%,#962c0a 29% 30%,#ff6128 31% 62%,#bf2910 63% 64%,#ff7c36 65%)
+}
+#deck .armPivot{background:radial-gradient(closest-side,#151515 72%,#272623 74%,#fff2 78%,#0002 83%,#0c0d0d 92%),var(--plated)}
+#deck .pitchWell{left:85.6%;width:12.5%}
+#deck .pitchWell:before{background:linear-gradient(#0000 49.1%,#ff9b4b 49.4% 50.6%,#0000 50.9%),repeating-linear-gradient(#e4dfd8 0 .4cqw,#0000 .4cqw 6.18%)}
+#deck #deckSpeed{
+ background:var(--smoked),#211914;overflow:hidden;
+ box-shadow:var(--gasket)
+}
+#deck .cueWell{background:linear-gradient(#ffffff1b,#0000 55%),repeating-linear-gradient(90deg,transparent 0 9.6%,#ded7bd1a 9.7% 10%),#101312}
+#deck .cueWell:after{box-shadow:inset 0 .55cqw 1.2cqw #0008}
+#deck:not(.running) #deckStart{background:linear-gradient(143deg,#faf8ef,#dcd8ca 53%,#b4ac9f)}
+#deck .meterrow #meters,#recordSeat #meters{box-shadow:0 .6px .9px #ffffff38,inset 0 2px 3px #000}
+#mast .brand{justify-self:start}
+@media(max-width:680px){
+ #tabs button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;line-height:1.08}
+ #tabs button .panelIcon{display:block;width:16px;height:16px}
+}
+@media(min-width:491px) and (max-width:680px){
+ #tabs button{flex-direction:row;gap:5px}
+}

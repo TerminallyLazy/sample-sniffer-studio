@@ -1,0 +1,19 @@
+.codexSetup .codexLink{display:flex;align-items:center;gap:16px;background:#0b0f11;padding:12px;border-radius:8px;box-shadow:inset 0 1px 7px #000,0 1px #fff;color:#ecece5}
+.codexLink>div:first-child{width:26%;flex:none}
+.codexLink svg{display:block;width:100%;max-height:72px}
+.codexLink>div+div{display:grid;min-width:0;gap:5px;font:14px/1.35 var(--mono)}
+.codexLink strong{font-weight:400;color:#ffb263}
+.codexLink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dialog .codexSetup p{line-height:1.48;overflow-wrap:anywhere;margin:14px 0}
+.codexSetup details{margin-bottom:18px;font-size:14px}
+.codexSetup summary{cursor:pointer}
+.codexSetup .caseButtons{display:flex;gap:10px;flex-wrap:wrap}
+.codexSetup .btn{min-height:42px;font-size:14px;text-decoration:none}
+#dialog .codexSetup .analysisLimit{margin:12px 0 20px}
+#dialog .inspectTrack #producerRequest{min-height:60px;width:100%;resize:vertical;font:15px/1.4 Inter,system-ui,sans-serif}
+#dialog .inspectTrack .agentConsent p{font-size:14px}
+#agentbody #promptForm:focus-within{outline:1px solid #ff702e}
+#agentbody #promptForm input{min-width:0;font-size:14px}
+#agentbody #promptForm input::placeholder{font-size:14px;color:#b4bcba}
+#agentbody #promptForm button:disabled{opacity:.5}
+#dialog .inspectTrack #producerRequest::placeholder{color:#afb5b5;opacity:1}

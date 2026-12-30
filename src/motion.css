@@ -1,0 +1,74 @@
+/* An independent instrument, anchored above Sniff's scope until moved. */
+#motionDesk{
+ position:fixed;z-index:56;isolation:isolate;
+ border-radius:16px;border:1px solid #a4e2ff65;
+ padding:0 10px;max-height:calc(100dvh - 16px);overflow:auto;
+ color:#e9f7fa;font:500 14px Inter,system-ui,sans-serif;
+ box-shadow:inset 0 1px #defaff30,inset 0 0 22px #34879a13,0 24px 55px #0009,0 3px 12px #0006,0 0 0 4px #06151b1c;
+ background:linear-gradient(122deg,#122b37f7,#0a1923ed 54%,#08191df7);
+ backdrop-filter:blur(24px) saturate(.5);container-type:inline-size;
+}
+#motionDesk.wide{box-shadow:0 0 0 101vmax #020910a6,0 24px 55px #0009}
+#motionDesk button{height:32px;min-width:32px;gap:6px;border-radius:6px;color:#c6d6e1;font:500 13px Inter,system-ui,sans-serif;white-space:nowrap;justify-content:center;padding:0 8px;transition:background-color .12s}
+#motionDesk button:disabled{opacity:.32}
+#motionDesk button:focus-visible{outline:2px solid #aeefff;outline-offset:1px}
+#motionDesk button:enabled:hover{background-color:#89e5ff21;color:#f6ffff}
+#motionDesk button:enabled:active{transform:translateY(1px);filter:brightness(1.3)}
+#motionDesk .motionBar{display:flex;align-items:center;gap:5px;min-height:49px}
+#motionDesk .motionTransport{min-height:54px}
+#motionHandle{cursor:grab;touch-action:none;user-select:none}
+#motionHandle>svg{color:#7fa8b3}
+#motionHandle strong{font-size:15px;letter-spacing:-.025em;margin-right:auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#motionDesk #motionFollow[aria-pressed=true]{color:#8be8d7;background-color:#7affd414}
+#motionCanvas{display:block;position:relative;overflow:hidden;height:clamp(266px,min(38cqw,55dvh),520px);border-radius:9px;background:linear-gradient(170deg,#071b24,#031019 50%,#091625);border:1px solid #9ddbec33;box-shadow:inset 0 3px 12px #000a,0 1px 1px #d6feff14}
+#motionDesk.wide #motionCanvas{height:clamp(265px,min(51cqw,72dvh),810px)}
+#motionDesk #motionCuts{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:9px 1px 0}
+#motionDesk #motionCuts button{font:13px var(--mono);color:#bccfd8;background:#020e187a;border:1px solid #84d0fb29;height:28px}
+#motionDesk #motionCuts button[aria-pressed=true]{color:#07151a;background:var(--edge,#bcffea);border-color:var(--edge,#bcffea);box-shadow:0 0 10px #f8daae22}
+#motionDesk output{font:12px var(--mono);color:#bbd3dc;white-space:nowrap}
+#motionTimes{margin-left:auto;padding:4px 5px}
+#motionDesk .motionTransport button:not(#motionPrev,#motionNext){background:linear-gradient(#8cb4c421,#9dc6e40d);box-shadow:0 1px 3px #0007,inset 0 1px #ceeeff26,inset 0 0 0 1px #afdaf516}
+#motionDesk #motionSource{color:#acf9dc}
+#motionDesk #motionTarget{color:#b0dbff}
+#motionDesk button.sounding{background-color:#69d6cb44!important;box-shadow:0 0 8px #97ffde44!important}
+#motionDesk #motionStop svg,#motionDesk #motionTarget svg,#motionDesk #motionSource svg{width:12px;fill:currentColor}
+#motionDesk #motionReplay{margin-left:6px}
+#case .labTitle #motionSniff{font-size:clamp(11px,.92cqw,15px);margin-inline:auto;height:clamp(26px,2.1cqw,40px)}
+@container (max-width:590px){
+ #motionDesk .motionBar{flex-wrap:wrap;gap:3px;padding:5px 0}
+ #motionHandle strong{font-size:13px;max-width:calc(100% - 176px)}
+ #motionDesk .motionTransport .spacer{flex:0 0 100%;height:0}
+ #motionDesk button{font-size:12px;padding:0 6px}
+ #motionDesk .motionTransport{justify-content:center}
+ #motionDesk #motionCuts button{min-width:28px;height:28px}
+ #motionTimes{margin:auto;text-align:center}
+}
+@media(max-width:650px){#mapBar #motionTrace{font-size:11px;padding:0 3px}#mapBar:has(#motionTrace:not([hidden])) #mapWatch{font-size:0;gap:0}}
+@media(prefers-reduced-motion:reduce){#motionDesk button{transition:none}}
+#motionDesk.docked:not(.wide):not([hidden]){display:flex;flex-direction:column;min-width:0;min-height:0}
+#motionDesk.docked:not(.wide) #motionCanvas{flex:1 1 0;height:auto;min-height:195px}
+#motionDesk.docked #motionHandle{cursor:default}
+#motionDesk.docked #motionHandle>svg{display:none}
+#motionDesk #motionRecord{
+ min-width:0;width:clamp(145px,30cqw,355px);height:31px;margin-right:6px;padding:0 7px;
+ color:#aff6dc;border:1px solid #63857f70;background:#0b1e26;border-radius:5px;
+ font:500 13px Inter,system-ui,sans-serif;text-overflow:ellipsis;cursor:pointer
+}
+#motionRecord:focus-visible{outline:2px solid #aeefff}
+#motionDesk #motionHistory{font-size:12px;color:#cddeea}
+@container(max-width:670px){
+ #motionDesk #motionRecord{order:1;width:100%;margin:1px 0}
+ #motionDesk .motionBar{flex-wrap:wrap;gap:3px;padding:5px 0}
+ #motionDesk .motionTransport .spacer{flex:0 0 100%;height:0}
+ #motionDesk .motionTransport{justify-content:center}
+ #motionDesk #motionFollow{font-size:0;gap:0}
+ #motionHandle strong{max-width:calc(100% - 175px)}
+ #motionDesk.docked #motionHandle strong{max-width:calc(100% - 143px)}
+ #motionDesk #motionReplay{margin-left:0}
+}
+@container(max-width:370px){
+ #motionDesk .motionTransport button{font-size:11px;gap:3px;padding-inline:5px}
+ #motionDesk #motionCuts{gap:3px}
+ #motionDesk #motionCuts button{min-width:26px;padding-inline:3px}
+ #motionDesk #motionTimes{font-size:11px}
+}

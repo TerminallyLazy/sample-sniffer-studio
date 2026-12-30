@@ -1,0 +1,10 @@
+dist/
+*.log
+node_modules/
+.env*
+*.sniff
+.DS_Store
+examples/
+
+.openai/hosting.json
+weights/

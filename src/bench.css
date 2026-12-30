@@ -1,0 +1,199 @@
+/* Arrange. The chassis stays graphite behind the moving windows. A lighter
+   insert carries the sampler's silk-screened scales and four rubber pads. */
+#space{
+ --steel:var(--grain),linear-gradient(119deg,#3b3b38,#2c2d2b 58%,#252624 92%,#30302e);
+ --titlebar:var(--grain),linear-gradient(#41413e,#30312f 43%,#2b2b2a 96%,#202120);
+ --lip:var(--panelKey);--key:var(--enamel);
+ --edge:inset 1px 0 #ffffff1c,inset -1px 0 #0004,inset 0 -1px 1px #0007,
+  0 1px #4c4b46,0 3px #171716,0 4px #080807,0 7px 7px #0006,0 15px 28px #0006;
+ color:var(--silver)
+}
+#space .module{border-color:#0c0c0b;box-shadow:var(--edge)}
+#space .module>.rail{
+ background:var(--titlebar);border-color:#0c0c0b;
+ box-shadow:inset 0 1.2px 1px #ffffff46,inset 1px 0 #ffffff10,inset 0 -1px #0003,0 1px #ffffff1f
+}
+#space .rail :is(h2,.selectcrate){color:#f2efe7;text-shadow:0 1px 1px #070707}
+#space .rail>svg,#space .rail .selectcrate svg,#space .rail .icon,#samplerLabel{color:var(--fog)}
+#space .rail .iGripVertical{color:#99968e;filter:drop-shadow(0 -1px .5px #080908)}
+#space .rail :is(.icon,.selectcrate):hover{color:white}
+#space .rail .slots{background:radial-gradient(ellipse,#0b0b0a 36%,#181916 44%,#fff3 53%,transparent 63%) 0 0/5px 5px}
+#studio,#crate .rackface,#output .masterface{
+ background:var(--steel);
+ box-shadow:inset 1px 0 #ffffff15,inset -1px 0 #0004,inset 0 -2px 2px #0003
+}
+#studio:before,#output .masterface:before{opacity:.095}
+#space #watch{
+ background:var(--enamel);border-color:#141311;box-shadow:var(--panelKey);color:#f0ece2
+}
+#space #watch svg{color:var(--filament)}
+#space #watch:enabled:hover{filter:brightness(1.15)}
+#space #watch:enabled:active{box-shadow:inset 0 2px 3px #0008}
+#modes,#bar .glass{background:#111210;border-color:#0b0b0a}
+#modes{box-shadow:0 1px #ffffff3d,inset 0 2px 3px #0009}
+#bar .glass{box-shadow:inset 0 1px #ffffff15,0 1px #ffffff30,0 5px 10px #0005}
+#modes .choice,#bar #switcher button,#bar #camera .icon{
+ background:var(--enamel);border-color:#0000;box-shadow:inset 0 1px #ffffff20,inset 0 -1px 1px #0005;
+ text-shadow:0 1px 1px #000a;color:#e4e0d8
+}
+#modes .choice.active,#bar #switcher .tiled{
+ background:var(--keyGlass);
+ color:#ffdbab;box-shadow:inset 0 2px 3px #000,inset 0 0 0 1px #c5a47d4a;text-shadow:var(--digitBloom)
+}
+#modes .choice.active:before{background:#ffddaa;box-shadow:0 0 2px 1px #ff6311,0 0 8px #ff6416}
+#bar #switcher [aria-pressed=true] svg{color:#ffae70;filter:drop-shadow(0 0 3px #f8701e55)}
+#bar #switcher [aria-pressed=false]{opacity:1;background:#191a18;color:#b0aea7;box-shadow:inset 0 1px 2px #000a}
+#modes .choice:hover,#bar .glass button:hover{filter:brightness(1.23)}
+#bar #ratio,#toolbar #stepCount{color:var(--filament);text-shadow:var(--digitBloom)}
+#bar .sep,#toolbar .sep{background:#0b0c0b;box-shadow:1px 0 #ffffff20}
+
+/* Keep the colored cuts inside neutral smoked-glass lanes. */
+#studio .deck{border-color:#090a09;box-shadow:var(--gasket)}
+#studio .track{border-color:#40423f}
+#studio .trackinfo{
+ border-color:#0d0e0d;background:var(--grain),linear-gradient(115deg,#333431,#242523);
+ box-shadow:inset 0 1px #ffffff0e,inset -1px 0 #ffffff0b
+}
+#studio .trackbtn{color:#f5f1e8;text-shadow:0 1px 1px #090908}
+#studio .trackbtn.active svg{color:var(--filament);filter:drop-shadow(0 0 3px #ff711299)}
+#studio .trackbtn:hover,#studio .addsource:hover{color:var(--filament)}
+#studio :is(.tracksub,.addsource,.rlabel){color:var(--fog)}
+#studio :is(#source,#rebuild){background:#0b1011}
+#studio #target{background:linear-gradient(#121919,#101415)}
+#studio #ruler,#studio .rule .trackinfo{background:#1b1e1d}
+#studio #ruler .tick.bar{color:#f7e4c7}
+#toolbar :is(.icon,.hint:not(.active)){color:#d3d0c7}
+#toolbar :is(.icon,.hint):hover:not(:disabled){color:white;background:#ffffff10}
+#toolbar .hint.active,#toolbar .replayTitle{color:var(--filament);text-shadow:var(--digitBloom)}
+#toolbar .hint.active svg{color:#ffae6f;filter:drop-shadow(0 0 3px #ff641073)}
+#toolbar input[type=range]::-webkit-slider-runnable-track{
+ background:linear-gradient(90deg,#ff8746 var(--value),#141513 var(--value));
+ box-shadow:inset 0 1px 1px #0008,0 1px #ffffff28
+}
+#toolbar input[type=range]::-webkit-slider-thumb{
+ background:linear-gradient(160deg,#f4f0e6,#b5b0a5);box-shadow:inset 0 1px #fff9,0 0 0 1px #161613,0 2px 3px #0009
+}
+#toolbar input[type=range]::-moz-range-progress{background:#ff8746}
+#crate #shelf{
+ background:radial-gradient(ellipse at 60% 0,#222421,#0f100f 80%);
+ box-shadow:var(--gasket),inset 0 7px 15px #0007
+}
+#crate .binface{background:var(--shell);border-top-color:#575751;box-shadow:inset 0 1px #ffffff26,0 -4px 9px #0008}
+#crate #recordTitle small{color:var(--fog)}
+#crate #recordTitle:hover{color:var(--filament)}
+
+#inspector{
+ --paper:linear-gradient(118deg,#dbd8ce,#c4c2b8 39%,#b4b1a7 81%,#c6c3b8);
+ box-shadow:inset 1px 1px 1px #fff9,inset -1px 0 1px #0002,inset 0 -2px 2px #29231561
+}
+#inspector .controlSide:before{background:#34332f78;box-shadow:1px 0 #ffffff78}
+#inspector .dial div>span{color:#2d2b26;text-shadow:0 1px #fff7}
+#inspector .dial:focus-within{outline:2px solid #165549;outline-offset:2px;border-radius:5px}
+#inspector .dial strong,#output #level{
+ box-shadow:inset 0 2px 3px #000c,inset 0 0 0 1px #030303,0 1px 1px #ffffff74;
+ background:linear-gradient(#ffffff13,transparent 40%),#141413
+}
+#inspector .dial strong,#output .eqDial output{color:var(--phosphor);text-shadow:var(--digitBloom)}
+#inspector .dial .knob:before{color:#312e28}
+#output .eqDial .knob:before,#output .eqDial .band{color:#e0dbd1}
+#inspector .knob:after,#output .knob:after{
+ filter:drop-shadow(0 1px 1px #000b) drop-shadow(.8px 3px 2px #0007) drop-shadow(2px 5px 4px #0003)
+}
+#inspector .knob i:after,#output .knob i:after{
+ background:linear-gradient(90deg,#ff971f,#ffe6b6 40%,#ffd291 68%,#f08937);
+ box-shadow:0 0 0 .65px #1e0d04,0 0 3px #ff6e197d
+}
+#inspector .chopScreen{
+ background:linear-gradient(158deg,#ffffff0d,transparent 42%),linear-gradient(173deg,#fff0 19%,#fff1 39%,#fff0 40%),
+ repeating-linear-gradient(#0000 0 2px,#0002 2px 3px),#0d1414;
+ border-color:#141513;box-shadow:var(--gasket)
+}
+#inspector .chopScreen>.row{color:#dad9cf}
+#inspector .mpad[aria-pressed=false]:not(.pressed,:active){
+ background:radial-gradient(ellipse at 45% 104%,color-mix(in srgb,var(--pad) 16%,transparent),transparent 72%),
+ linear-gradient(172deg,#494945,#373834 65%,#2b2c29)
+}
+#inspector .mpad[aria-pressed=true]{color:#171a18}
+#inspector .toggles .lit{
+ background:var(--keyFire);color:#241609;box-shadow:var(--orangeEdge);border-color:#442512
+}
+#inspector .toggles :is(.btn,.icon):active{box-shadow:inset 0 2px 3px #0006,0 1px #fff6}
+
+/* Amber backlight on the paper VU scale. Keep the cover's highlight clear
+   of the moving needle and the high-contrast red calibration marks. */
+#output .vu{
+ background:#170f07;border-color:#131311;box-shadow:var(--gasket),0 0 18px #ffae4314
+}
+#output #gauge{
+ background:radial-gradient(ellipse at 51% 110%,#fff5cf 2%,#ffe7af 43%,#edbf7d 79%,#d0924b);
+ box-shadow:inset 0 4px 9px #4225099c,inset 0 0 7px #662d0299
+}
+#output #gauge:before{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:var(--noise) 0 0/140px;opacity:.10;mix-blend-mode:multiply
+}
+#output #gauge:after{
+ background:linear-gradient(165deg,#fff3,#ffffff0e 37%,transparent 38%),linear-gradient(180deg,#fff2,transparent 13%,transparent 87%,#ffeebe17);
+ box-shadow:inset 0 1px 1px #fff6,inset 0 -1px 1px #ffffff45
+}
+#output .masterFade{border-color:#10100e;box-shadow:inset 1px 0 #ffffff20}
+#output .slide{background:#0c0c0a;box-shadow:inset 1px 2px 2px black,0 1px 1px #fff5}
+#output .fscale{
+ background-image:repeating-linear-gradient(#bbb6ac 0 1px,transparent 1px 5%),repeating-linear-gradient(#ece5d6 0 1px,transparent 1px 25%)
+}
+#output .slide:after{filter:sepia(.12) drop-shadow(0 1px #000e) drop-shadow(1px 4px 3px #000b)}
+#output:not(.muted) #level{color:var(--ready);text-shadow:0 0 5px #73ffc65c}
+#output.muted #level,#space #output.muted #muteMaster{color:#ff9269;text-shadow:0 0 5px #ff460750}
+
+/* The docked console has a dark rail over a satin working surface. */
+#space #agent{background:var(--grain),linear-gradient(124deg,#dfddd4,#c9c8bf 71%,#d2d0c6);outline:none}
+#space #agent .engine{color:#dedacf}
+#space #agent .rail .iSparkles{color:var(--filament)}
+#agent #promptForm,#agent .controlScreen,#agent #messages:not(:empty){box-shadow:var(--gasket)}
+#agent #promptForm button{background:var(--keyFire);box-shadow:var(--orangeEdge)}
+
+/* Crates. Preserve the depth, reflection and pointer plane of the sleeves. */
+#gallery{--ice:#ff9b60;--mist:var(--fog)}
+#gallery .rgTop{border-color:#090a09;box-shadow:0 1px #ffffff24}
+#gallery .rgTop button:not(#rgAdd),#gallery #rgTitle,#gallery #rgSource{
+ color:#f6f1e7;text-shadow:0 1px 2px #000d,0 3px 8px #0009
+}
+#gallery .rgTop button:first-child svg:first-child,#gallery #rgSource{color:#ffb47e}
+#gallery #rgPos:not(:empty),#gallery #rgDuration:not(:empty){
+ color:var(--filament);text-shadow:var(--digitBloom);padding:3px 9px;border-radius:5px;
+ background:linear-gradient(#ffffff14,transparent 33%),var(--anode),#15110e;
+ box-shadow:inset 0 2px 3px #0009,0 -1px #000,0 1px #ffffff30
+}
+#gallery #rgBlank{
+ background:radial-gradient(ellipse at center,#201b14a6,#12131173 70%);
+ border-color:#c7ad8d80;box-shadow:inset 0 3px 13px #0003,0 1px #ffffff0d
+}
+#gallery #rgBlank>svg{color:var(--filament);filter:drop-shadow(0 0 6px #ff691860)}
+#gallery #rgStage:after{background:radial-gradient(ellipse,#050504ae,transparent 73%)}
+#gallery .rgAlbum:after{background:#0c0c0b}
+#gallery #rgWave{
+ background:linear-gradient(160deg,#151918,#090d0d 55%,#101413);border-radius:5px;
+ box-shadow:var(--gasket)
+}
+#gallery #rgWave:before{
+ content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(172deg,transparent 15%,#ffffff0b 43%,transparent 44%),linear-gradient(#fff1,transparent 31%);
+ box-shadow:inset 0 1px #ffffff15
+}
+#gallery #rgWave:after{background:#fff2d6;box-shadow:0 0 4px #ff884d}
+#gallery .rgControls button{
+ aspect-ratio:1;color:var(--silver);background:var(--enamel);
+ box-shadow:var(--panelKey),0 0 0 1px #0c0c0a
+}
+#gallery #rgCue{
+ background:linear-gradient(153deg,#fdfcf5,#edeadf 38%,#c9c6bc 92%);color:#201e1a;
+ box-shadow:inset 0 1px #fff,inset 0 -2px 1px #928f84,0 0 0 2px #0b0c0a,0 4px 5px #0009
+}
+#gallery.rgPlaying #rgCue{color:#ffdaa7;background:var(--enamel);box-shadow:var(--panelKey),0 0 0 2px #ff853d,0 0 13px #ff671a61}
+#gallery #rgDetails .rgActions button,#gallery #rgDetails .rgActions #rgSong{
+ color:#f1eee6;background:var(--enamel);border-color:#10100f;box-shadow:var(--panelKey)
+}
+#gallery #rgDetails .rgActions #rgAnalyze,#gallery #rgAdd{
+ background:var(--keyFire);color:#211409;box-shadow:var(--orangeEdge);border-color:#1d140d
+}
+#gallery .rgControls button:enabled:active,#gallery #rgAdd:enabled:active{transform:translateY(1px)}

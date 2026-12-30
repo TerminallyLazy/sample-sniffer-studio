@@ -1,0 +1,181 @@
+/* Match the guide's metal frame and orange selectors. Keep the controls
+   fixed while a long directory scrolls independently. */
+body #dialog:has(>#sourceDesk)[open]{
+ width:min(976px,calc(100vw - 34px));height:min(738px,calc(100dvh - 46px));max-width:none;max-height:none;
+ display:grid;grid-template-rows:auto minmax(0,1fr);padding:0;overflow:hidden;border-radius:17px
+}
+#dialog:has(>#sourceDesk)>.dialogTitle{
+ margin:0;padding:13px 17px 13px 25px;gap:12px;border-bottom:1px solid #0e0e0c;box-shadow:inset 0 -1px #ffffff12
+}
+#dialog:has(>#sourceDesk)>.dialogTitle h2{display:flex;align-items:center;gap:14px;font:700 19px/1.2 Space,Inter,sans-serif;letter-spacing:-.035em}
+#dialog:has(>#sourceDesk)>.dialogTitle button{height:36px;width:36px;border-radius:50%;color:#d5d4cd}
+#dialog:has(>#sourceDesk)>.dialogTitle button:hover{background:#ffffff12}
+#sourceDesk{
+ --ash:#b8b9b3;--ink:#f4f2eb;--mint:#8fdfcd;--amber:#ffac72;--line:#ffffff17;--pad:30px;
+ display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#212220;color:var(--ink);
+ min-height:0;user-select:text;font:400 14px/1.45 Inter,system-ui;letter-spacing:-.012em
+}
+#sourceDesk :focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+#sourceDesk svg{flex:none}
+#sourceDesk button:not(.btn){font:500 14px/1.3 Inter,system-ui;letter-spacing:-.012em;color:var(--ash)}
+#sourceDesk .btn{min-height:34px;text-transform:none;letter-spacing:-.01em;white-space:nowrap}
+#sourceDesk a:not(.btn){font-size:13px;color:var(--mint);text-underline-offset:3px;text-decoration-color:#8fdfcd66}
+#sourceDesk a:hover{color:#f7fffb}
+#sourceDesk :is(nav,#shelfList){min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#63655e transparent}
+#sourceDesk nav{padding:18px 12px;background:linear-gradient(110deg,#1b1c19,#181917);border-right:1px solid #10100f;display:flex;align-items:stretch;flex-direction:column;gap:4px}
+#sourceDesk nav button{width:100%;flex:none;text-align:left;display:flex;justify-content:flex-start;gap:11px;min-height:40px;align-items:center;padding:7px 10px;border:1px solid transparent;border-radius:7px}
+#sourceDesk nav button svg{opacity:.9}
+#sourceDesk nav button:has(.iChevronRight){gap:7px}
+#sourceDesk nav button .iChevronRight{margin-left:auto;opacity:.65}
+#sourceDesk nav button:hover{background:#ffffff08;color:var(--ink)}
+#sourceDesk nav [aria-current]{background:#ff843316;border-color:#ff853324;color:#ffba87;font-weight:600}
+#sourceDesk nav hr{border:none;border-top:1px solid var(--line);width:calc(100% - 18px);margin:10px 9px}
+#sourceDesk .deskSelect{display:none}
+#sourceDesk .shelfBody{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;min-height:0;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#shelfHead{min-width:0;padding:24px var(--pad) 17px;border-bottom:1px solid var(--line)}
+#sourceDesk .shelfTitle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#sourceDesk .shelfTitle h3{font:700 25px/1.22 Space,Inter,sans-serif;letter-spacing:-.04em;color:var(--ink);text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin:0}
+#sourceDesk .shelfTitle>a{flex:none}
+#sourceDesk .shelfTitle #shelfCollection{flex:1 1 100px;max-width:min(450px,calc(100% - 108px));font:650 16px/1.25 Space,Inter,sans-serif;text-overflow:ellipsis;padding:5px 10px}
+#sourceDesk .shelfHint{font:400 13px/1.52 Inter,system-ui;letter-spacing:-.01em;color:var(--ash);margin:4px 0 0}
+#sourceDesk .shelfSearch{display:flex;gap:10px;margin-top:18px}
+#sourceDesk .shelfSearch label{flex:1;position:relative;display:flex;min-width:0;margin:0}
+#sourceDesk .shelfSearch label>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#b2b4ab;pointer-events:none}
+#sourceDesk :is(input[type=search],select){height:40px;min-width:0;width:auto;max-width:100%;border:1px solid #4b4c45;border-radius:7px;background:#121311;color:var(--ink);padding:8px 11px;font:500 14px/1.2 Inter,system-ui;letter-spacing:-.01em;color-scheme:dark}
+#sourceDesk input[type=search]{width:100%;padding-left:39px;font-weight:400}
+#sourceDesk input[type=search]::placeholder{color:#a7a89f}
+#sourceDesk select{background-color:#2d2e2b}
+#sourceDesk input[type=checkbox]{width:16px;height:16px;accent-color:#f9823e;margin:0;flex:none}
+#sourceDesk .shelfSwitch{margin:0;white-space:nowrap;display:flex;align-items:center;gap:8px;color:#d9dbd4;font:500 13px/1.25 Inter,system-ui;letter-spacing:-.01em;text-transform:none}
+#shelfList{padding:0 var(--pad);background:#1e1f1d;position:relative}
+#sourceDesk .shelfRecord{margin:0;border:0;border-bottom:1px solid var(--line);background:transparent;padding:0}
+#sourceDesk .shelfRecord summary{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 106px 58px 16px;gap:14px;cursor:pointer;list-style:none;padding:12px 3px;margin:0;letter-spacing:-.01em}
+#sourceDesk .shelfRecord summary::-webkit-details-marker{display:none}
+#sourceDesk .shelfRecord summary:hover{background:#ffffff06}
+#sourceDesk .shelfRecord[open]{background:linear-gradient(90deg,#ffffff08,transparent);box-shadow:inset 2px 0 var(--amber)}
+#sourceDesk .shelfRecord[open] summary{padding-left:14px}
+#sourceDesk .shelfRecord summary>svg{color:#a9aaa4}
+#sourceDesk .shelfRecord[open] summary>svg{transform:rotate(90deg);color:var(--amber)}
+#sourceDesk .shelfSong{min-width:0;text-align:left}
+#sourceDesk .shelfSong :is(strong,small){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sourceDesk .shelfSong strong{font:600 14px/1.42 Inter,system-ui;color:var(--ink)}
+#sourceDesk .shelfSong small{font:400 13px/1.45 Inter,system-ui;color:var(--ash);margin-top:2px}
+#sourceDesk .shelfRecord[open] .shelfSong :is(strong,small){white-space:normal;overflow-wrap:anywhere}
+#sourceDesk .shelfStatus{font:500 12px/1.34 Inter,system-ui;color:var(--ash);letter-spacing:0}
+#sourceDesk .shelfStatus.measured{color:var(--mint)}
+#sourceDesk .shelfGauge{display:block;height:3px;width:89px;margin-top:6px;border-radius:2px;background:#484e49;overflow:hidden}
+#sourceDesk .shelfGauge i{display:block;height:100%;background:#7cc5b6;border-radius:2px}
+#sourceDesk time{font-variant-numeric:tabular-nums;color:#d5d6cf;font-size:13px;justify-self:end}
+#sourceDesk .shelfProvenance{padding:0 14px 16px;overflow-wrap:anywhere}
+#sourceDesk .shelfLinks{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:8px}
+#sourceDesk .shelfBtns{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#sourceDesk .shelfProvenance .shelfBtns{margin-top:14px}
+#sourceDesk .shelfEmpty{display:flex;min-height:min(245px,100%);align-items:center;justify-content:center;flex-direction:column;padding:26px 5px;text-align:center}
+#sourceDesk .shelfEmpty svg{margin-bottom:16px;color:#abaa9e}
+#shelfFoot{border-top:1px solid var(--line);min-height:60px;padding:10px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#20211f}
+#shelfFoot>span{font-size:13px;color:var(--ash);min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sourceDesk #shelfFoot .shelfPage{display:grid;place-items:center;background:#ffffff06;border:1px solid #ffffff22;border-radius:7px;height:35px;width:37px;color:var(--ink)}
+#sourceDesk #shelfFoot .shelfPage:not(:disabled):hover{background:#ffffff13}
+#sourceDesk button:disabled{opacity:.4}
+#sourceDesk .shelfMeters{display:grid;grid-template-columns:1.1fr .8fr 1fr;padding:19px 0 17px;margin-top:20px;border:1px solid #3b5750;border-radius:10px;background:radial-gradient(ellipse at bottom,#1e3532,transparent 80%),#101f1d;box-shadow:inset 0 2px 7px #050e0c;color:var(--mint)}
+#sourceDesk .shelfMeters>div{padding:0 18px}
+#sourceDesk .shelfMeters>div+div{border-left:1px solid #8fdfcd38}
+#sourceDesk .shelfMeters b{display:block;font:600 26px/1.2 Space,Inter,system-ui;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#sourceDesk .shelfMeters span{display:block;font-size:12px;color:#c2d8d1;margin-top:3px}
+#sourceDesk .shelfUsage button{width:100%;justify-content:stretch;padding:13px 2px;text-align:left;border-bottom:1px solid var(--line);display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;min-height:54px}
+#sourceDesk .shelfUsage button:hover{background:#ffffff06}
+#sourceDesk .shelfUsage small{font:400 13px/1.4 Inter,system-ui;color:var(--ash);text-align:right}
+#sourceDesk .shelfUsage .inUse small{color:var(--mint)}
+#sourceDesk .shelfUsage .limited small{color:var(--amber)}
+#sourceDesk .shelfUsage button span{font-weight:600;color:var(--ink)}
+#sourceDesk .shelfUsage.localUse button{grid-template-columns:26px 1fr 16px;min-height:76px}
+#sourceDesk .shelfUsage.localUse small{display:block;text-align:left;padding-top:3px}
+#sourceDesk #installedTools>div{display:grid;width:100%;grid-template-columns:115px minmax(0,1fr) auto;gap:12px;min-height:54px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+#installedTools span{color:var(--ash);font-size:13px}
+#installedTools b{color:var(--amber);font:500 13px/1.3 Inter,system-ui;font-variant-numeric:tabular-nums}
+#installedTools b.ok{color:var(--mint)}
+#installedTools>section{padding:20px 0;border-bottom:1px solid var(--line)}
+#installedTools>section svg{vertical-align:middle;margin-right:8px}
+#installedTools>section a{margin-top:10px}
+#sourceDesk .shelfSettings{display:grid;gap:18px;padding:22px 0}
+#sourceDesk .shelfSettings :is(.shelfToggle,.analysisLimit){margin:0;display:flex;align-items:flex-start;gap:11px;color:var(--ink);text-transform:none;letter-spacing:-.012em;font:600 14px/1.4 Inter,system-ui}
+#sourceDesk .shelfToggle input{margin-top:2px}
+#sourceDesk .shelfToggle small{display:block;color:var(--ash);font:400 13px/1.5 Inter,system-ui;margin-top:3px}
+#sourceDesk .shelfStem{position:relative}
+#sourceDesk #stemState{margin-left:27px;font:400 13px/1.5 Inter,system-ui;color:var(--ash);overflow-wrap:anywhere}
+#sourceDesk #stemState b{position:absolute;right:0;top:0;color:var(--amber);font-weight:500}
+#sourceDesk #stemState b.ok{color:var(--mint)}
+#sourceDesk #stemState strong{font-weight:550;color:var(--ink)}
+#sourceDesk #stemState a{display:inline-block;margin-left:3px}
+@media(max-width:310px){
+ #sourceDesk #stemState b{position:static}
+}
+#sourceDesk .shelfSettings .analysisLimit{justify-content:space-between;align-items:center}
+#sourceDesk .shelfSettings .analysisLimit select{flex:none}
+@media(max-width:820px){
+ #sourceDesk{--pad:17px;grid-template-columns:202px minmax(0,1fr)}
+ #sourceDesk nav{padding-inline:8px}
+ #sourceDesk nav button{font-size:13px;gap:8px;padding-inline:8px}
+ #sourceDesk nav button:has(.iChevronRight){gap:5px}
+ #sourceDesk .shelfMeters>div{padding:0 10px}
+ #sourceDesk .shelfUsage button{grid-template-columns:minmax(0,1fr) minmax(90px,50%) 16px}
+ #sourceDesk :is(.shelfRecord summary){gap:8px;grid-template-columns:minmax(0,1fr) 94px 46px 14px}
+ #shelfFoot{flex-wrap:wrap}
+}
+@media(max-height:735px){
+ #sourceDesk nav{padding-block:10px;gap:2px}
+ #sourceDesk nav hr{margin-block:6px}
+ #sourceDesk nav button{min-height:36px}
+}
+@media(max-width:700px),(max-height:535px){
+ body #dialog:has(>#sourceDesk)[open]{width:calc(100vw - 12px);height:calc(100dvh - 14px);border-radius:13px}
+ #dialog:has(>#sourceDesk)>.dialogTitle{padding:7px 10px 7px 17px}
+ #dialog:has(>#sourceDesk)>.dialogTitle h2{font-size:17px;gap:10px}
+ #sourceDesk{--pad:16px;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+ #sourceDesk nav{display:none}
+ #sourceDesk .deskSelect{display:block;background:#191a18;border-bottom:1px solid var(--line);padding:9px var(--pad);margin:0}
+ #sourceDesk .deskSelect select{width:100%;height:36px;padding:6px 10px}
+ #shelfHead{padding-block:15px 13px}
+ #sourceDesk .shelfSearch{gap:7px;flex-wrap:wrap;margin-top:14px}
+ #sourceDesk .shelfSearch label{min-width:min(160px,100%)}
+ #sourceDesk .shelfSearch select{max-width:148px;font-size:13px}
+ #sourceDesk .shelfTitle h3{font-size:21px}
+ #sourceDesk .shelfTitle{gap:8px;flex-wrap:wrap}
+ #sourceDesk .shelfMeters{margin-top:13px;padding-block:12px;grid-template-columns:1fr .8fr 1fr}
+ #sourceDesk .shelfMeters b{font-size:21px}
+ #sourceDesk .shelfMeters span{font-size:11.5px}
+ #sourceDesk .shelfMeters>div{padding-inline:9px}
+ #sourceDesk .btn{min-height:36px;padding:6px 10px;font-size:13px}
+ #sourceDesk .shelfSearch :is(input[type=search],select){height:38px}
+ #sourceDesk input[type=search]{font-size:16px}
+ #sourceDesk .shelfRecord summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:3px 10px}
+ #sourceDesk .shelfStatus{grid-area:2/1;font-size:12px}
+ #sourceDesk .shelfGauge{display:inline-block;margin:0 0 3px 9px;width:60px}
+ #sourceDesk .shelfSong{grid-area:1/1}
+ #sourceDesk time{grid-area:1/2}
+ #sourceDesk summary>svg{grid-area:1/3}
+ #shelfFoot{padding-block:9px;min-height:48px}
+ #sourceDesk #installedTools>div{grid-template-columns:1fr auto;gap:4px 8px}
+ #installedTools span{grid-area:2/1/3/3}
+ #sourceDesk .shelfSettings .analysisLimit{flex-wrap:wrap}
+}
+@media(max-height:535px){
+ #dialog:has(>#sourceDesk)>.dialogTitle{padding:4px 8px 4px 16px}
+ #sourceDesk .deskSelect{position:absolute;top:4px;right:50px;background:none;max-width:42%;padding:0;border:0}
+ #sourceDesk .shelfBody{grid-row:1/-1;overflow:auto;display:block}
+ #sourceDesk #shelfHead{padding-block:10px}
+ #sourceDesk #shelfList{overflow:visible}
+ #sourceDesk #shelfFoot{position:sticky;bottom:0}
+}
+@media(max-height:535px) and (max-width:500px){
+ #sourceDesk .deskSelect{position:static;max-width:none;padding:6px 14px}
+ #sourceDesk .shelfBody{grid-row:2}
+}
+#sourceDesk .songUsage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(14px,2.3vw,32px)}
+#sourceDesk .songUsage button{grid-template-columns:minmax(0,1fr) 16px;align-content:center;gap:4px 7px;padding:clamp(8px,calc(6dvh - 30px),18px) 2px;white-space:normal;overflow-wrap:anywhere}
+#sourceDesk .songUsage small{grid-column:1;text-align:left}
+#sourceDesk .songUsage button svg{grid-area:1/2/3/3;opacity:.72}
+@media(max-width:529px){
+ #sourceDesk .songUsage{grid-template-columns:minmax(0,1fr)}
+ #sourceDesk .songUsage button{padding-block:8px}
+}

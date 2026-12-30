@@ -1,0 +1,31 @@
+/* One gas envelope. The audio and vision filaments share a verification lamp. */
+#runMediaText{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.mediaTube{display:block;width:136px;height:auto;pointer-events:none;shape-rendering:geometricPrecision}
+.tubeHalo{stroke:#ff4d07;stroke-width:2.3;filter:drop-shadow(0 0 1.55px #ff4800)}
+.tubeCoil{stroke:#ff922f;stroke-width:1.38}
+.tubeHot{stroke:#fff0bd;stroke-width:.72}
+.tubeOrbit .tubeHalo{stroke-width:1.84}
+.tubeOrbit .tubeCoil{stroke-width:1.12}
+.tubeOrbit .tubeHot{stroke-width:.61}
+.tubeCore{fill:#a1ffdc;stroke:#edfff0;stroke-width:.33;filter:drop-shadow(0 0 1.45px #30ffb4)}
+.tubeFault,.tubeElectron{display:none}
+#runMedia[data-state=checking] .tubeCore{fill:#ffb14e;filter:drop-shadow(0 0 2px #ff751c)}
+#runMedia[data-state=checking] .tubeElectron{display:block;offset-path:path('M72.8 18a12.8 4.65 0 1 1-25.6 0a12.8 4.65 0 1 1 25.6 0');filter:drop-shadow(0 0 2px #ff8a00)}
+#runMedia[data-state=checking] :is(.tubeSound,.tubeSight){opacity:.4}
+#runMedia[data-state=failed] .tubeCore{fill:#ff442f;filter:drop-shadow(0 0 2px #f30)}
+#runMedia[data-state=failed] .tubeOrbit{opacity:.27}
+#runMedia:is([data-fault=audio],[data-fault=both]) .tubeSound,
+#runMedia:is([data-fault=vision],[data-fault=both]) .tubeSight{opacity:.17}
+#runMedia[data-state=failed] .tubeFault{display:block;stroke:#ff6147;stroke-width:2.2;filter:drop-shadow(0 0 2.5px #ff2300)}
+#runMedia[data-fault=audio] .sightFault,#runMedia[data-fault=vision] .soundFault{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #runMedia[data-state=checking] .tubeElectron{animation:tubeOrbit 2s linear infinite}
+ #runMedia[data-state=checking] :is(.tubeSound,.tubeSight){animation:tubeWarm 2s ease-in-out infinite}
+ #runMedia[data-state=checking] .tubeSight{animation-delay:-1s}
+ #runMedia[data-state=verified] .tubeWire{animation:tubeIgnite .38s ease-out both}
+}
+@keyframes tubeOrbit{to{offset-distance:100%}}
+@keyframes tubeWarm{50%{opacity:.85}}
+@keyframes tubeIgnite{from{opacity:.39}to{opacity:1}}
+@media(max-width:740px){.mediaTube{width:104px}}
+@media(max-width:365px){.mediaTube{width:clamp(82px,calc(100vw - 248px),104px)}}

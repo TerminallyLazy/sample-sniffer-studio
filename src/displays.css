@@ -1,0 +1,115 @@
+/* Recessed OLED readouts, silk-screened hardware, positive-action keys. */
+.controlScreen,#consoleBase #agentLaunch{--lamp:#b8d0eb}
+:is(.controlScreen,#consoleBase #agentLaunch)[data-mode="copy"]{--lamp:#ff9956}
+:is(.controlScreen,#consoleBase #agentLaunch)[data-mode="active"]{--lamp:#65f5ba}
+:is(.controlScreen,#consoleBase #agentLaunch)[data-mode="sent"]{--lamp:#86d6ff}
+:is(.controlScreen,#consoleBase #agentLaunch)[data-mode="scan"]{--lamp:#58e7ce}
+:is(.controlScreen,#consoleBase #agentLaunch)[data-mode="error"]{--lamp:#ff7561}
+:is(.controlScreen,#consoleBase #agentLaunch)[data-mode="idleAgent"]{--lamp:#f6c967}
+#consoleBase #agentLaunch{
+ justify-self:end;display:flex;align-items:center;gap:9px;
+ color:#f2f4ef;background:linear-gradient(160deg,#222729,#101212 57%,#171818);
+ height:51px;min-height:0;border:1px solid #515351;border-radius:8px;
+ padding:3px 8px;box-shadow:inset 0 1px #ffffff23,inset 0 -2px 1px #0009,0 2px 3px #0009,0 0 0 1px #101111;
+}
+#consoleBase #agentLaunch:is(:hover,:focus-visible){border-color:var(--lamp)}
+#consoleBase #agentLaunch:active{transform:translateY(1px)}
+#consoleBase #agentLaunch .keyDeck{color:var(--lamp);background:#070a0b;border-radius:4px;box-shadow:0 1px #ffffff2e,0 -1px #000;padding:3px;width:53px;height:36px;display:block}
+#consoleBase #agentLaunch .keyWords{display:grid;justify-items:start;line-height:1.35;min-width:92px}
+#agentLaunch .keyWords b{font-size:13px;font-weight:650;letter-spacing:-.025em}
+#agentLaunch .keyWords small{font:11px var(--mono);color:var(--lamp);white-space:nowrap}
+#consoleBase #agentLaunch kbd{font:12px var(--mono);color:#212224;padding:5px 6px;border:1px solid #c8c9c5;background:linear-gradient(#fafbf4,#cbc9c6);box-shadow:0 2px 0 #91918c,0 3px 2px black;border-radius:4px}
+body #remote,body #agent,body #dialog:has(.caseDialog){
+ background:linear-gradient(135deg,#e5e5df,#cecfca 72%,#dbdcd7);
+ border:1px solid #f4f5f1;box-shadow:inset 0 2px 3px #ffffffbd,inset 0 -3px 4px #4f534e66,0 3px 1px #979893,0 6px 10px #0007,0 24px 55px #0006;
+ color:#212222;backdrop-filter:none
+}
+body #remote{height:min(74dvh,632px);border-radius:16px}
+body #remote:has(#messages:empty):not(:has(details[open])){height:auto;max-height:min(74dvh,632px)}
+body #remote:has(#messages:empty) #agentbody{flex:0 1 auto}
+#dialog .caseDialog>.caseButtons:has(button:not([hidden])){margin-top:12px}
+#dialog .caseDialog>p{color:#252927}
+#dialog .caseButtons a.btn{display:flex;align-items:center}
+#dialog .caseDialog .caseReadout p{color:#d1d9d7}
+#dialog .caseDialog .caseName{color:#212829}
+#dialog .caseDialog #caseLocal button{font-size:14px}
+#dialog .caseDialog #manualRequest{background:#040807;color:#ddd}
+#dialog .caseDialog #caseLocal{font-family:Inter,sans-serif;font-size:14px}
+body #remote .remoteCap,body #agent .rail{background:none;border-bottom:1px solid #0002;color:#272927;box-shadow:0 1px #ffffff91}
+#remote .engine,#agent .engine{color:#444746}
+body #remote .remoteCap strong:before,.caseDialog .teHeader strong:before{content:"";display:inline-block;width:23px;height:1em;vertical-align:-.1em;background:repeating-linear-gradient(90deg,#ff6226 0 5px,transparent 5px 8px);transform:skewX(-21deg);margin:0 9px 0 4px}
+#remote #closeRemote,#dialog:has(.caseDialog) .dialogTitle .icon{color:#162225}
+.controlScreen,.frequencyLCD,#remote #messages:not(:empty),#agent #messages:not(:empty){
+ background:#060909;color:#fbfaf2;border-radius:8px;box-shadow:inset 0 2px 6px #000,0 1px #fff,0 -1px #111;border:3px solid #1c1d1e;
+ position:relative
+}
+.controlScreen{padding:10px 13px 6px;container-type:inline-size}
+.controlScreen:after,.frequencyLCD:after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(150deg,#d3edff0c,transparent 38%),repeating-linear-gradient(#0000 0 2px,#0001 2px 3px);pointer-events:none}
+.teHeader,.teMain,.teValues{display:flex;align-items:center;gap:10px}
+.teHeader{text-transform:uppercase;line-height:1.25;font-size:13px;letter-spacing:.03em;justify-content:space-between}
+.teState{font:13px var(--mono);background:var(--lamp);color:#0a1418;border-radius:3px;padding:2px 7px;letter-spacing:-.03em;text-transform:uppercase}
+.teMain{margin-top:5px}
+.teReel{width:35%;max-width:142px}
+.teReel svg{width:100%;height:auto}
+.teValues{flex:1;align-items:stretch;gap:0}
+.teValues>div{flex:1;text-align:center;min-width:0}
+.teValues>div+div{border-left:1px solid #ffffff2b}
+.teValues>div:nth-child(1),.frequencyLCD button:first-child,.teGuide>div:first-of-type b{color:#84bcff}
+.teValues>div:nth-child(2),.frequencyLCD button:nth-child(2),.teGuide>div:nth-of-type(2) b{color:#62efba}
+.teValues>div:nth-child(3),.frequencyLCD button:nth-child(3),.teGuide>div:nth-of-type(3) b{color:#ff8958}
+.teValues small,.frequencyLCD small{font:clamp(10px,3.2cqw,13px) var(--mono);display:block;text-transform:uppercase;margin-bottom:3px}
+.teValues output{font:400 clamp(19px,8.4cqw,37px)/1 var(--mono);letter-spacing:-.075em;display:block}
+.teValues>div:has([data-time]){flex:1.6}
+.teValues output[data-time]{font-size:clamp(13px,5.2cqw,22px);line-height:1.55}
+#deskHint{margin:10px 0 0;font-size:13px;font-weight:550;color:#202525;overflow-wrap:anywhere}
+#controlFace{flex-shrink:0}
+#agentbody .readGuide,.caseDialog .readGuide{margin-top:10px;color:#303736;font-size:13px}
+.readGuide summary{cursor:pointer;font-weight:600}
+body #dialog .readGuide p,#agentbody .readGuide p{font:13px/1.45 Inter,system-ui,sans-serif;margin:9px 0;color:#242b2a}
+body #agentbody #hostcontrol button,body #agentbody #reviewLive button,body #dialog .caseDialog .btn{
+ font-weight:600;color:#181a19;text-shadow:0 1px #fff7;
+ border-radius:6px;border:1px solid #777972;background:linear-gradient(#fcfcf7,#d8dad7);box-shadow:inset 0 1px #fff,0 1px 0 #747874,0 2px 3px #0005;cursor:pointer
+}
+body #agentbody #hostcontrol #consoleAnalyze,body #dialog .caseDialog .btn.primary{
+ background:linear-gradient(#ff8338,#ff5616)!important;color:#1d1917!important;
+ box-shadow:inset 0 1px #ffc291,0 1px 0 #973210,0 2px 2px #0004!important;
+ border-color:#b3511c;text-shadow:none
+}
+body #agentbody #hostcontrol button:active,body #dialog .caseDialog .btn:active{transform:translateY(1px);filter:brightness(.95)}
+#agentbody #messages:empty,#agenttools:empty{display:none}
+#agentbody #messages:not(:empty){padding:12px;flex:1;min-height:90px}
+#agentbody #messages .reply{font:12px/1.45 var(--mono);color:#b1d8f9}
+#agentbody #messages .action{color:#99f5d0}
+#agentbody #messages .error{color:#ff9666}
+#agentbody #agenttools,#agentbody #mediaTools,#agentbody #mediaTools p{color:#242726}
+#agentbody #promptForm{background:#111313;border-color:#030404;color:#eff3f0;margin-top:auto}
+#agentbody #promptForm button{background:#ff7132;color:#141819}
+#agentbody #prompt{color:#eff3f0}
+#agentbody #reviewLive{background:#101111;border-color:#272d2d;color:#ffe6c3}
+#agentbody #deskHint:empty,#agentbody:has(#reviewLive:not([hidden])) #deskHint{display:none}
+#dialog .caseDialog{margin-top:14px}
+#dialog .caseName time,#dialog #caseLocal{color:#343a3b}
+#dialog #caseLocal button{color:#222;border-color:#ce5c23}
+#dialog .caseReadout{background:#121618;color:#edfbfa;border-color:#141615;box-shadow:0 1px #fff9}
+#dialog #investigationLog{color:#2d3537}
+body #dialog .caseDialog .btn.caseStop{color:#343b3c!important;box-shadow:none!important;background:none!important;border:0;margin-top:6px;padding-left:0}
+#case #bandValues .frequencyLCD{display:grid;grid-template-columns:repeat(3,1fr) 1.05fr auto;align-items:center;gap:.72em;padding:7px 9px;container-type:inline-size}
+.frequencyLCD button,.frequencyLCD>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;min-width:0;text-align:left}
+.frequencyLCD small{font-size:clamp(10px,1.75cqw,14px);margin:0}
+.frequencyLCD output{font:clamp(14px,2.8cqw,21px)/1 var(--mono);letter-spacing:-.05em}
+.frequencyLCD output i{font-style:normal;font-size:.7em}
+.frequencyLCD button span{grid-column:1/-1;height:5px;background:#ffffff20;mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.frequencyLCD button i{display:block;background:currentColor;height:100%}
+.frequencyLCD button output i{display:inline;background:none}
+.frequencyLCD button:hover,.frequencyLCD button[aria-pressed=true]{filter:brightness(1.25);text-shadow:0 0 6px currentColor}
+.frequencyLCD button:last-child{color:#c3c9c7;display:flex}
+.frequencyLCD>div{border-left:1px solid #ffffff40;padding-left:.86em;display:flex;justify-content:space-around}
+.teGuide>div{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:14px;line-height:1.5;margin-bottom:10px}
+#motionDesk .ms-display{background:linear-gradient(#081113,#05090b 50%,#060c12)}
+#motionDesk .ms-display .ms-edge:not(.ms-selected){opacity:.8}
+@media(max-width:1100px){#consoleBase #agentLaunch kbd{display:none}}
+@media(max-width:865px){#consoleBase #agentLaunch .keyWords{display:none}#consoleBase #agentLaunch{height:42px;padding:1px 4px}#consoleBase #agentLaunch .keyDeck{width:42px;height:31px}}
+@container (max-width:455px){.frequencyLCD button,.frequencyLCD>div{display:flex;flex-direction:column;gap:2px}.frequencyLCD button span{width:100%}}
+@container (max-width:310px){.teHeader{font-size:11px}.teHeader .teState{font-size:11px}.teHeader strong:before{display:none!important}.teReel{width:27%}}
+@media(max-width:590px){#motionHandle strong{max-width:calc(100% - 210px)}}
+

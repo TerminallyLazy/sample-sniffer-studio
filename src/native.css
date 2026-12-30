@@ -1,0 +1,89 @@
+/* Bench-top stereo print unit */
+#dialog:has(#vstRoot){
+ --bolt:url(ss-bolt.webp);--steel:#272827;--knob:url(ss-knob-black.webp);
+ width:min(624px,96vw);padding:17px 25px 25px;color:var(--steel);color-scheme:light;
+ border-radius:17px;border:5px solid #272826;
+ background:
+ var(--bolt) left 8px top 9px/12px 12px no-repeat,var(--bolt) right 8px top 9px/12px 12px no-repeat,
+ var(--bolt) left 8px bottom 9px/12px 12px no-repeat,var(--bolt) right 8px bottom 9px/12px 12px no-repeat,
+ repeating-linear-gradient(0deg,#ffffff16 0 1px,#00000003 1px 2px,transparent 2px 3px),
+ linear-gradient(115deg,#d1d1cb,#ecebe4 38%,#d5d5d1 72%,#b8b9b5);
+ box-shadow:inset 0 1px 2px 1px #fff,inset -1px -3px 5px #14171169,0 0 0 1px #080808,0 5px #141514,0 21px 60px #000a;
+ text-shadow:0 1px 0 #ffffff85
+}
+#dialog:has(#vstRoot) .dialogTitle{padding:0 4px 12px;border:0;gap:9px}
+#dialog:has(#vstRoot) .dialogTitle h2{display:flex;align-items:center;gap:11px;font:700 23px Space,Inter,sans-serif;letter-spacing:-.045em}
+#dialog:has(#vstRoot) h2:before{content:"";width:29px;height:17px;background:linear-gradient(90deg,#ec571a 30%,transparent 30% 35%,#2f78bc 35% 65%,transparent 65% 70%,#272826 70%);transform:skew(-14deg)}
+#dialog:has(#vstRoot) .dialogTitle .icon{color:#282928;border:1px solid #999b96;background:linear-gradient(145deg,#fcfbf7,#c6c6c2);box-shadow:0 2px 3px #0003,inset 0 1px #fff}
+#vstRoot .vbMeters{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:linear-gradient(#40403e,#232423);border-radius:9px 9px 0 0;padding:11px;border:1px solid #10110f;box-shadow:inset 1px 1px #ffffff47,0 -1px 1px #0004}
+#vstRoot .vbGlass{position:relative;overflow:hidden;border:3px solid #151515;border-radius:6px;background:radial-gradient(ellipse at 51% 76%,#fff4cf,#f9dea6 60%,#d49a57 108%);box-shadow:0 1px 1px #ffffff59,0 -1px 4px #0007}
+#vstRoot .vbGlass svg{display:block;width:100%;text-shadow:none}
+#vstRoot .vbGlass:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#ffffff38,transparent 29%,transparent 60%,#ffffff2d 61%,transparent 82%);box-shadow:inset 0 4px 9px #442509aa,inset 0 -3px 7px #59330957}
+#vstRoot .vbGlass path[id]{filter:drop-shadow(2px 2px 1.5px #57341070)}
+#vstRoot .vbDisplay{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#171818,#222322);font:12px var(--mono);color:#deded1;border:1px solid #141514;box-shadow:inset 0 2px 5px #0007,0 1px 1px white;padding:9px 15px;text-shadow:none;border-radius:0 0 7px 7px}
+#vstRoot #vbMode{display:flex;align-items:center;gap:7px}
+#vstRoot #vbMode:before{content:"";width:7px;height:7px;border-radius:50%;background:#f98039;box-shadow:inset 1px 1px 2px #ffffffbd,0 0 5px #ff742674}
+#vstRoot #vstDuration{font-size:14px;color:#ff9a54;text-shadow:0 0 6px #f875273f}
+#vstRoot #vstForm{margin:17px 0 0;gap:16px}
+#vstRoot .vbInputs,#vstRoot #vstPlugins{display:flex;gap:12px;align-items:end}
+#vstRoot .vbInputs>label,#vstRoot #vstPlugins>label{flex:1;min-width:0}
+#vstRoot #vstRange{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1 1 11%}
+#vstRoot label,#vstRoot .vbToggle{color:#282927;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.045em;text-transform:uppercase}
+#vstRoot select,#vstRoot input:not([type=range]){background:linear-gradient(#272826,#323331);box-shadow:inset 0 2px 4px #0009,0 1px 1px #fff;color:#faf9f0;border:1px solid #121311;letter-spacing:0;font-size:14px;font-weight:400;color-scheme:dark}
+#vstRoot select option{background:#262625}
+#vstRoot .vbDeck{display:flex;align-items:center;gap:16px;padding:13px 3px;border-block:1px solid #19191847;box-shadow:inset 0 1px #ffffff90,0 1px #ffffff99}
+#vstRoot .vbTransport{flex:1;min-width:0;display:grid;gap:11px}
+#vstRoot .vbSeek,#vstRoot .vbKeys{display:flex;align-items:center;gap:10px}
+#vstRoot .vbSeek{padding:4px 10px;background:linear-gradient(#171817,#292a29);box-shadow:inset 0 2px 3px #000,0 1px #fff;border-radius:5px;color:#ffc184;font:12px var(--mono);text-shadow:0 0 6px #ff843454}
+#vstRoot #vbPosition{flex:1;min-width:30px;width:100%;--value:0%;--acid:#ff792e}
+#vstRoot #vbPosition::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff7634 var(--value),#090908 var(--value))}
+#vstRoot .vbKey{padding:0 13px;height:43px;border:1px solid #151612;border-radius:7px;background:linear-gradient(153deg,#494a47,#343532);color:#f9f9f3;font:700 13px Inter,sans-serif;letter-spacing:-.015em;gap:6px;text-shadow:0 1px #0008;box-shadow:0 1px 0 1px #080906,0 4px 6px #0005,inset 1px 1px 2px #ffffff3a,inset 0 -3px 1px #20211f;transition:filter .12s,transform .09s}
+#vstRoot .vbKeys .vbKey{flex:1;padding:0 6px}
+#vstRoot .vbKey.primary{background:linear-gradient(155deg,#ff8449,#ff5d1d);border-color:#632608;color:#22150e;text-shadow:0 1px #ffffff51;box-shadow:0 1px 0 1px #331b0d,0 4px 6px #0005,inset 1px 1px 2px #ffffff76,inset 0 -3px 1px #b83b09}
+#vstRoot .vbKey:hover{filter:brightness(1.09)}
+#vstRoot .vbKey.primary:hover{background:linear-gradient(155deg,#ff8449,#ff5d1d)!important;border-color:#632608!important}
+#vstRoot .vbKey:active,#vstRoot .vbKey[aria-pressed=true]{transform:translateY(2px);box-shadow:inset 0 3px 7px #0d0d0c6b,0 1px 1px #fff9}
+#vstRoot .vbKey[aria-pressed=true]{color:#ff9a5b}
+#vstRoot .vbKeys svg{fill:currentColor}
+#vstRoot #vstSave svg{fill:none}
+#vstRoot .vbToggle{display:grid;justify-items:center;align-content:center;min-height:76px;min-width:39px;gap:8px;text-shadow:0 1px #ffffff9c}
+#vstRoot .vbToggle i{display:block;position:relative;width:25px;height:44px;border-radius:6px;background:#3c3e3c;box-shadow:inset 0 2px 5px #080908,0 1px #fff}
+#vstRoot .vbToggle i:after{content:'';position:absolute;inset:21px 3px auto;height:20px;border-radius:3px;box-shadow:0 1px 3px #080908,inset 0 1px white;background:linear-gradient(#d6d6d1,#ababaa 34%,#5d5d5d 46%,#ededed 57%,#bcbcb7);transition:transform .15s}
+#vstRoot .vbToggle[aria-pressed=true] i{background:#ff6322}
+#vstRoot .vbToggle[aria-pressed=true] i:after{transform:translateY(-18px)}
+#vstRoot .vbBank{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:13px 9px;max-height:clamp(115px,25dvh,242px);overflow:auto;overscroll-behavior:contain;padding:8px 5px;background:#00000007;border-block:1px solid #20232046}
+#vstRoot .vbDial{display:flex;position:relative;align-items:center;flex-direction:column;gap:3px;text-align:center;cursor:ns-resize}
+#vstRoot .vbDial>span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vstRoot .vbDial output{font:12px var(--mono);letter-spacing:-.05em;color:#383933;text-transform:none}
+#vstRoot .vbDial i{display:block;position:relative;width:63px;height:63px;border-radius:50%;background:none}
+#vstRoot .vbDial i:after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -141deg,#282923 0 1.8deg,transparent 2deg 14deg);mask:radial-gradient(circle,transparent 62%,black 64%) intersect,conic-gradient(from -142deg,#000 284deg,transparent 284deg);pointer-events:none}
+#vstRoot .vbDial i:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#deded8 var(--knob) center/cover no-repeat;box-shadow:1px 3px 4px #0005}
+#vstRoot .vbDial i b{position:absolute;inset:5px;border-radius:50%;transform-origin:50% 47.3%;transform:rotate(var(--vbAngle))}
+#vstRoot .vbDial i b:after{content:'';position:absolute;inset:9% 47% 65%;border-radius:1px;background:#faf6e9;box-shadow:0 1px 1px #0007}
+#vstRoot .vbDeck .vbDial{--knob:url(ss-knob-orange.webp)}
+#vstRoot .vbDeck .vbDial i b:after{background:#2b1e17}
+#vstRoot .vbBank .vbDial:nth-child(4n+1){--knob:url(ss-knob-blue.webp)}
+#vstRoot .vbDial i input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ns-resize;touch-action:none}
+#vstRoot .vbDial i:focus-within{outline:2px solid #1469ad;outline-offset:2px}
+#vstRoot .vbNotice{display:flex;align-items:center;gap:8px}
+#vstRoot #vstHelp,#vstRoot #vstStatus{font:13px/1.42 Inter,sans-serif;letter-spacing:-.01em;margin:12px 0 0;color:#393934}
+#vstRoot #vstStatus{font-weight:700;color:#252520}
+@media(max-width:550px){
+ #dialog:has(#vstRoot){padding:14px 15px 22px}
+ #dialog:has(#vstRoot) .dialogTitle{padding:0 10px 10px}
+ #vstRoot .vbMeters{padding:6px;gap:6px}
+ #vstRoot .vbDisplay{padding:7px;font-size:10px}
+ #vstRoot #vstDuration{font-size:11px}
+ #vstRoot .vbInputs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+ #vstRoot .vbDeck{gap:8px;padding-inline:0}
+ #vstRoot .vbTransport{gap:8px}
+ #vstRoot .vbSeek{padding:4px 8px;font-size:11px}
+ #vstRoot .vbKeys{gap:6px;flex-wrap:wrap}
+ #vstRoot .vbKeys .vbKey{padding:0 5px;font-size:12px;gap:4px}
+ #vstRoot .vbKeys:has(#vstWet:not([hidden])) #vstSave{flex-basis:100%}
+ #vstRoot .vbKeys .vbKey svg{width:12px}
+ #vstRoot .vbToggle{font-size:10px;min-width:30px}
+ #vstRoot .vbBank{grid-template-columns:repeat(auto-fit,minmax(75px,1fr))}
+}
+@media(max-width:355px){#vstRoot .vbKeys .vbKey{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#vstRoot .vbToggle i:after,#vstRoot .vbKey{transition:none}}

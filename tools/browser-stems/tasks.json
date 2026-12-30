@@ -1,0 +1,86 @@
+{
+  "sources": [
+    "What recordings are sampled in this song?",
+    "Identify the original record by sound",
+    "Who made the original? Trace and map every sample",
+    "Find the names of all the tracks that were used",
+    "What is this song sampling?",
+    "Where did that sound come from?"
+  ],
+  "speed": [
+    "Is there a sample played backwards?",
+    "Listen for any changes in playback direction or speed",
+    "Was it pitched up or slowed down?",
+    "Show how the original was flipped and chopped"
+  ],
+  "layers": [
+    "What is hidden below this sample?",
+    "Look for a quieter recording under a loud one",
+    "What is left when the obvious source is removed?",
+    "Can you reduce the foreground and compare what remains?"
+  ],
+  "gaps": [
+    "Inspect the missing passages without matches",
+    "Are any untraced sections of the song left?",
+    "Find unidentified samples in the gaps",
+    "Which parts still need a source?",
+    "Which parts are still uncovered?",
+    "Where do we have no idea what was used?"
+  ],
+  "repeats": [
+    "Find repeated audio fragments",
+    "Where does the same phrase come back?",
+    "Trace the recurring drum break and loops",
+    "Find the parts that play more than once"
+  ],
+  "music": [
+    "What is the tempo and key?",
+    "How many beats per minute is this song?",
+    "Can you tell me the musical scale and rhythm?",
+    "Find the downbeat and BPM"
+  ],
+  "coverage": [
+    "How many recordings are you actually comparing by sound?",
+    "How complete is the fingerprint library?",
+    "What is the coverage of these playlists?",
+    "Are you checking full recordings or only titles?"
+  ],
+  "verification": [
+    "Can you verify the source against the actual recordings?",
+    "Check which sources are confirmed with direct waveform matches",
+    "How reliable are the matches?",
+    "Which of these are leads and which are proven?",
+    "Which ones are definite?",
+    "Check the evidence for those guesses"
+  ],
+  "stereo": [
+    "Compare the left and right channels",
+    "What is panned to one side of the song?",
+    "Is anything playing only on the left or the right?",
+    "Check the stereo difference against the centre."
+  ],
+  "vocals": [
+    "What does the isolated vocal sound like?",
+    "Play just the singing without the instruments",
+    "Measure the volume of the voice",
+    "Solo the singer or rapper"
+  ],
+  "instrumental": [
+    "Take the voice away so I can hear the instruments",
+    "What is underneath the singer or the rap?",
+    "Isolate the backing without the vocals",
+    "Compare the music behind the singing with the original mix"
+  ],
+  "overlap": [
+    "Are any samples layered together?",
+    "How many records are playing at the same time?",
+    "Check where multiple samples overlap.",
+    "How much of the song contains several records on top of one another?"
+  ],
+  "frequency": [
+    "Show the spectral peaks in the audio",
+    "What frequencies are loudest here?",
+    "Is this mostly bass or treble?",
+    "Which frequency bands have the most energy?"
+  ]
+}

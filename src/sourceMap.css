@@ -1,0 +1,185 @@
+/* One target, with the source titles and inspector fixed while zooming. */
+#sourceMap,#motionDesk.overview #motionCanvas{display:none}
+#motionDesk.overview #sourceMap{
+ --label:clamp(174px,20cqw,305px);--focus:#77eac6;
+ display:flex;flex:1 1 0;flex-direction:column;min-height:318px;min-width:0;
+ height:clamp(350px,62dvh,650px);outline:none
+}
+#motionDesk:is(.wide,:not(.docked)).overview #sourceMap{flex:none}
+#motionDesk.wide.overview #sourceMap{height:calc(100dvh - 145px)}
+#motionDesk #motionAll{background:#9dd3f31a;color:#b5e6eb}
+#motionDesk.overview #motionRecord{width:clamp(150px,17cqw,225px)}
+#motionDesk.overview #motionTitle{font-size:17px}
+#motionDesk.overview .motionTransport{min-height:46px;justify-content:center}
+#motionDesk.overview .motionTransport .spacer{display:none}
+#mapSummary,#mapInspector,#mapStats,#mapDetail{display:flex;align-items:center;min-width:0;gap:9px}
+#mapSummary{margin-bottom:9px}
+#mapStats{font:12px var(--mono);color:#abc0cb;flex:1;gap:5px 20px;flex-wrap:wrap}
+#mapStats span{white-space:nowrap}
+#mapStats b{color:#def4f9;font-weight:600}
+#mapStats progress{height:5px;accent-color:#69e4c3}
+#motionDesk #mapStats #mapPeak{display:flex;gap:5px;align-items:center;padding:0 6px 0 9px;font:inherit;height:25px}
+#motionDesk #mapStats #mapPeak:is(:hover,:focus-visible){border-color:currentColor;color:#ffdaa3}
+#mapPeak em{font-style:normal}
+@container(max-width:620px){#mapPeak em{display:none}}
+#mapNote{flex:none;background:#0a0c0e70;color:#ddd9d1;font:13px/1.45 var(--sans,system-ui);border-left:2px solid var(--focus);border-radius:3px;padding:6px 12px;margin-top:6px;max-height:4.8em;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+#mapNote b{color:#ffd796;margin-right:6px;font-weight:600}
+#mapNote[data-assessment=conflict] b{color:#ffa993}
+#motionDesk #mapNote button{height:auto;background:transparent;border:0;padding:0 3px;color:var(--focus);font:12px var(--mono);text-decoration:underline;text-underline-offset:2px}
+#motionDesk #mapSummary button,#motionDesk #mapInspector button{
+ background:#9dd3f30b;border:1px solid #9dd3f32c;height:30px;color:#cce5ec;font-size:12px
+}
+#motionDesk #mapSummary #mapList[aria-pressed=true]{background:#76ffcb19;color:#8ae6cf}
+#mapStages{display:flex;min-height:0;flex:1;flex-direction:column;background:linear-gradient(120deg,#0a1921,#07121a 72%);
+ border:1px solid #8ec0ce3d;border-radius:9px;box-shadow:inset 0 2px 9px #0006;overflow:hidden}
+#mapLanes,#mapTable{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#53757f #101e26;overscroll-behavior:contain}
+#mapLanes{display:flex;flex-direction:column;container:sourceRows / size}
+.mapLane{display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:12px;align-items:stretch;
+ position:relative;flex:1 0 96px;min-height:96px;padding:10px 25px 10px 16px;border-bottom:1px solid #98c7d522}
+.mapLane.selected{background:linear-gradient(95deg,color-mix(in srgb,var(--row) 8%,transparent),transparent 69%);box-shadow:inset 3px 0 var(--row)}
+#motionDesk .mapLabel{
+ display:flex;flex-direction:column;align-items:start;text-align:left;justify-content:center;
+ height:auto;min-width:0;gap:5px;padding:2px 4px;background:transparent;
+ color:#ebf5fa;letter-spacing:-.01em;white-space:normal
+}
+#motionDesk .mapLabel span{display:flex;gap:7px;align-items:center;max-width:100%;color:var(--row);font:600 10.5px Inter,system-ui;letter-spacing:.09em}
+.mapLabel span i{font:600 11px var(--mono);letter-spacing:-.04em;font-style:normal;color:#0b151c;background:var(--row);padding:1px 5px;border-radius:3px}
+.mapLabel strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.3;font-size:clamp(12px,1.12cqw,15px);font-weight:600;max-width:100%}
+.mapLabel small{font:11.5px var(--mono);letter-spacing:0;color:#a9bfcb;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mapLabel span svg{flex:none}
+.mapRail{position:relative;min-width:0;cursor:crosshair;align-self:stretch;background:repeating-linear-gradient(90deg,#b9e0fc12 0 1px,transparent 1px 12.5%)}
+.mapRail>svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;display:block}
+.mapRail .sourceLength{position:absolute;top:2%;right:0;padding:2px 5px;background:#03111ede;border-radius:3px;color:#d0e3eb;font:10px var(--mono);pointer-events:none}
+.mapNeedle,.mapHead{position:absolute;pointer-events:none}
+.mapHead{top:0;bottom:0;border-left:2px solid white;box-shadow:0 0 7px white}
+#mapTarget{--row:#a8d5ff}
+#mapTarget .mapLabel strong{font-size:clamp(14px,1.4cqw,19px)}
+.mapClock{height:16px;position:absolute;left:0;right:0;bottom:-21px;pointer-events:none;color:#aecbda;font:11px var(--mono)}
+.mapClock span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.mapClock span:first-child{transform:none}
+.mapClock span:last-child{transform:translateX(-100%)}
+#mapInspector{min-height:42px;gap:5px;margin-top:5px;padding:3px 0;color:#acc6d3;font-size:13px}
+#motionDesk #mapInspector output{padding:0 6px;color:#ebf5fa}
+#mapDetail{flex:1;gap:9px;margin:0 10px;font:12px var(--mono);color:#c4e2fe;white-space:nowrap}
+#mapDetail strong{flex:0 1 auto;font:600 13px Inter,system-ui;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mapDetail strong,#mapDetail span:first-of-type{color:var(--focus)}
+#mapDetail small{font:12px var(--mono);color:#aebfc7}
+#mapDetail i{font-style:normal;color:#ddd}
+#mapTable table{width:100%;text-align:left;border-collapse:separate;border-spacing:0;color:#bed5e1;white-space:nowrap;font:12px var(--mono)}
+#mapTable thead{position:sticky;top:0;z-index:1;background:#102734;color:#a2bfce}
+#mapTable :is(th,td){padding:8px 12px;border-bottom:1px solid #8fbace21}
+#mapTable td:nth-child(2){max-width:27cqw;overflow:hidden;text-overflow:ellipsis;color:var(--row);font:500 13px Inter,system-ui}
+#mapTable td:first-child{width:60px}
+#motionDesk #mapTable button{height:25px;font:12px var(--mono);color:var(--row)}
+#mapTable tbody tr{cursor:pointer}
+#mapTable tr.selected,#mapTable tbody tr:hover{background:#95d9f212}
+#mapTable tr.selected{box-shadow:inset 3px 0 var(--row);color:white}
+@container(max-width:1080px){
+ #mapDetail{flex-wrap:wrap;gap:3px 9px}
+ #mapDetail strong{flex-basis:100%}
+ #mapStats{column-gap:14px}
+ .mapClock span:nth-child(even){display:none}
+}
+@container(max-width:730px){
+ #motionDesk.overview #motionRecord{order:0;width:145px}
+ #motionDesk.overview #motionTitle{font-size:14px}
+ #motionDesk.overview #sourceMap{--label:129px}
+ .mapLane,#mapTarget{padding-inline:8px 11px;gap:6px}
+ #motionDesk .mapLabel{gap:3px}
+ .mapLabel small{font-size:10px;line-height:1.2}
+ #motionDesk .mapLabel span{font-size:9px;letter-spacing:.03em;gap:3px}
+ .mapLabel strong{font-size:11px}
+ #mapDetail{font-size:11px;margin:0 3px;gap:2px 5px}
+ #mapDetail i{display:none}
+ #mapDetail small{font-size:10px}
+ #mapSummary{gap:4px}
+ #mapStats{font-size:10px}
+ #mapStats span:nth-child(n+4){display:none}
+ #mapInspector{flex-wrap:wrap;justify-content:center}
+ #mapDetail{flex-basis:100%;order:-1;justify-content:center}
+ #mapDetail strong{max-width:100%;text-align:center}
+ .mapClock{font-size:10px}
+ .mapClock span:not(:first-child,:nth-child(5),:last-child){display:none}
+ #motionDesk.overview .motionTransport{min-height:37px}
+}
+@container(max-width:450px){
+ #motionDesk.overview #motionRecord{width:118px}
+ #motionDesk.overview #motionHandle strong{max-width:calc(100% - 235px)}
+ #motionDesk.overview #sourceMap{--label:107px}
+ #mapStats{font-size:10px;gap:3px}
+ #mapStats span:nth-child(n+3){display:none}
+ #motionDesk.overview .motionBar button{min-width:27px}
+ #motionDesk .mapLabel span{font-size:8px}
+ .mapLabel small{font-size:9px}
+ #mapDetail span{font-size:10px}
+ #motionDesk #mapInspector button{height:24px}
+}
+
+/* Zoom the actual audio window, keeping names and the target in place. */
+#mapZoom{display:flex;align-items:center;gap:2px;flex:none;color:#c9e7f2}
+#motionDesk #mapZoom button{min-width:29px;justify-content:center;border:0;box-shadow:none;padding:0 7px;background:transparent;color:#d1e9f0}
+#motionDesk #mapZoom button:hover:enabled{background:#9dd3f322}
+#motionDesk #mapZoom button:disabled{opacity:.48}
+#motionDesk #mapZoom #mapFit{background:#6cddde15;border:1px solid #6cddde44;color:#acf2ef;padding:0 10px;margin-left:6px}
+#motionDesk #mapZoomLevel{min-width:44px;text-align:center;font:12px var(--mono);padding:0}
+#motionDesk #mapInspect{gap:6px;white-space:nowrap}
+#motionDesk .mapLabel[aria-pressed=true] span svg{transform:rotate(90deg)}
+#motionDesk button.mapLabel:hover{background:#edfaff0c}
+#sourceMap .mapRail>svg{overflow:hidden}
+#sourceMap .mapRail{touch-action:pan-y}
+#sourceMap.zoomed .mapRail{cursor:grab}
+#sourceMap.panning .mapRail,#sourceMap.panning .route{cursor:grabbing}
+#mapOverview{position:relative;flex:none;margin:6px 14px 7px;height:18px;background:#071721;overflow:hidden;border-radius:4px}
+#mapOverview>svg,#mapPan{position:absolute;width:100%;height:100%;inset:0}
+#mapOverview>svg{opacity:.75}
+#mapWindow{position:absolute;inset-block:0;border:1px solid #c4f5ff;background:#a2f2ff26;box-shadow:0 0 0 5000px #03101a80;min-width:2px;pointer-events:none}
+#mapPan{appearance:none;cursor:ew-resize;opacity:0;border:0;margin:0;padding:0;touch-action:none}
+#mapPan::-webkit-slider-thumb{appearance:none;width:var(--grip);height:18px}
+#mapPan::-moz-range-thumb{width:var(--grip);height:18px}
+#mapOverview:focus-within{outline:2px solid #a8ebfc;outline-offset:2px}
+#sourceMap.solo .mapLane .mapLabel strong{-webkit-line-clamp:4}
+.mapRail .sourceLength{font-variant-numeric:tabular-nums}
+@container(max-width:850px){
+ #mapStats{column-gap:9px}
+ #mapStats span:nth-child(n+4){display:none}
+ .mapClock span:not(:first-child,:nth-child(3),:nth-child(5),:nth-child(7),:last-child){display:none}
+}
+@container(max-width:600px){
+ #motionDesk #mapZoom #mapFit{padding-inline:6px;margin-left:1px}
+ #motionDesk #mapZoomLevel{min-width:32px;font-size:11px}
+ #motionDesk #mapZoom button{height:26px;min-width:24px;padding-inline:4px}
+ #mapStats{row-gap:1px}
+ #mapStats span:nth-child(n+3){display:none}
+ .mapClock span:not(:first-child,:nth-child(5),:last-child){display:none}
+ #motionDesk #mapInspect{font-size:11px}
+}
+@container(max-width:420px){
+ .mapClock span:nth-child(5){display:none}
+ #mapStats .matchedCount b{display:block}
+ #mapStats:has(.limitedScan) span.matchedCount{display:none}
+ #motionDesk #mapStats #mapPeak{gap:3px;padding:0 5px;font-size:10px}
+ #motionDesk #mapZoomLevel{min-width:24px;font-size:10px}
+}
+
+
+/* Documentary references have a citation but no fabricated timeline. */
+.creditRow{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;
+ gap:12px;padding:9px 12px;text-decoration:none;border-bottom:1px solid #859caa33;line-height:1.3}
+.creditRow span,.creditRow small{font:11px var(--mono);color:#a4bdcc}
+.creditRow strong{font:500 13px Inter,system-ui;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#d7e5ea}
+.creditRow:hover strong{text-decoration:underline}
+#mapLanes .creditRow{flex:none}
+#sourceMap.solo .creditRow{display:none}
+#labRefs .creditRow{padding-inline:6px;gap:5px 10px;grid-template-columns:minmax(0,1fr) auto;border-color:#0002}
+#labRefs .creditRow span,#labRefs .creditRow small{color:#434849;grid-row:2}
+#labRefs .creditRow strong{grid-column:1/3;color:#1c2021}
+ #sourceMap.targetOnly .creditRow{padding:15px 20px;gap:6px 22px}
+#sourceMap.targetOnly .creditRow strong{white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,1.22cqw,16px)}
+#sourceMap.targetOnly #mapTarget{flex:1}
+#sourceMap.targetOnly #mapTarget .mapLabel{padding-bottom:10px}
+@container(max-width:600px){
+ #sourceMap.targetOnly .creditRow{padding:8px 12px;gap:4px 8px;grid-template-columns:1fr auto}
+ .creditRow{padding:7px 9px;gap:4px 7px}
+ #sourceMap.targetOnly .creditRow span{grid-row:2}
+ #sourceMap.targetOnly .creditRow strong{grid-row:1;grid-column:1/3}
+}

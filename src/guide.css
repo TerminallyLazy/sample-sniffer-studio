@@ -1,0 +1,105 @@
+/* A persistent table of contents keeps the whole manual out of the scroll path. */
+body #dialog:has(>#studioGuide)[open]{
+ --guideEdge:#ffffff18;--guideInk:#f5f2e9;--guideDim:#c2c2bb;--guideAccent:#ff9b60;
+ width:min(936px,calc(100vw - 32px));max-width:none;height:min(776px,calc(100dvh - 44px));max-height:none;
+ display:grid;grid-template-rows:auto minmax(0,1fr);padding:0;overflow:hidden;border-radius:17px
+}
+#dialog:has(>#studioGuide)>.dialogTitle{
+ margin:0;padding:13px 17px 13px 25px;gap:12px;border-bottom:1px solid #0e0e0c;box-shadow:inset 0 -1px #ffffff12
+}
+#dialog:has(>#studioGuide)>.dialogTitle h2{
+ display:flex;align-items:center;gap:14px;font:700 19px/1.2 Space,Inter,sans-serif;letter-spacing:-.035em
+}
+#dialog:has(>#studioGuide)>.dialogTitle button{height:36px;width:36px;border-radius:50%;color:#d5d4cd}
+#dialog:has(>#studioGuide)>.dialogTitle button:hover{background:#ffffff12}
+.guideLogo{display:flex;gap:3px;transform:skew(-19deg);margin:0 2px 0 3px}
+.guideLogo i{width:6px;height:18px;background:linear-gradient(#ffad64,#ff632d);border-radius:1px;box-shadow:0 1px 1px #080704,inset 0 1px #ffcc84}
+#studioGuide{
+ display:grid;grid-template-columns:235px minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#212220;
+ font:400 14px/1.5 Inter,system-ui;letter-spacing:-.013em;color:var(--guideInk);min-height:0;user-select:text
+}
+#studioGuide :focus-visible{outline:2px solid #ffb17a;outline-offset:-2px}
+#studioGuide button{font:500 14px/1.35 Inter,system-ui;text-align:left;letter-spacing:-.01em;color:var(--guideDim)}
+#studioGuide button svg,#studioGuide aside svg{flex:none}
+#studioGuide :is(.guideSide,#guideArticle){scrollbar-width:thin;scrollbar-color:#75756e transparent;overscroll-behavior:contain;overflow:auto}
+.guideSide{background:#191a18;border-right:1px solid #11120e;padding:18px 12px 12px}
+@media(min-width:721px){
+ #studioGuide .guideSide{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+ #studioGuide nav{overflow:auto;align-content:start;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#75756e transparent}
+}
+#studioGuide .guideSearch{
+ display:flex;align-items:center;gap:9px;background:#10110f;border-radius:8px;border:1px solid #42423e;box-shadow:0 1px #ffffff0b,inset 0 1px 3px #0006;
+ color:#bdbcb5;padding:0 9px 0 12px;min-width:0;min-height:40px
+}
+.guideSearch svg{flex:none}
+#studioGuide .guideSearch:focus-within{border-color:var(--guideAccent)}
+#studioGuide input[type=search]{appearance:none;min-width:0;flex:1 1 auto;margin:0;padding:0;outline:none;border:0;box-shadow:none;background:transparent;height:36px;font:400 14px Inter,sans-serif;color:var(--guideInk)}
+#studioGuide input::placeholder{color:#b3b3a9}
+#guideSearch::-webkit-search-cancel-button{display:none}
+#studioGuide #guideClear{padding:4px}
+#studioGuide kbd{font:400 12px/1.45 DM,monospace;letter-spacing:0;border:1px solid #ffffff25;border-radius:5px;color:#eeeade;background:#ffffff09;box-shadow:0 1px 1px #0005;padding:2px 7px}
+#studioGuide .guideSearch kbd{color:#b9bab3;padding:0 5px}
+.guideSearch:has(#guideClear:not([hidden])) kbd{display:none}
+#studioGuide nav{display:grid;gap:2px}
+#studioGuide nav{margin-top:13px}
+#studioGuide nav hr{border:0;border-top:1px solid var(--guideEdge);width:calc(100% - 20px);margin:8px auto}
+#studioGuide nav button{justify-content:flex-start;gap:10px;padding:8px 10px;min-height:35px;border-radius:7px}
+#studioGuide nav svg{color:#aaa9a2}
+#studioGuide button:hover{background:#ffffff0d;color:#fff}
+#studioGuide nav button[aria-current]{background:#ff88421c;box-shadow:inset 0 0 0 1px #ff9a542b;color:#ffba86;font-weight:700}
+#studioGuide nav button[aria-current] svg{color:var(--guideAccent)}
+#guidePicker{display:none}
+#guideMain{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;border-left:1px solid #ffffff0d}
+#guideArticle{padding:29px clamp(22px,3.5vw,42px) 22px;outline-offset:-4px;overflow-wrap:anywhere}
+#studioGuide #guideArticle:focus-visible{outline:1px solid #ffffff40;outline-offset:-3px}
+#studioGuide :is(h3,h4,ol,p){margin:0;padding:0}
+#studioGuide h3{font:700 clamp(25px,3.2vw,31px)/1.13 Space,Inter,sans-serif;letter-spacing:-.044em;color:var(--guideInk)}
+body #dialog #studioGuide p{font:400 14px/1.52 Inter,system-ui;color:var(--guideDim)}
+body #dialog #studioGuide .guideIntro{margin:8px 0 19px;font-size:15px;line-height:1.5}
+#studioGuide h3+:is(.guideDiagram,ol){margin-top:20px}
+#studioGuide p b,#studioGuide aside b{font-weight:700;color:#eeeae1}
+.guideDiagram{
+ display:block;width:100%;max-height:111px;margin:3px 0 21px;border:1px solid #050705;border-radius:10px;box-shadow:inset 0 1px 7px #0009,0 1px 0 #ffffff24;
+ background:linear-gradient(100deg,#1c393137,transparent),repeating-linear-gradient(90deg,transparent 0 30px,#9acdac0a 30px 31px),#111713
+}
+#studioGuide ol{display:grid;gap:17px;list-style:none}
+#studioGuide .guideSteps li{display:grid;grid-template-columns:27px minmax(0,1fr);align-items:start;gap:13px}
+.guideNumber{display:grid;place-items:center;height:27px;color:#ffb77c;background:#372b22;box-shadow:inset 0 0 0 1px #ffac6938;border-radius:50%;font:400 14px DM,monospace}
+#studioGuide h4{font:700 16px/1.42 Inter,system-ui;letter-spacing:-.026em;margin:1px 0 3px}
+#studioGuide aside{display:flex;align-items:flex-start;padding:13px 15px;gap:11px;background:#22302d;color:#c4d7d1;border:1px solid #a6e8cc20;border-radius:9px;margin-top:21px;font-size:13.5px}
+#studioGuide aside svg{color:#8ad6b9;margin-top:2px}
+#studioGuide .guideKeys{gap:0}
+#studioGuide .guideKeys li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--guideEdge)}
+#studioGuide .guideKeys span{text-align:right}
+#studioGuide .guideMatched{scroll-margin:18px;border-radius:5px;background:#ffae5d12;box-shadow:0 0 0 7px #ffae5d12}
+#studioGuide #guideNav{display:flex;align-items:center;border-top:1px solid var(--guideEdge);gap:8px;padding:9px 21px;background:#1f201e}
+#studioGuide #guideNav button{border-radius:7px;padding:9px 11px;min-height:38px;white-space:normal}
+#studioGuide #guideNav button:last-child{margin-left:auto;color:#ffb77e}
+#studioGuide .guideResults button{display:flex;gap:15px;align-items:flex-start;font:400 14px/1.55 Inter,system-ui;width:100%;border-top:1px solid var(--guideEdge);padding:17px 8px;white-space:normal}
+#studioGuide .guideResults span{flex:1}
+#studioGuide .guideResults b{display:block;color:var(--guideInk);font-size:16px;margin-bottom:2px}
+#studioGuide .guideResults svg{color:var(--guideAccent);margin-top:3px}
+.guideSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#case #passageTools label.monitorChoice,#runPanel #runMonitor.monitorChoice{height:auto;align-items:flex-start;text-transform:none;white-space:normal;letter-spacing:normal;padding:9px 12px}
+#case #passageTools label.monitorChoice{width:min(258px,calc(100vw - 34px))}
+#case #passageTools .monitorChoice input,#runPanel #runMonitor input{margin:2px 0 0;flex:none;width:15px;height:15px;accent-color:#ff8543}
+.monitorChoice b{display:block;font:700 14px/1.35 Inter,sans-serif}
+#case #passageTools .monitorChoice small,#runPanel #runMonitor small{display:block;font:400 12px/1.45 Inter,sans-serif;color:#c4c4bd;margin-top:3px;text-transform:none;letter-spacing:0}
+@media(max-width:720px){
+ body #dialog:has(>#studioGuide)[open]{width:calc(100vw - 16px);height:calc(100dvh - 20px);border-radius:13px}
+ #dialog:has(>#studioGuide)>.dialogTitle{padding:8px 9px 8px 16px}
+ #dialog:has(>#studioGuide)>.dialogTitle h2{font-size:17px;gap:10px}
+ #studioGuide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #studioGuide .guideSide{display:grid;grid-template-columns:minmax(0,1fr) minmax(149px,49%);gap:9px;padding:11px 13px;border:0;border-bottom:1px solid var(--guideEdge)}
+ #studioGuide nav,#studioGuide .guideSearch kbd{display:none}
+ #studioGuide .guideSearch{gap:5px;padding-inline:8px 4px}
+ #studioGuide input[type=search]{font-size:16px}
+ #studioGuide input::placeholder{font-size:clamp(12px,3.76vw,14px)}
+ #studioGuide #guidePicker{display:block;background:#2b2b28;min-width:0;width:100%;font:400 14px Inter,sans-serif;color:#ffbf8b;border-radius:7px;padding:0 6px;border:1px solid #ffffff20}
+ .guideDiagram text{font-size:17px;transform:translateX(-9px)}
+ #guideMain{border-left:0}
+ #guideArticle{padding:22px 17px}
+ #studioGuide #guideNav{padding:5px 8px}
+ #studioGuide .guideSteps li{gap:10px;grid-template-columns:24px minmax(0,1fr)}
+ .guideNumber{height:24px}
+}

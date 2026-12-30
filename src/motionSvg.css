@@ -1,0 +1,50 @@
+.ms-display{
+ display:block;width:100%;height:100%;overflow:hidden;isolation:isolate;
+ background:linear-gradient(#0d161b,#071014 48%,#091318);
+ font:12px Inter,system-ui,sans-serif;letter-spacing:0;text-shadow:none;user-select:none;
+ -webkit-tap-highlight-color:transparent
+}
+.ms-display.ms-small{font-size:10.5px}
+.ms-display.ms-large{font-size:14px}
+.ms-display .ms-role{font:700 .87em Inter,system-ui,sans-serif;letter-spacing:.07em}
+.ms-display .ms-name{font-weight:500}
+.ms-display .ms-time{font:.95em var(--mono,monospace)}
+.ms-display .ms-no{font:700 .92em var(--mono,monospace);letter-spacing:-.04em}
+.ms-display :is(.ms-lane,.ms-edge){cursor:pointer;outline:none}
+.ms-display :is(.ms-lane,.ms-edge) text{pointer-events:none}
+.ms-display .ms-lane:is(:hover,:focus-visible) .ms-screen{fill-opacity:.1;stroke-opacity:.9}
+.ms-display .ms-lane:focus-visible .ms-screen{stroke-width:2}
+.ms-display .ms-cuts:has(.ms-selected) .ms-edge:not(.ms-selected){opacity:.61}
+.ms-display .ms-cuts:has(.ms-edge:is(:hover,:focus-visible)) .ms-edge{opacity:.45}
+.ms-display .ms-cuts:has(.ms-edge:is(:hover,:focus-visible)) .ms-edge:is(:hover,:focus-visible){opacity:1}
+.ms-display .ms-edge:is(.ms-selected,:hover,:focus-visible) .ms-badge rect{stroke:#f6fbff;stroke-width:1.6}
+.ms-display .ms-edge:is(.ms-selected,:hover,:focus-visible) .ms-glow{stroke-width:9;stroke-opacity:.24}
+.ms-display .ms-edge:is(.ms-selected,:hover,:focus-visible) .ms-thread{stroke-width:2.5}
+.ms-display .ms-edge:is(.ms-selected,:hover,:focus-visible) :is(.ms-a,.ms-b)>rect{stroke-opacity:.92;stroke-width:1.6}
+.ms-display .ms-flight{opacity:0;transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference){
+ .ms-display .ms-edge{transition:opacity .15s}
+ .ms-display.ms-run .ms-lane{animation:ms-lift .42s cubic-bezier(.2,.72,.18,1) backwards}
+ .ms-display.ms-run .ms-a{animation:ms-appear .22s calc(.13s + var(--ms-delay)) backwards}
+ .ms-display.ms-run .ms-link{animation:ms-appear .36s calc(.31s + var(--ms-delay)) backwards}
+ .ms-display.ms-run .ms-flight{animation:ms-drop .86s calc(.36s + var(--ms-delay)) cubic-bezier(.37,.1,.24,.99) both}
+ .ms-display.ms-run .ms-b{animation:ms-settle .42s calc(.89s + var(--ms-delay)) backwards}
+}
+@keyframes ms-lift{
+ from{opacity:.35;transform:translateY(var(--ms-lift))}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes ms-appear{from{opacity:0}to{opacity:1}}
+@keyframes ms-drop{
+ 0%{opacity:0;transform:translate(0,0) scale(1,1)}
+ 13%{opacity:.97;transform:translate(0,0) scale(1,.85)}
+ 48%{opacity:.98;transform:translate(calc(var(--ms-dx) * .5),calc(var(--ms-dy) * .5)) scale(.78,.45)}
+ 85%{opacity:.83;transform:translate(var(--ms-dx),var(--ms-dy)) scale(var(--ms-ratio),1)}
+ 100%{opacity:0;transform:translate(var(--ms-dx),var(--ms-dy)) scale(var(--ms-ratio),1)}
+}
+@keyframes ms-settle{
+ from{opacity:0;transform:translateY(-4px)}
+ 45%{opacity:1;transform:translateY(1px)}
+ to{opacity:1;transform:translateY(0)}
+}
+

@@ -1,0 +1,68 @@
+/* The status strip stays in the same place across machines and Trace. */
+body.runOpen{--runH:46px;grid-template-rows:calc(var(--head) + var(--runH)) minmax(0,1fr) var(--foot)}
+body.runOpen #mast{height:var(--head);align-self:start}
+#runStrip{grid-area:1/1;align-self:end;z-index:20;min-width:0;padding-inline:var(--gutter);height:var(--runH);display:flex;gap:9px;align-items:center;background:linear-gradient(#171a1c,#141719);color:#eef3f1;border-bottom:1px solid #ffffff1f;box-shadow:0 4px 9px #0002;--lamp:#76e3bc}
+#runStrip button,#runPanel button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font:500 13px Inter,system-ui,sans-serif;color:inherit;letter-spacing:-.1px;min-height:32px;padding:0 10px;border-radius:5px;cursor:pointer}
+#runStrip button:hover,#runPanel button:hover{background:#ffffff13}
+#runStrip button:focus-visible,#runPanel button:focus-visible{outline:2px solid #80d9e7}
+#runHistory{padding-left:0!important;color:var(--lamp)!important}
+#runHistory strong{font-weight:600}
+#runHistory time{font:12px var(--mono);color:#bfc9c8;margin-left:3px}
+#runHistory svg{width:14px;color:#aed0d4}
+#runStrip:is([data-phase=connecting],[data-phase=starting],[data-phase=stopped],[data-phase=offline],[data-phase=recovering]){--lamp:#ffb363}
+#runStrip[data-phase=failed]{--lamp:#ff806a}
+#runStrip #runStep{flex:1;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left;color:#bacaca;font:13px var(--mono);margin-right:auto}
+#runStrip :is(#runFollow,#runMap,#runApply,#runResume,#runStop,#runNotes){box-shadow:inset 0 0 0 1px #ffffff24}
+#runStrip #runFollow[aria-pressed=true]{color:#94efcf;background:#21453f}
+#runStrip #runStop{color:#ff996b}
+#runStrip #runStop svg{width:10px;fill:currentColor}
+#runStrip :is(#runResume,#runApply){background:#ff6936;color:#151716;font-weight:650}
+#runPanel{position:relative;grid-area:2/1;justify-self:end;align-self:stretch;display:flex;flex-direction:column;min-height:0;min-width:0;width:min(100%,345px);background:#13191cef;backdrop-filter:blur(16px);z-index:19;box-shadow:-12px 0 24px #0002;border-left:1px solid #445256;color:#eef3f1;padding:10px 14px 16px;overflow:hidden}
+.runTitle,#runSources>div,#runSources button,#runEvents>:is(button,div){display:flex;align-items:center;gap:8px;min-width:0;font:13px Inter,system-ui;width:100%;padding:10px 4px;text-align:left;justify-content:start}
+#runPanel .runTitle{justify-content:space-between;font-size:16px;padding-block:2px 12px}
+#runPanel #runClose{padding:5px}
+#runSources{max-height:42%;flex:none;overflow:auto;padding:0 4px 10px;border-bottom:1px solid #fff2}
+#runSources :is(span,b){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#runSources small{color:#99e5cc;min-width:65px;font:11px var(--mono)}
+#runSources>div small{color:#a0cdff}
+#runSources strong{color:#aac0c3;font-weight:400;margin-left:auto;font-size:12px}
+#runEvents{overflow:auto;overscroll-behavior:contain}
+#runPanel #runEvents>*{align-items:flex-start;line-height:1.45;white-space:normal;color:#c7d2d5;overflow-wrap:anywhere}
+#runEvents time{font:12px/1.6 var(--mono);color:#88aaa9;min-width:48px}
+#runPanel #runEvents>:first-child{color:#fff}
+#motionDesk.docked:not(.wide){grid-area:2/1;position:relative;align-self:stretch;justify-self:stretch;inset:auto;z-index:12;margin:clamp(8px,1.6vh,22px) var(--gutter);max-height:none;max-width:none;height:auto;width:auto;box-shadow:inset 0 1px #ffffff15,0 15px 40px #00101680}
+body.activityDock #mapRoom{visibility:hidden;pointer-events:none}
+#motionDesk.docked #motionFollow,body.runOpen #investigationStatus,body.runOpen #motionSniff{display:none}
+#runPanel[hidden],#runStrip[hidden],#runStrip button[hidden]{display:none}
+#dialog .helperUpdate{color:#ace5ec;text-decoration:underline}
+body.flowSplit #motionDesk.docked:not(.wide){margin-left:60%;margin-right:14px}
+body.flowSplit :is(#space,#bar,#equipment){margin-right:40%}
+body.flowSplit.studioMode #space{margin-bottom:0}
+body.flowSplit.studioMode #bar{display:none}
+body:is(.flowPanel,.flowSplit) #bench{min-width:0;max-width:calc(100% - 28px)}
+#runClock:empty{display:none}
+@media(min-width:1070px){
+ body.flowPanel.activityDock:not(.flowSplit) #motionDesk.docked:not(.wide){margin-right:360px}
+ body.flowPanel:not(.flowSplit) #equipment{margin-right:345px}
+}
+@media(max-width:1020px){
+ #runStrip{gap:5px;padding-inline:12px}
+ #runStrip button{padding-inline:7px;font-size:12px}
+ #runHistory time{display:none}
+ #runStrip #runStep{font-size:12px;padding:0}
+}
+@media(max-width:740px){
+ body.runOpen{--runH:70px}
+ #runStrip{flex-wrap:wrap;align-content:center;gap:1px 4px;padding-inline:8px}
+ #runStrip button{font-size:12px;min-height:29px;padding-inline:6px}
+ #runStrip #runStep{min-width:calc(100% - 175px);flex:1}
+ #runHistory{max-width:170px}
+ #runHistory svg{width:12px}
+ #runStrip #runDismiss{margin-left:auto}
+ #motionDesk.docked:not(.wide){margin:6px;padding-inline:5px;border-radius:9px}
+}
+
+
+body.followingRun :is(#watch,#mapWatch){display:none}
+
+#runMonitor:not([hidden]){display:flex;align-items:center;gap:7px;font:13px Inter,system-ui;cursor:pointer;margin:0 7px 8px;color:#c9dad8}#runListen{accent-color:#83e3cc;margin:0}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="<!-- POLICY -->">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Sniffer · Fingerprint catalog</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<main>
+ <section class="deck">
+  <header>
+   <strong><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Sample Sniffer</strong>
+   <span class="offline"><i aria-hidden="true"></i>Offline</span>
+   <button id="change" hidden>Change request</button>
+  </header>
+  <section id="start">
+   <div class="disc" aria-hidden="true"><div><i></i><i></i><i></i></div></div>
+   <div class="intro">
+    <h1>Build a fingerprint catalog</h1>
+    <p>Open a request from Sample Sniffer and add full recordings. The catalog contains fingerprints and track details. Your audio stays on this device.</p>
+    <div class="actions">
+     <button class="primary" id="open">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h4"/></svg>
+      Open request
+     </button>
+     <span>or drop a JSON file</span>
+    </div>
+   </div>
+  </section>
+  <section id="workspace" hidden>
+   <div class="topline">
+    <div class="title">
+     <h1><input id="name" aria-label="Catalog name" title="Edit catalog name" maxlength="86" autocomplete="off" placeholder="Catalog name" data-edit></h1>
+     <p id="summary"></p>
+    </div>
+    <div class="actions">
+     <button id="folder" data-edit>Add folder</button>
+     <button id="files" data-edit>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      Add files
+     </button>
+    </div>
+   </div>
+   <div class="tools">
+    <div class="search">
+     <input id="query" type="search" placeholder="Search tracks" aria-label="Search titles, artists or video IDs">
+     <select id="filter" aria-label="Filter recordings">
+      <option value="">All tracks</option>
+      <option value="queued">Queued</option>
+      <option value="missing">Missing</option>
+      <option value="measured">Measured</option>
+      <option value="error">Needs review</option>
+     </select>
+    </div>
+    <label>Queued files
+     <select id="edition" data-edit>
+      <option value="recording">Other edition</option>
+      <option value="upload">Same upload</option>
+     </select>
+    </label>
+   </div>
+   <p class="hint">Match files by video ID or choose a file per track. Select <b>Same upload</b> only for the exact audio used in the video.</p>
+   <div class="queue" id="queue">
+    <ul id="tracks" aria-label="Requested recordings"></ul>
+    <p id="empty" hidden>No tracks match this filter.</p>
+   </div>
+   <div class="paging">
+    <span id="range"></span>
+    <button id="prev">Previous</button><button id="next">Next</button>
+   </div>
+   <div class="finish">
+    <div class="status">
+     <div role="status" id="status"></div>
+     <progress id="progress" aria-label="Files processed" value="0" max="1" hidden></progress>
+    </div>
+    <div class="actions">
+     <button id="stop" hidden>Stop</button>
+     <button id="measure" class="primary" disabled>Measure</button>
+     <button id="save" disabled>Save catalog</button>
+     <button id="resume" hidden>Next batch</button>
+    </div>
+   </div>
+  </section>
+  <p id="notice" role="alert" hidden></p>
+ </section>
+ <footer>
+  <details>
+   <summary>File guide</summary>
+   <p>Use full mono or stereo recordings that your browser can play. Name each file <code>VIDEOID.wav</code> or <code>Title [VIDEOID].flac</code> to match a folder automatically. You can also search for a track and choose its file directly.</p>
+   <p>Over 128 MiB or 20 minutes, use a 16-bit PCM WAV up to 2 hours long at 11.025, 22.05, 44.1, 48, 88.2 or 96 kHz. For other formats use the command-line builder in Sample Sniffer Studio.</p>
+   <code>node tools/transfer-catalog/build.mjs request.json /path/to/recordings catalog.json</code>
+   <p>Share the saved catalog with the person who sent the request. They can import it in Sample Sniffer. Closing this page clears its work.</p>
+  </details>
+  <details>
+   <summary>Credits</summary>
+   <pre><!-- LICENSES --></pre>
+  </details>
+ </footer>
+</main>
+<input hidden id="request" type="file" accept="application/json,.json">
+<input hidden id="many" type="file" multiple>
+<input hidden id="directory" type="file" webkitdirectory multiple>
+<input hidden id="single" type="file">
+<script>/* SCRIPT */</script>
+</body>
+</html>

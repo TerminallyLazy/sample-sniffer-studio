@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SPDX-License-Identifier: MIT -->
+<title>Browser audio tools</title>
+<style>
+html{color-scheme:dark;background:#171a1d;color:#f8f6eb;font:16px/1.5 system-ui}
+body{max-width:40rem;margin:8vh auto;padding:1rem} h1{font-size:1.6rem}
+form{display:flex;gap:.6rem;margin-block:2rem;flex-wrap:wrap}
+label{flex-basis:100%} input{min-width:0;flex:auto} input,button{font:inherit;border-radius:6px;border:1px solid #63676b;padding:.5rem}
+button{cursor:pointer;background:#223432;color:#adf1d5} pre{white-space:pre-wrap}audio{width:100%}
+</style>
+<h1>Browser audio tools</h1>
+<form id="intent">
+ <label for="query">MiniLM · 25 MB</label>
+ <input id="query" value="Is the sample reversed?" maxlength="1200" required>
+ <button>Rank tasks</button>
+</form>
+<form id="stems">
+ <label for="file">Stem Fission · 505 MB · first 8 seconds</label>
+ <input id="file" type="file" accept="audio/*" required>
+ <button>Extract vocals</button>
+</form>
+<pre id="result" role="status"></pre>
+<button id="cancel" hidden>Stop</button>
+<audio id="preview" controls hidden></audio>
+<script>
+const el=id=>document.getElementById(id)
+let active
+el('cancel').onclick=()=>stop('Stopped')
+function stop(text){
+ active?.terminate()
+ active=null
+ el('cancel').hidden=true
+ el('result').textContent=text
+}
+function begin(source){
+ stop('Preparing…')
+ el('preview').hidden=true
+ el('preview').pause()
+ const job=active=new Worker('inference.js')
+ el('cancel').hidden=false
+ job.onerror=()=>stop('Worker unavailable')
+ job.onmessage=({data:d})=>{
+  if(active!==job)return
+  if(d.problem)return stop(d.problem)
+  if(d.result)return stop(d.result.map(([key,score])=>key+'  '+score).join('\n'))
+  if(d.progress)el('result').textContent=Math.round(100*d.progress.loaded/d.progress.total)+'%'
+  if(d.device)el('result').textContent=d.device
+  if(d.ready){
+   el('result').textContent='Separating · '+d.device
+   job.postMessage({task:'separate',pcm:source},[source.buffer])
+  }
+  if(d.vocals){
+   const samples=d.vocals,bytes=new ArrayBuffer(44+2*samples.length),v=new DataView(bytes)
+   const text=(offset,s)=>Array.from(s).forEach((c,i)=>v.setUint8(offset+i,c.charCodeAt(0)))
+   text(0,'RIFF');v.setUint32(4,bytes.byteLength-8,true);text(8,'WAVEfmt ')
+   v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true)
+   v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true)
+   text(36,'data');v.setUint32(40,bytes.byteLength-44,true)
+   samples.forEach((x,i)=>v.setInt16(44+i*2,32767*Math.max(-1,Math.min(1,x)),true))
+   const player=el('preview')
+   if(player.src)URL.revokeObjectURL(player.src)
+   player.src=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))
+   player.hidden=false
+   stop('Vocal estimate')
+  }
+ }
+ return job
+}
+el('intent').onsubmit=e=>{
+ e.preventDefault()
+ begin().postMessage({task:'intent',question:el('query').value})
+}
+el('stems').onsubmit=async e=>{
+ e.preventDefault()
+ const pcm=new Float32Array(8*44100)
+ const job=begin(pcm)
+ try{
+  const file=el('file').files[0]
+  const context=new OfflineAudioContext(1,1,44100)
+  const audio=await context.decodeAudioData(await file.arrayBuffer())
+  if(job!==active)return
+  for(let ch=0;ch<audio.numberOfChannels;ch++){
+   const signal=audio.getChannelData(ch)
+   for(let i=0;i<Math.min(pcm.length,signal.length);i++)pcm[i]+=signal[i]/audio.numberOfChannels
+  }
+  job.postMessage({task:'open'})
+ }catch{if(job===active)stop('Choose a decodable audio file.')}
+}
+</script>
+</html>
