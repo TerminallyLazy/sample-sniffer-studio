@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Tracing Tide Pool · Sample Sniffer</title>
+<meta name="description" content="Watch Astra trace six cuts from three original sounds. Hear the mix and the original sources side by side.">
+<link rel="icon" href="mark.png" type="image/png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101112;color:#faf8f2;font:16px/1.6 system-ui,-apple-system,sans-serif;letter-spacing:-.015em}main{width:min(1180px,94vw,calc(135vh + 8px));margin:auto;padding:clamp(16px,3vw,35px) 0 54px}header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(19px,2.1vw,28px);letter-spacing:-.045em;line-height:1.1;margin:0 auto 0 0}header img{width:40px;height:40px;border-radius:9px}a{color:#ff934e;text-underline-offset:4px}a:hover{color:white}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #ff9e6a;outline-offset:3px}header a{text-decoration:none;border-radius:8px;background:#ff762f;color:#1b120b;font-weight:700;font-size:15px;padding:8px 14px}header a:hover{background:#ff9561;color:#141414}video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#000;outline:1px solid #353538;margin:20px 0}nav,footer{justify-content:space-between;gap:8px 24px;color:#c7c8c8}p{margin:0}details{border-block:1px solid #363737;padding:17px 0;margin:20px 0}summary{font-weight:650;cursor:pointer}details p{max-width:76ch;margin:14px 0;color:#d5d5d5}strong{color:#faf8f2}footer a{color:#cecece}@media(max-width:550px){header{gap:8px}header img{width:30px;height:30px}header a{padding:7px 10px;font-size:14px}video{margin:15px 0;border-radius:7px}nav,footer{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="mark.png" width="40" height="40" alt=""><h1>Sample Sniffer</h1><a href="https://sample-sniffer-studio.terminallylazy.chatgpt.site/">Open studio</a></header>
+<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Trace Tide Pool with Sample Sniffer and GPT-6.3 Astra in a Codex development preview" width="1920" style="height:auto">
+<source src="walkthrough.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="walkthrough.vtt">
+<a href="walkthrough.mp4">Play the recording</a>
+</video>
+<nav aria-label="Example"><p>Hear the mix and each source from 1:01. Sound effects only.</p><a href="https://sample-sniffer-studio.terminallylazy.chatgpt.site/Tide-Pool.sniff">Download Tide Pool</a></nav>
+<details><summary>Follow the walkthrough</summary>
+<p><strong>0:00 · Open the project.</strong> This recording uses Sample Sniffer 1.0.0 with GPT-6.3 Astra in a Codex development preview. The studio runs in an isolated test environment. The notes and results come from the recorded session. Waiting time is shortened.</p>
+<p>Connect the plugin with the same ChatGPT account as the studio. Choose <strong>File → Open project</strong> and load Tide-Pool.sniff. The 14-second mix contains six cuts from Surf, Shingle and Undertow. Choose <strong>File → ChatGPT review → Start live review</strong> and keep the tab open.</p>
+<p><strong>0:22 · Ask Astra.</strong> “Trace my open review. Listen to each pair and save a note on every matched row. At 9.25 seconds, subtract the strongest sound for half a second. What’s underneath?”</p>
+<p><strong>0:35 · Check the matches.</strong> The trace returns three pairs of excerpts and the map. Astra saves three listening notes. Reversed Surf is strongest from 9.25 to 9.75 seconds. Subtracting it reveals Shingle playing forward from 1.05 to 1.55 seconds in the source.</p>
+<p><strong>1:01 · Compare by ear.</strong> Each pair plays the mix first, followed by the original. Surf swells with a bright hiss. Shingle crackles in uneven bursts, reversed in this cut. Undertow has a low rumble. The full map shows 0.978 seconds where two sounds overlap.</p>
+<p><strong>1:20 · End sharing.</strong> Ending the review removes the shared excerpts. A second inspection fails. Disconnecting also revokes the plugin connection.</p>
+<p><strong>1:30 · Check a limit.</strong> In a separate test, Astra explains that it cannot buy clearance or pay rights holders. It calls no studio tools.</p>
+</details>
+<footer><a href="walkthrough.mp4">Open video in a new player</a><a href="https://sample-sniffer-studio.terminallylazy.chatgpt.site/support">Support</a><a href="https://github.com/TerminallyLazy/sample-sniffer-studio">Source code</a></footer>
+</main>
+</body>
+</html>
