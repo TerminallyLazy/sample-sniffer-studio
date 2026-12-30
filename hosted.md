@@ -166,6 +166,12 @@ Run `npm ci` before building. To build a Worker, put your own Sites project ID i
 
 The signed-in identity comes from the Sites gateway. Self-hosters must use a trusted identity layer that strips caller-provided identity headers and sets the authenticated identity. Replace the Site origin and OAuth registration for your own deployment. Keep sign-in restricted to that deployment. A static mirror supports local analysis only.
 
+### Directory review
+
+The ordinary studio uses the visitor’s ChatGPT identity. The optional Tide Pool demo uses separate, temporary identities. It is disabled unless the host sets `SNIFFER_DEMO_DIGEST`. For your own deployment, generate a random 32-byte demo password and encode it as unpadded base64url. Use a dedicated lowercase username. Set the secret to the lowercase SHA-256 digest of the UTF-8 string `sample-sniffer/plugin/v1/example-login/`, the username, a newline and the encoded password, in that order. Never reuse an account password or commit the credential. Provide demo access only in the submission portal’s reviewer fields.
+
+Each login opens just the example project for two hours. It has separate media storage, no microphone or screen capture, and no access to ordinary reviews. End the demo to close access and delete the shared example. Rotating the digest or removing it on a subsequent deployment invalidates outstanding demo sessions.
+
 ## Optional external MCP review
 
 This separate workflow is for a client already configured to use the ChatGPT Site’s MCP tools. An external review does not launch Codex. It uses a private review code and a separate thirty-minute session. The normal **Analyze with Astra** workflow needs neither.

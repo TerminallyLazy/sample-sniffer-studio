@@ -31,6 +31,6 @@ export default {
       ctx.waitUntil(sweepReviewStorage(env.BUCKET))
       ctx.waitUntil(sweepPluginStorage(env.BUCKET))
     }
-    return new Response(studioPage,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}})
+    return new Response(request.method==='HEAD'?null:studioPageBody(),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}})
   }
 }

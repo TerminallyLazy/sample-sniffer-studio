@@ -49,11 +49,11 @@ console.log('Built dist/index.html • '+Math.round(output.length/1024)+' kB');
 if(process.argv.includes('--host')){
  const {companionZip}=await import('./companion.mjs')
  const {pluginAuthSource}=await import('./scripts/plugin-auth.mjs')
+ const {pageStreamSource}=await import('./scripts/studio-stream.mjs')
  const calibration=fs.readFileSync('scripts/plugin-fixture.mjs','utf8').split('export async function pluginFixture')[0].replace(/^import .*$/gm,'').replace(/^export /gm,'')
  const example='function calibrationFile(){\n'+read('project.ts')+'\n'+calibration+'\nreturn serializeProject(calibrationProject())\n}\n'
  const context=read('exampleContext.js')
  new Function(context)
- if(!output.includes('/* EXAMPLE CONTEXT */'))throw Error('Missing example startup hook')
  const plugin=pluginAuthSource()+['pluginStorage','reviewerAccess','publicPlugin','publicPages','reviewCleanup'].map(x=>read(x+'.mjs')).join('\n')+'\n'+example+
   'const exampleContext='+JSON.stringify(context)+';\n'
  const manifest=fs.readFileSync('.openai/hosting.json','utf8');
@@ -61,11 +61,10 @@ if(process.argv.includes('--host')){
  fs.mkdirSync('dist/.openai',{recursive:true});
  fs.writeFileSync('dist/.openai/hosting.json',manifest)
  const weights=Object.fromEntries(['stems','investigator'].flatMap(name=>JSON.parse(read(name+'/manifest.json')).shards.map(([digest,length])=>[digest,length])))
- const ui=output.split(creditData.gzip)
- if(ui.length!==2)throw Error('Expected a single credit directory.')
+ const ui=pageStreamSource(output,creditData.gzip)
  const hostCatalog=['signature-titles','descriptor'].map(file=>fs.readFileSync('bridge/'+file+'.mjs','utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
  const preload='const studioCreditZip='+JSON.stringify(creditData.gzip)+';\n'+hostCatalog+'\n'+read('catalogHost.mjs')+'\n'
- const server=preload+plugin+'const studioWeights='+JSON.stringify(weights)+';\n'+read('modelHost.mjs')+'\nconst helperZip='+JSON.stringify(companionZip().toString('base64'))+';\n'+read('session.mjs')+'\nconst studioPage='+ui.map(x=>JSON.stringify(x)).join('+studioCreditZip+')+';\n'+read('serve.mjs')
+ const server=preload+plugin+'const studioWeights='+JSON.stringify(weights)+';\n'+read('modelHost.mjs')+'\nconst helperZip='+JSON.stringify(companionZip().toString('base64'))+';\n'+read('session.mjs')+'\n'+ui+read('serve.mjs')
  fs.writeFileSync('dist/server/index.js',server)
  fs.unlinkSync('dist/index.html')
 }

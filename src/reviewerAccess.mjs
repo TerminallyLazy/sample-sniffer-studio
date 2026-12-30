@@ -70,7 +70,7 @@ async function reviewerRequest(request,env){
   headers.set('Referrer-Policy','strict-origin')
   headers.set('Content-Security-Policy',"default-src 'self'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
   headers.set('Permissions-Policy','camera=(), microphone=(), display-capture=()')
-  return new Response(studioPage.replace('/* EXAMPLE CONTEXT */',()=>exampleContext),{headers})
+  return new Response(studioPageBody(true),{headers})
  }
  if(!['/demo','/demo/logout'].includes(path))return pluginHTTP('Not found.',404)
  if(request.method!=='POST'||request.headers.get('origin')!==pluginOrigin||
