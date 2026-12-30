@@ -43,7 +43,7 @@ function caseState(s,now=Date.now()){
  const clock=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' left'
  if(s.stopping||!left)return {title:s.deleteFailed?'Retry deletion':!left?'Session expired':'Ending session',line:s.deleteFailed?'Access is off. Retry to delete excerpts.':'Closing live access…',clock,blocked:true}
  if(a.offline)return {title:'Reconnecting',line:'Studio disconnected. Retrying automatically…',clock,blocked:true}
- if(!a.last)return {title:'External review',line:'Access enabled · no agent activity yet',clock,pending:true}
+ if(!a.last)return {title:s.investigation?.openInChat?'ChatGPT review':'External review',line:'Access enabled · no agent activity yet',clock,pending:true}
  const ago=age<5?'just now':age<60?age+'s ago':Math.floor(age/60)+'m ago'
  const idle=age>=45
  return {title:'Session access',line:idle?'Last request '+ago:a.action+' · '+ago,clock,idle}
@@ -112,7 +112,7 @@ function refreshCase(s=reviewSession){
  caseText('caseClock',state.clock)
  caseText('caseLine',line)
  caseText('caseAnnounce',state.pending||state.blocked?line:state.idle?'No recent activity':a.action)
- caseText('caseHeading',state.blocked?state.title:pending?'External review':'Investigation activity')
+ caseText('caseHeading',state.blocked||pending?state.title:'Investigation activity')
  caseText('caseSummary',summary)
  caseText('caseNext',next)
  caseText('scanLine',scanStatus(scan))

@@ -54,7 +54,7 @@ function chatReviewOptions(expanded=false,online=false){
  return '<div class="chatReview">'+
   (onReviewHost?'<details id="liveChatOptions"'+(expanded?' open':'')+'><summary>Live ChatGPT review</summary>'+
    '<p>Enable Sample Sniffer in ChatGPT and keep this tab open. Choose Astra if your account offers it.</p>'+
-   '<p>For 30 minutes, ChatGPT can see track names, timings and measurements, request audio clips and video frames, control playback and propose edits. You decide which edits to apply.</p>'+
+   '<p>For 30 minutes, the connected plugin can find this review, see track names, timings and measurements, request audio clips and video frames, control playback and propose edits. You decide which edits to apply.</p>'+
    (online?'<p>Public archive searches are on for this review.</p>':'')+
    '<div role="status" id="reviewAccount"></div><div class="dialogActions"><button id="shareInvestigation" class="btn primary" disabled>Start live review</button></div>'+
    '<p class="reviewLinks"><a href="/support#live" target="_blank" rel="noopener noreferrer">Setup</a><a href="/privacy#live" target="_blank" rel="noopener noreferrer">Privacy</a><a href="/plugin/connections" target="_blank" rel="noopener noreferrer">Connection</a></p></details>':'')+
@@ -129,7 +129,7 @@ function bindChatReview(directions='',online=false){
   share.onclick=async()=>{
    if(!verified||!current()||share.disabled||linkIndex.pending)return check()
    share.disabled=true
-   try{await startInvestigation(online,false,directions)}finally{if(share.isConnected&&dialog.open)check()}
+   try{await startInvestigation(online,false,directions,true)}finally{if(share.isConnected&&dialog.open)check()}
   }
  }
  if(copy)copy.onclick=()=>{
@@ -152,9 +152,11 @@ function bindChatReview(directions='',online=false){
  }
 }
 function liveReviewActions(){
- return '<div class="chatReview"><p>Paste the request into ChatGPT with Sample Sniffer enabled.</p>'+
-   '<div class="dialogActions"><button id="copyReview" class="btn primary">'+svg('Copy',16)+'Copy request</button>'+
-   '<a class="btn" rel="noopener noreferrer" target="_blank" href="https://chatgpt.com/">Open ChatGPT <span aria-hidden="true">↗</span></a></div></div>'
+ const copyFirst=!!reviewSession?.directions?.trim()||!reviewSession?.investigation?.openInChat
+ const hint=copyFirst?'Copy your request, then paste it in ChatGPT with Sample Sniffer enabled.':'Ask Sample Sniffer in ChatGPT to trace your open review. With several reviews open, copy the request for this one.'
+ const copy='<button id="copyReview" class="btn'+(copyFirst?' primary':'')+'">'+svg('Copy',16)+'Copy request</button>'
+ const open='<a class="btn'+(copyFirst?'':' primary')+'" rel="noopener noreferrer" target="_blank" href="https://chatgpt.com/">Open ChatGPT <span aria-hidden="true">↗</span></a>'
+ return '<div class="chatReview"><p>'+hint+'</p><div class="dialogActions">'+(copyFirst?copy+open:open+copy)+'</div></div>'
 }
 function bindLiveReview(session){
  const copy=$('copyReview')

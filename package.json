@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node build.mjs",
+    "plugin": "node scripts/package-plugin.mjs",
     "test": "node --test tests/*.mjs",
     "dev": "node build.mjs && node src/dev.mjs",
     "build:host": "node build.mjs --host"

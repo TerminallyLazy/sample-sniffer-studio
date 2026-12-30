@@ -1,5 +1,6 @@
-// Site authentication identifies the producer. A second short-lived code
-// selects one explicitly shared arrangement and its associated permissions.
+// Site authentication identifies the producer. Each tool stays bound to a
+// single explicitly shared project. Only its OAuth client can resolve an
+// unambiguous live review on the first inspection.
 const text=value=>({type:'text',text:typeof value==='string'?value:JSON.stringify(value)})
 const json=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}})
 const keySchema={type:'string',pattern:'^[0-9a-f]{32}$',description:'32-character session code provided by the producer.'}
@@ -772,14 +773,48 @@ async function call(bucket,user,name,args){
  }
  fail('Unknown tool.')
 }
+const pluginOwnerId=async owner=>{
+ const bytes=new TextEncoder().encode('sample-sniffer/plugin/v1/'+owner)
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
+}
+// An expiring index carries no song data. The connections sweep handles
+// abandoned entries. Only the signed-in public plugin uses this lookup.
+const reviewPrefix=async user=>'connections/v1/active/'+await pluginOwnerId(user)+'/'
+async function findSharedReview(bucket,user){
+ if(!user)fail('Sign in to the studio.')
+ const prefix=await reviewPrefix(user)
+ const page=await bucket.list({prefix,limit:20,include:['customMetadata']})
+ const active=page.objects.filter(row=>Number(row.customMetadata?.expires)*1000>Date.now()&&
+  row.key.startsWith(prefix)&&validCode(row.key.slice(prefix.length)))
+ if(page.truncated||active.length>1)fail('Several reviews are open. Use Copy request in the studio tab you want.')
+ if(!active.length)fail('Start a live ChatGPT review in the studio with this account.')
+ const code=active[0].key.slice(prefix.length)
+ const state=await authorize(bucket,code,user)
+ if(!state?.paired||!state.assets||!state.live||!fresh(state))
+  fail('Return to the studio and check that your live review is open.')
+ return code
+}
+function directoryTool(tool,securitySchemes){
+ if(tool.name!=='inspect_session')return {...tool,securitySchemes}
+ const description='For an explicit review, omit code on first inspection to find the single active ChatGPT review on this account. Use returned reviewCode as code for later calls. If several reviews are open ask the user for Copy request. '+tool.description
+ return {...tool,description,inputSchema:{...tool.inputSchema,required:[]},securitySchemes}
+}
 async function rpc(req,bucket,user,securitySchemes=null){
  const {method,id,params={}}=await req.json()
  let result
  if(method==='server/discover')result={supportedVersions:['2026-07-28'],capabilities:{tools:{}}}
  else if(method==='initialize')result={protocolVersion:params.protocolVersion||'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Sample Sniffer',version:'2.3.0'}}
- else if(method==='tools/list')result={tools:securitySchemes?tools.map(tool=>({...tool,securitySchemes})):tools}
+ else if(method==='tools/list')result={tools:securitySchemes?tools.map(tool=>directoryTool(tool,securitySchemes)):tools}
  else if(method==='tools/call'){
-   try{result=await call(bucket,user,params.name,params.arguments||{})}
+   try{
+    const args=params.arguments||{}
+    if(securitySchemes&&params.name==='inspect_session'&&args.code===undefined){
+     if(args.offset)fail('Use the review ID from the first inspection for subsequent pages.')
+     const code=await findSharedReview(bucket,user)
+     result=await call(bucket,user,params.name,{...args,code})
+     result.content[0]=text({...JSON.parse(result.content[0].text),reviewCode:code})
+    }else result=await call(bucket,user,params.name,args)
+   }
    catch(e){result={isError:true,content:[text(e.message)]}}
  }else if(method==='ping')result={}
  else if(method?.startsWith('notifications/'))return new Response(null,{status:202})
@@ -812,6 +847,7 @@ export async function route(req,env){
    const state={expires,owner:user,clipIds:doc.clips.map(x=>x.id),sliceIds:doc.slices.map(x=>x.id),length:doc.length,updatedAt:Date.now()}
    if(assets){
     state.assets=assets
+    if(investigation.openInChat===true)state.paired=true
     state.onlineAudio=investigation.onlineAudio===true
     state.youtube=state.onlineAudio&&investigation.youtube===true
    }
@@ -823,13 +859,18 @@ export async function route(req,env){
    try{
     await Promise.all([put('',{doc,previews,wave,sound,expires}),put('/stage',{expires}),put('/activity',{expires,events:[]}),put('/command',{expires}),...(assets?[put('/window',{expires}),put('/result',{expires})]:[])])
     await put('/state',state)
+    if(state.paired)await bucket.put(await reviewPrefix(user)+code,'1',{customMetadata:{expires:String(Math.floor(expires/1000))}})
    }catch(err){await purge(bucket,code);throw err}
    return json({code,expires})
   }
   const state=await authorize(bucket,code,user)
   if(u.pathname==='/review/candidate')return await acceptCandidate(bucket,code,state,result)
   if(u.pathname==='/review/window')return await acceptWindow(bucket,code,state,id,result)
-  if(u.pathname==='/review/stop'){await purge(bucket,code);return json({ok:true})}
+  if(u.pathname==='/review/stop'){
+   if(state?.paired)await bucket.delete(await reviewPrefix(user)+code)
+   await purge(bucket,code)
+   return json({ok:true})
+  }
   if(u.pathname==='/review/poll'){
    if(!state)return json({proposal:null,events:[],ended:true})
    let command=null

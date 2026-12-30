@@ -117,13 +117,13 @@ function runLiveCommand(current,command){
   $('reviewLine').textContent='Console · '+action+(target?' · '+target:'')+(value!==undefined?' '+value:'')
  }catch{notify('The agent command could not run.')}
 }
-async function startInvestigation(onlineAudio=false,youtube=false,directions=''){
+async function startInvestigation(onlineAudio=false,youtube=false,directions='',openInChat=false){
  if(!onReviewHost)return notify('Open the ChatGPT Site for live review.')
  if(reviewSession)return agentDialog()
  if(busy||!p.target.pcm.length)return notify('Wait until the song has loaded.')
- return startReview(true,onlineAudio,youtube,directions)
+ return startReview(true,onlineAudio,youtube,directions,openInChat)
 }
-async function startReview(investigating=false,onlineAudio=false,youtube=false,directions=''){
+async function startReview(investigating=false,onlineAudio=false,youtube=false,directions='',openInChat=false){
  if(reviewBusy||reviewSession||!onReviewHost||typeof studioBridge!=='undefined'&&studioBridge.codexRunning)return
  reviewBusy=true
  try{
@@ -132,7 +132,7 @@ async function startReview(investigating=false,onlineAudio=false,youtube=false,d
   if(live)audio()
   const packet=reviewPacket(investigating),doc=packet.doc
   const sharedAudio=investigating?[p.target.pcm,...p.refs.map(a=>a.pcm)]:null
-  const investigation=investigating?{assets:investigationAssetsList(),music:evidenceMusic(),sound:typeof reviewSoundEvidence==='function'?reviewSoundEvidence():undefined,onlineAudio:onlineAudio===true,youtube:onlineAudio===true&&youtube===true}:undefined
+  const investigation=investigating?{openInChat,assets:investigationAssetsList(),music:evidenceMusic(),sound:typeof reviewSoundEvidence==='function'?reviewSoundEvidence():undefined,onlineAudio:onlineAudio===true,youtube:onlineAudio===true&&youtube===true}:undefined
   const response=await reviewRequest('start',live?{...packet,investigation,live:liveSnapshot(doc,null,investigating)}:packet)
   reviewSession={...response,investigation,leadCrate:investigation?.youtube?crateView():null,leads:[],events:[],signature,assetId,project,range,doc,live,seen:new Set(),queue:[],follow:false}
   if(investigating){

@@ -6,10 +6,6 @@ const publicPluginPaths=new Set(['/plugin/mcp','/plugin/authorize','/plugin/toke
  '/.well-known/oauth-protected-resource/plugin/mcp','/.well-known/oauth-authorization-server'])
 const pluginHTTP=(message,status=400)=>new Response(message,{status,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8'}})
 const pluginEscape=s=>String(s).replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';')
-const pluginOwnerId=async owner=>{
- const bytes=new TextEncoder().encode('sample-sniffer/plugin/v1/'+owner)
- return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
-}
 function pluginPage(title,body,headers=new Headers()){
  headers.set('Content-Type','text/html; charset=utf-8')
  headers.set('Cache-Control','private, no-store')
@@ -51,15 +47,15 @@ async function pluginConsent(request,env){
  }
  if(!post){
   const auth=await oauth.parseAuthRequest(request)
-  if(auth.clientId!==pluginClientId||auth.redirectUri!==pluginCallback||auth.codeChallengeMethod!=='S256'||!auth.codeChallenge||
+  if(auth.clientId!==pluginClientId||!registeredPluginClient.redirectUris.includes(auth.redirectUri)||auth.codeChallengeMethod!=='S256'||!auth.codeChallenge||
      !auth.scope.includes(pluginScope)||auth.scope.some(k=>k!==pluginScope&&k!=='offline_access'))
     return pluginHTTP('Start the connection from the Sample Sniffer plugin in ChatGPT.')
   if(!owner)return pluginSignIn(url)
   const details=await oauth.describeConsent(auth)
   const consent=await oauth.beginConsent({...auth,studioOwner:await pluginOwnerId(owner)})
   return pluginPage('Connect '+pluginEscape(details.clientName)+'?',
-   '<p>Allow ChatGPT to use the live reviews you start in Sample Sniffer. It can inspect track names and timing, request audio clips and video frames, control playback and propose edits. You decide which edits to apply.</p>'+
-   '<p>Each review lasts 30 minutes. You can end it at any time. Connecting alone sends no recordings.</p>'+
+   '<p>Allow ChatGPT to find and use a live review you start under this account. It can inspect track names and timing, request audio clips and video frames, control playback and propose edits. You decide which edits to apply.</p>'+
+   '<p>Each review lasts 30 minutes. If more than one is open, you choose which one to share by copying its request. You can end it at any time. Connecting alone sends no recordings.</p>'+
    '<small>Access goes to <strong>'+pluginEscape(details.redirectHost)+'</strong> for up to 7 days. You can disconnect in the studio.</small>'+
    '<form method="post" action="/plugin/authorize"><input type="hidden" name="handle" value="'+pluginEscape(consent.handle)+'">'+
    '<button name="decision" value="deny">Cancel</button><button name="decision" value="approve">Connect</button></form>',consent.headers)

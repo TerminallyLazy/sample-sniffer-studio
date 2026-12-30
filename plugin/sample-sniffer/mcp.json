@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sample-sniffer": {
+      "type": "streamable-http",
+      "url": "https://sample-sniffer-studio.terminallylazy.chatgpt.site/plugin/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://sample-sniffer-studio.terminallylazy.chatgpt.site/plugin/authorize",
+            "tokenUrl": "https://sample-sniffer-studio.terminallylazy.chatgpt.site/plugin/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "sample-sniffer-chatgpt",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "resource": "https://sample-sniffer-studio.terminallylazy.chatgpt.site/plugin/mcp",
+            "baseScopes": [
+              "studio.review"
+            ],
+            "defaultScopes": []
+          }
+        }
+      }
+    }
+  }
+}

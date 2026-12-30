@@ -6,9 +6,9 @@ import {pluginAuthSource} from '../scripts/plugin-auth.mjs'
 import {route} from '../src/session.mjs'
 
 const input=name=>readFileSync(new URL('../src/'+name+'.mjs',import.meta.url),'utf8').replace(/^export /gm,'')
-const {pluginOrigin:site,pluginClientId:client_id,pluginCallback:redirect_uri,pluginResource:resource,publicPluginRequest,pluginStorage,sweepPluginStorage}=
+const {pluginOrigin:site,pluginClientId:client_id,pluginCallback,pluginDirectoryCallback,pluginResource:resource,publicPluginRequest,pluginStorage,sweepPluginStorage}=
  Function(pluginAuthSource()+['session','pluginStorage','publicPlugin'].map(input).join('\n')+
- ';return {pluginOrigin,pluginClientId,pluginCallback,pluginResource,publicPluginRequest,pluginStorage,sweepPluginStorage}')()
+ ';return {pluginOrigin,pluginClientId,pluginCallback,pluginDirectoryCallback,pluginResource,publicPluginRequest,pluginStorage,sweepPluginStorage}')()
 
 // Only bucket operations are in memory. The real provider issues, verifies,
 // refreshes and revokes each dedicated test grant, without a network request.
@@ -35,7 +35,7 @@ function setup(){
  const api=async(access,method,params={})=>send('/plugin/mcp',{method:'POST',headers:{
    'Content-Type':'application/json',...(access&&{Authorization:'Bearer '+access})},
    body:JSON.stringify({jsonrpc:'2.0',method,id:1,params})})
- const flow=async(owner='demoA')=>{
+ const flow=async(owner='demoA',redirect_uri=pluginCallback)=>{
   const verifier=randomBytes(36).toString('base64url')
   const query=new URLSearchParams({client_id,redirect_uri,resource,response_type:'code',scope:'studio.review offline_access',
    state:'test-run',code_challenge_method:'S256',code_challenge:createHash('sha256').update(verifier).digest('base64url')})
@@ -53,8 +53,8 @@ function setup(){
   const decide=(decision='approve',user=owner)=>form('/plugin/authorize',{handle,decision},{'oai-authenticated-user-id':user,Origin:site,Cookie:cookie})
   return {decide,verifier}
  }
- const login=async(owner='demoA')=>{
-  const {decide,verifier}=await flow(owner)
+ const login=async(owner='demoA',redirect_uri=pluginCallback)=>{
+  const {decide,verifier}=await flow(owner,redirect_uri)
   const ok=await decide()
   assert.equal(ok.status,303)
   const callback=new URL(ok.headers.get('location'))
@@ -86,6 +86,11 @@ test('the public directory entry advertises one registered PKCE client flow and 
  assert.equal(protectedResource.resource,resource)
  assert.deepEqual(protectedResource.authorization_servers,[site])
  assert.deepEqual(protectedResource.scopes_supported,['studio.review'])
+})
+test('the directory callback completes the same PKCE flow as the shared callback',async()=>{
+ const {login,api}=setup()
+ const grant=await login('demoA',pluginDirectoryCallback)
+ assert.equal((await api(grant.access_token,'tools/list')).status,200)
 })
 test('consent can be declined and is tied to the Site account',async()=>{
  const {flow}=setup()
@@ -132,4 +137,51 @@ test('grant expiry applies independently of the next cleanup visit',async()=>{
  assert.equal(await store.get('transaction:test'),null)
  await sweepPluginStorage(bucket)
  assert.equal(await bucket.get(obj.key),null)
+})
+
+test('Only the authorized directory client can pair a single active review and never chooses between tabs',async()=>{
+ const {env,api,login}=setup()
+ const a=await login('producer-a'),b=await login('producer-b')
+ const app=async(path,data)=>route(new Request(site+path,{method:'POST',headers:{
+  Origin:site,'oai-authenticated-user-id':'producer-a','Content-Type':'application/json'
+ },body:JSON.stringify(data)}),env)
+ const packet={
+  doc:{clips:[],slices:[],length:5},wave:'AQID',previews:[],
+  live:{mode:'target',position:0,playing:false,looping:false,range:null,selection:null,windows:[],pads:[],
+   mix:{volume:.7,muted:0,low:0,high:0}},
+  investigation:{assets:[{asset:'target',id:'demo',name:'Tide Pool',seconds:5,video:false},
+   {asset:'rebuild',id:'rebuild',name:'Layer',seconds:5,video:false}]}
+ }
+ const open=async openInChat=>{
+  const res=await app('/review/start',{...packet,investigation:{...packet.investigation,openInChat}})
+  assert.equal(res.status,200)
+  return (await res.json()).code
+ }
+ const read=async(token=a,args={})=>(await (await api(token.access_token,'tools/call',{name:'inspect_session',arguments:args})).json()).result
+ const manual=await open(false)
+ assert.equal((await read()).isError,true)
+ const first=await open(true)
+ assert.equal((await read(b)).isError,true)
+ assert.equal(JSON.parse((await read()).content[0].text).reviewCode,first)
+ assert.equal((await read(a,{offset:64})).isError,true)
+ assert.equal((await read(a,{code:manual})).isError,undefined)
+ const privateResult=await app('/mcp',{method:'tools/call',id:2,params:{name:'inspect_session',arguments:{}}})
+ assert.equal((await privateResult.json()).result.isError,true)
+ const second=await open(true)
+ const multiple=await read()
+ assert.equal(multiple.isError,true)
+ assert.match(multiple.content[0].text,/Several reviews/)
+ for(const code of [first,second]){
+  assert.ok(!multiple.content[0].text.includes(code))
+  assert.equal((await read(a,{code})).isError,undefined)
+ }
+ await app('/review/stop',{code:second})
+ assert.equal(JSON.parse((await read()).content[0].text).reviewCode,first)
+ const key='review/'+first+'/state'
+ const original=await (await env.BUCKET.get(key)).json()
+ await env.BUCKET.put(key,JSON.stringify({...original,updatedAt:Date.now()-20000}))
+ assert.equal((await read()).isError,true)
+ await app('/review/stop',{code:first})
+ assert.equal((await read()).isError,true)
+ assert.equal([...env.BUCKET.data.keys()].some(k=>k.startsWith('connections/v1/active/')),false)
 })

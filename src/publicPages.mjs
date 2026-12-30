@@ -23,7 +23,7 @@ function publicStudioPage(path){
  if(path==='/about')content=`
   <p class="intro">Find where a sample enters a song, hear the cut and follow it through the arrangement.</p>
   <h2 id="guide">Try a project</h2>
-  <p>${tidePool}, then choose <strong>File → Open project</strong> in the studio. The 14-second mix has six cuts from three original sound effects. In <strong>Trace</strong>, listen for the two sounds that overlap at nine seconds.</p>
+  <p>${tidePool}, then choose <strong>File → Open project</strong> in the studio. The 14-second mix has six cuts from three original sound effects. In <strong>Trace</strong>, listen for the two sounds that overlap at nine seconds. <a href="https://terminallylazy.github.io/sample-sniffer-studio/">Watch the walkthrough</a>.</p>
   <h2>Check what you hear</h2>
   <p>Drop a song into <strong>Sniff</strong> and choose <strong>Analyze</strong>. The browser checks for repeated phrases and compares the sound with catalog fingerprints. Add a reference recording for a direct comparison. Follow each source in <strong>Trace</strong> and listen to the original, the transformed cut and what remains underneath.</p>
   <h2>Review with ChatGPT</h2>
@@ -37,7 +37,7 @@ function publicStudioPage(path){
   <ol>
    <li>For a loaded project, choose <strong>File → ChatGPT review</strong>. You can also open <strong>Evidence → ChatGPT review</strong> and expand <strong>Live ChatGPT review</strong>. For a new scan, use the arrow beside <strong>Analyze</strong>, select <strong>Investigator → Astra in ChatGPT</strong> and choose <strong>Analyze for ChatGPT</strong>.</li>
    <li>Read <a href="/privacy#live">what the review shares</a>. Choose <strong>Start live review</strong> and keep the studio tab open.</li>
-   <li>Choose <strong>Copy request</strong>, then <strong>Open ChatGPT</strong>. Send the request in a chat with Sample Sniffer enabled. Its private review ID matches the session to the same signed-in account.</li>
+   <li>Choose <strong>Open ChatGPT</strong>. With Sample Sniffer enabled, ask “Trace my open review.” The directory plugin can find one active review on the same signed-in account. If you have several open, or want to include your original question, use <strong>Copy request</strong> and paste it in the chat. This includes the private review ID.</li>
    <li>Return to the studio to preview proposed edits. Choose <strong>Apply to my arrangement</strong> only for changes you want.</li>
   </ol>
   <h2>Stop sharing</h2>
@@ -59,7 +59,7 @@ function publicStudioPage(path){
   <p>Sign in to the Site to approve ChatGPT’s access to reviews. The studio never handles your password or API key. ChatGPT Sites stores a pseudonymous account identifier, encrypted authorization data and grant details to check access. ${connection} The Site removes expired grant data in batches on later visits.</p>
   <p>Connecting alone shares no project. ${revoke}</p>
   <h2 id="live">Live ChatGPT review</h2>
-  <p><strong>Start live review</strong> creates a separate temporary session on ChatGPT Sites. The plugin needs your private review ID and approval from the same signed-in account. The browser saves the ID and expiry for cleanup.</p>
+  <p><strong>Start live review</strong> creates a separate temporary session on ChatGPT Sites. The directory plugin can find a single active review after approval from the same signed-in account. A temporary index pairs that account with a private review ID. With several reviews open, you choose one by copying its request. Other clients need the ID even for one review. The browser saves the ID and expiry for cleanup.</p>
   <p>The Site stores track and reference names, source links, timing, waveforms, measurements, leads, short audio previews and playback state. Through the plugin, ChatGPT can read that material, control playback and the mixer, request comparisons and propose edits. With public archive searches on, ChatGPT can ask the studio to search Wikimedia Commons and Internet Archive and add eligible reference recordings. The session also holds requests, results, activity and proposals.</p>
   <p>ChatGPT can request up to 12 seconds of audio and four video frames per window. Repeated requests can cover a whole recording. Check for private voices, images and file names before sharing.</p>
   <h2>Ending access</h2>

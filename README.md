@@ -8,7 +8,9 @@ Track samples from source recordings to their placements in a song. Compare the 
 
 The browser studio is free. Open it on a computer, download [Tide Pool](https://sample-sniffer-studio.terminallylazy.chatgpt.site/Tide-Pool.sniff) and use **File → Open project**. Open **Trace** to see six cuts from three original sound effects. Listen for the two sources at nine seconds.
 
-**File → ChatGPT review** lets you save paired excerpts or copy the timing guide. For a live review, enable Sample Sniffer in ChatGPT when available and use the same account to sign in to the Site. OpenAI controls plugin and model availability. The browser studio works independently of directory approval.
+**File → ChatGPT review** lets you save paired excerpts or copy the timing guide. For a live review, enable Sample Sniffer in ChatGPT when available and use the same account to sign in to the Site. Choose **Start live review**, keep the tab open and ask “Trace my open review.” If you have several reviews open, use **Copy request** in the tab you want. Sharing ends after 30 minutes or when you stop it. Browser analysis can run longer.
+
+[Watch the Tide Pool walkthrough](https://terminallylazy.github.io/sample-sniffer-studio/). It uses GPT-6.3 Astra in a Codex development preview. On the Site, the browser runs the analysis and you choose the model in ChatGPT. Plugin and model availability depend on your account. The browser studio works independently of directory approval.
 
 ## Investigate in the browser
 
@@ -24,7 +26,9 @@ Browser investigations run measured audio tools. GPT-6.3 Astra is a separate opt
 
 ## Run from a clone
 
-With Node.js 22.13 or later, run `npm run dev` in the repository root and visit [the local studio](http://127.0.0.1:3000). To run the two optional models from a clone, follow the [browser tools build instructions](tools/browser-stems/README.md) to populate `dist/models/`. The deployed Site serves these files automatically. For Astra on a Mac, run `npm run build` and open **Start Sample Sniffer.command**. The smaller **Connect Sample Sniffer.command** in the helper ZIP only connects to the hosted studio.
+With Node.js 22.13 or later, run `npm ci` and `npm run dev` in the repository root and visit [the local studio](http://127.0.0.1:3000). To run the two optional models from a clone, follow the [browser tools build instructions](tools/browser-stems/README.md) to populate `dist/models/`. The deployed Site serves these files automatically. For Astra on a Mac, run `npm run build` and open **Start Sample Sniffer.command**. The smaller **Connect Sample Sniffer.command** in the helper ZIP only connects to the hosted studio.
+
+Run `npm test` for the studio checks. Run `npm run plugin` to validate the [plugin source](plugin/sample-sniffer) and build the submission ZIP in `dist/`. It points to the hosted studio. Publishing on a different domain requires your own Site configuration, storage and OAuth registration. The ZIP contains no credentials or private installation identifiers.
 
 The studio opens on **Sniff**. Drop a song here or use **File → Import song**. When you drop several files together, the first is the target and the rest are references. A crate can reopen your last song. Open **?** for a searchable guide to the studio and its shortcuts.
 

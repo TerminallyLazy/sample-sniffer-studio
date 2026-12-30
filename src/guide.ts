@@ -9,7 +9,7 @@ const studioGuide=[
  {name:'Astra & Sniff',icon:'Sparkles',title:'Analysis options',intro:'Open the arrow beside Analyze.',steps:[
   ['Investigate in this browser','Try “What plays under the voice at 0:36?” The browser investigator uses MiniLM to choose sound checks. It reports measurements and keeps the question and audio on this device.'],
   ['Look for originals','<b>Check public archives</b> verifies Library of Congress matches and searches Commons and Internet Archive by public fingerprint title. <b>Search Crates</b> adds saved recordings for this run.'],
-  ['Review in ChatGPT','On the Site, select <b>Astra in ChatGPT</b> for a new scan or <b>File → ChatGPT review</b> for a project. Start a live review and paste the request into ChatGPT with Sample Sniffer enabled. Choose Astra if your account offers it.'],
+  ['Review in ChatGPT','On the Site, select <b>Astra in ChatGPT</b> for a new scan or <b>File → ChatGPT review</b> for a project. Start a live review, then ask Sample Sniffer in ChatGPT to trace your open review. With several tabs, use <b>Copy request</b>. Choose Astra if your account offers it.'],
   ['Use GPT-6.3 Astra on a Mac','Select <b>GPT-6.3 Astra · Mac</b> under Investigator. This needs the helper and your own Codex sign-in with Astra access.'],
   ['Read the result','<b>Audio needed</b> means a citation lacks a recording. <b>Approx.</b> marks an interval measured from frequency changes near a waveform match. Use <b>Checked at</b> to inspect the pair behind a note.'],
   ['Set the time limit','Choose a duration here or in <b>Sources &amp; tools → Tools</b>. This browser remembers it. The default is <b>No time limit</b>.'],

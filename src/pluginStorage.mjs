@@ -5,6 +5,8 @@ const grantPrefix='connections/v1/'
 const pluginClientId='sample-sniffer-chatgpt'
 const pluginScope='studio.review'
 const pluginCallback='https://chatgpt.com/connector_platform_oauth_redirect'
+// The publisher dashboard also assigns a fixed callback for this connector.
+const pluginDirectoryCallback='https://chatgpt.com/connector/oauth/dAc4fkNplbwX'
 const pluginOrigin='https://sample-sniffer-studio.terminallylazy.chatgpt.site'
 const pluginResource=pluginOrigin+'/plugin/mcp'
 
@@ -12,7 +14,7 @@ const pluginResource=pluginOrigin+'/plugin/mcp'
 // provider enforces authorization code + PKCE, audience, scopes and expiry.
 const registeredPluginClient={
  clientId:pluginClientId,clientName:'ChatGPT',clientUri:'https://chatgpt.com/',
- redirectUris:[pluginCallback],responseTypes:['code'],grantTypes:['authorization_code','refresh_token'],
+ redirectUris:[pluginCallback,pluginDirectoryCallback],responseTypes:['code'],grantTypes:['authorization_code','refresh_token'],
  tokenEndpointAuthMethod:'none',authMethodExplicit:true
 }
 function pluginStorage(bucket){
