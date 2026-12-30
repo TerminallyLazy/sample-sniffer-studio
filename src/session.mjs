@@ -821,8 +821,12 @@ async function rpc(req,bucket,user,securitySchemes=null){
  else return json({jsonrpc:'2.0',id,error:{code:-32601,message:'Method not found'}})
  return json({jsonrpc:'2.0',id,result})
 }
-export async function route(req,env){
- const u=new URL(req.url),bucket=env.BUCKET,user=req.headers.get('oai-authenticated-user-id')
+export async function route(req,env,exampleUser=null){
+ const u=new URL(req.url),bucket=env.BUCKET,user=exampleUser||req.headers.get('oai-authenticated-user-id')
+ if(exampleUser){
+  if(!u.pathname.startsWith('/demo/review/')||!examplePrincipal(exampleUser))return json({error:'Forbidden'},403)
+  u.pathname=u.pathname.slice(5)
+ }
  if(req.method!=='POST')return json({error:'Use POST.'},405)
  try{
   if(u.pathname==='/mcp'){
@@ -837,6 +841,7 @@ export async function route(req,env){
   const {code,doc,previews,wave,live,investigation,id,result}=JSON.parse(raw)
   if(u.pathname==='/review/start'){
    const assets=investigation===undefined?null:investigationAssets(investigation?.assets)
+   if(exampleUser)checkExampleAssets(assets,investigation,doc)
    if(assets&&!live)fail('Investigation requires explicit live control.')
    const max=assets?4096:24
    if(!doc||!inRange(doc.length,0,86400)||!Array.isArray(doc.clips)||doc.clips.length>max||!doc.clips.every(c=>safeId(c.id))||!Array.isArray(doc.slices)||doc.slices.length>max||!doc.slices.every(s=>safeId(s.id)))fail('Invalid session.')

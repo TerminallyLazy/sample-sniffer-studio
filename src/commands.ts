@@ -146,5 +146,6 @@ installStudioDrop()
 wireRecordCarry()
 device='sniff'
 install(empty())
-restoreStudioSong()
+if(typeof studioExample!=='undefined')studioExample.open()
+else restoreStudioSong()
 requestAnimationFrame(paint)

@@ -71,6 +71,7 @@ function bindStudioSelection(root:HTMLElement,role:StudioRole){
  }
 }
 function chooseStudioTrack(role:StudioRole='song'){
+ if(typeof studioExample!=='undefined')return notify('This demo uses Tide Pool only.')
  if(linkBlocked())return notify(linkBlocked())
  ++intakeRevision
  if(!p.target.pcm.length)role='song'
@@ -91,6 +92,7 @@ function promoteReference(id:string){
  if(a&&!linkBlocked())return openStudioRecordings([{asset:a,title:a.name}],'song','sniff',false,true)
 }
 function receiveStudioLink(link:CrateTrack,role:StudioRole,astraRequest=''){
+ if(typeof studioExample!=='undefined')return notify('This demo uses Tide Pool only.')
  if(linkBlocked())return notify(linkBlocked())
  ++intakeRevision
  const c=crateView(),added=insertCrateTracks(c,[link])
@@ -105,6 +107,7 @@ function receiveStudioLink(link:CrateTrack,role:StudioRole,astraRequest=''){
  return loadStudioItem({link:first,title:first.title},role)
 }
 function receiveStudioFiles(files:File[],role:StudioRole){
+ if(typeof studioExample!=='undefined')return notify('This demo uses Tide Pool only.')
  if(!files.length)return
  if(linkBlocked())return notify(linkBlocked())
  ++intakeRevision

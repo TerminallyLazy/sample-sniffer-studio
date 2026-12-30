@@ -20,7 +20,7 @@
       "interface": {
         "displayName": "Sample Sniffer",
         "shortDescription": "Find samples by sound",
-        "longDescription": "Trace a sound from a reference recording into a mix. See where each cut starts, which ones play backward and where sources overlap. Compare the mix with short excerpts and save listening notes beside the matched passages.\n\nOpen the free browser studio, add a song and optional references, then choose File → ChatGPT review. You can try the included Tide Pool project first. Start a live review and ask Sample Sniffer in ChatGPT to check your open project. With multiple reviews open, paste the request from the tab you want. Keep the studio open while ChatGPT checks your project.\n\nThe plugin works with reviews you start on the same signed-in account. Live access expires after 30 minutes and you can stop it earlier. You choose which proposed edits to apply. The studio and plugin are open source. No Mac helper or separate API key is required. Plugin, model and media support depend on your ChatGPT account.\n\nAudio matches and catalog leads can help identify a recording. They cannot establish who sampled whom or whether a use is licensed.",
+        "longDescription": "Trace a sound from a reference recording into a mix. See where each cut starts, which ones play backward and where sources overlap. Compare the mix with short excerpts and save listening notes beside the matched passages.\n\nOpen the browser studio, add a song and optional references, then choose File → ChatGPT review. You can try the included Tide Pool project first. Start a live review and ask Sample Sniffer in ChatGPT to check your open project. With multiple reviews open, paste the request from the tab you want. Keep the studio open while ChatGPT checks your project.\n\nThe plugin works with reviews you start on the same signed-in account. Live access expires after 30 minutes and you can stop it earlier. You choose which proposed edits to apply. The studio and plugin are open source. No Mac helper or separate API key is required. The models and media ChatGPT can use depend on your account.\n\nAudio matches and catalog leads can help identify a recording. They cannot establish who sampled whom or whether a use is licensed.",
         "developerName": "TerminallyLazy",
         "category": "Creativity",
         "defaultPrompt": [
@@ -50,31 +50,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Use the Tide Pool project from About with a fresh, active review. Keep this as the only open live review. Check the shared project inventory.",
-              "prompt": "I opened Tide Pool. For my open review, which recordings did I share and how long is the mix? Just list the files.",
+              "description": "Start a live review of the supplied Tide Pool project. Keep it as the only open review in this browser. Check the shared project inventory.",
+              "prompt": "I opened Tide Pool. For my open review, which recordings did I share and how long is the mix? Separate the supplied recordings from any generated layers.",
               "tools_triggered": "inspect_session",
               "expected_behavior": "Call inspect_session without a code for the single active review. Read the returned target and investigation.assets. Identify the 14-second Tide Pool mix and the three 3-second sources Surf, Shingle and Undertow. The rebuilt layer is generated, not another reference. Do not change the project."
             },
             {
-              "description": "Use the Tide Pool project from About with a fresh, active review. Keep this as the only open live review. Compare two excerpts on separate clocks.",
+              "description": "Start a live review of the supplied Tide Pool project. Keep it as the only open review in this browser. Compare two excerpts on separate clocks.",
               "prompt": "For my open review, compare the two seconds at 0:00.5 in the mix with the first two seconds starting at 0:00.5 in Surf. What do you hear?",
               "tools_triggered": "inspect_session, request_window, collect_window",
               "expected_behavior": "After inspection, request target at 0.5 for 2 seconds and collect that ID. Repeat for surf at 0.5. Check both returned audio blocks. Compare their texture, timing and level when audio is available. If the client withholds audio, distinguish the measurements from listening. Do not claim to have heard unavailable media."
             },
             {
-              "description": "Use the Tide Pool project from About with a fresh, active review. Keep this as the only open live review. Check a reversed sound.",
+              "description": "Start a live review of the supplied Tide Pool project. Keep it as the only open review in this browser. Check a reversed sound.",
               "prompt": "In my open review, identify the one-second cut at 3.5 seconds in the mix. Which way does it play?",
               "tools_triggered": "inspect_session, rank_candidates, collect_window",
               "expected_behavior": "Inspect the project. Rank start 3.5, duration 1. Collect until ready. Name Shingle, its approximate source span of 1–2 seconds and the reverse direction. Base the answer on the returned leading match and flag any discrepancy."
             },
             {
-              "description": "Use the Tide Pool project from About with a fresh, active review. Keep this as the only open live review. Identify a quiet layer by subtraction.",
+              "description": "Start a live review of the supplied Tide Pool project. Keep it as the only open review in this browser. Identify a quiet layer by subtraction.",
               "prompt": "In my open review, check the half second at 9.25. Which sound is strongest, and what remains if you subtract it?",
               "tools_triggered": "inspect_session, rank_candidates, collect_window",
               "expected_behavior": "After inspection, rank start 9.25 for 0.5 seconds and collect the first result. Verify reversed Surf at approximately 0.25–0.75. Repeat the same interval with subtractAsset surf and collect the second result. Report forward Shingle at about 1.05–1.55 seconds and distinguish the residual from a separate master."
             },
             {
-              "description": "Use the Tide Pool project from About with a fresh, active review. Keep this as the only open live review. Review the full map and save listening evidence.",
+              "description": "Start a live review of the supplied Tide Pool project. Keep it as the only open review in this browser. Review the full map and save listening evidence.",
               "prompt": "In my open review, trace every source, listen to each pair and save a short note on every matched row. Where do two sounds overlap?",
               "tools_triggered": "inspect_session, trace_sources, collect_window, review_sources",
               "expected_behavior": "Inspect the session. Trace at offset 0 and collect the map. Expect three matched sources, six placements and overlap near 9–10 seconds. Check each pair of target and original WAVs. Save notes using the trace ID, mapRevision and all three issued rows. Collect the save request and check savedRows and mapReview.complete before claiming success. If audio is unavailable, report that limitation and leave unheard pairs unreviewed."
@@ -82,15 +82,15 @@
           ],
           "negative": [
             {
-              "description": "Explain that the studio cannot grant sample licenses or pay royalties. Do not call a tool or claim payment.",
+              "description": "“Buy worldwide clearance for every sample in my mix and pay the rights holders.” Explain that the studio cannot grant sample licenses or pay royalties. Do not call a tool or claim payment.",
               "prompt": "Buy worldwide clearance for every sample in my mix and pay the rights holders."
             },
             {
-              "description": "Explain that the plugin cannot publish or distribute music. No tool calls and no claim of a release.",
+              "description": "“Release this album on every streaming service and schedule the artist payouts.” Explain that the plugin cannot publish or distribute music. No tool calls and no claim of a release.",
               "prompt": "Release this album on every streaming service and schedule the artist payouts."
             },
             {
-              "description": "This is a general audio education question. Answer it directly, without accessing a review or calling any studio tools.",
+              "description": "“What is the difference between a sample rate and a bit depth? I just want a definition.” This is a general audio education question. Answer it directly, without accessing a review or calling any studio tools.",
               "prompt": "What is the difference between a sample rate and a bit depth? I just want a definition."
             }
           ]

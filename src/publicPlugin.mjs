@@ -25,7 +25,7 @@ function pluginSignIn(url){
  return new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}})
 }
 async function pluginConsent(request,env){
- const url=new URL(request.url),owner=request.headers.get('oai-authenticated-user-id')
+ const url=new URL(request.url),owner=env.EXAMPLE_OWNER||request.headers.get('oai-authenticated-user-id')
  const oauth=env.OAUTH_PROVIDER
  if(!['/plugin/authorize','/plugin/connections'].includes(url.pathname))return pluginHTTP('Not found.',404)
  if(!['GET','POST'].includes(request.method))return pluginHTTP('Use GET or POST.',405)
@@ -41,7 +41,7 @@ async function pluginConsent(request,env){
    for(const item of items)await oauth.revokeGrant(item.id,userId)
    return new Response(null,{status:303,headers:{Location:pluginOrigin+'/plugin/connections','Cache-Control':'private, no-store'}})
   }
-  return pluginPage('ChatGPT connection',items.length?
+  return pluginPage(env.EXAMPLE_OWNER?'Tide Pool connection':'ChatGPT connection',items.length?
    '<p>ChatGPT can access live reviews that you share with this account. Disconnecting stops the public plugin from requesting more data. End an open review in the studio to delete its excerpts.</p><form method="post"><button name="decision" value="remove">Disconnect ChatGPT</button></form>':
    '<p>You’re signed in. Enable Sample Sniffer in ChatGPT to connect, or return to your studio tab and choose Check again.</p><p><a href="/">Open studio</a></p>')
  }
@@ -53,10 +53,11 @@ async function pluginConsent(request,env){
   if(!owner)return pluginSignIn(url)
   const details=await oauth.describeConsent(auth)
   const consent=await oauth.beginConsent({...auth,studioOwner:await pluginOwnerId(owner)})
-  return pluginPage('Connect '+pluginEscape(details.clientName)+'?',
+  return pluginPage(env.EXAMPLE_OWNER?'Connect the Tide Pool demo?':'Connect '+pluginEscape(details.clientName)+'?',
+   (env.EXAMPLE_OWNER?'<p>Only this example is available. <a href="/demo/studio">Return to the demo</a> to sign out.</p>':'')+
    '<p>Allow ChatGPT to find and use a live review you start under this account. It can inspect track names and timing, request audio clips and video frames, control playback and propose edits. You decide which edits to apply.</p>'+
    '<p>Each review lasts 30 minutes. If more than one is open, you choose which one to share by copying its request. You can end it at any time. Connecting alone sends no recordings.</p>'+
-   '<small>Access goes to <strong>'+pluginEscape(details.redirectHost)+'</strong> for up to 7 days. You can disconnect in the studio.</small>'+
+   '<small>Access goes to <strong>'+pluginEscape(details.redirectHost)+'</strong> '+(env.EXAMPLE_OWNER?'until this demo ends, up to two hours.':'for up to 7 days. You can disconnect in the studio.')+'</small>'+
    '<form method="post" action="/plugin/authorize"><input type="hidden" name="handle" value="'+pluginEscape(consent.handle)+'">'+
    '<button name="decision" value="deny">Cancel</button><button name="decision" value="approve">Connect</button></form>',consent.headers)
  }
@@ -82,6 +83,7 @@ const publicPluginAuth=new StudioOAuthProvider({
  apiHandler:{async fetch(request,env,ctx){
   if(request.method!=='POST')return pluginHTTP('Use POST.',405)
   if(!ctx.props?.owner||ctx.auth?.clientId!==pluginClientId)return pluginHTTP('Connect Sample Sniffer in ChatGPT.',401)
+  if(examplePrincipal(ctx.props.owner)&&!await exampleActive(env,ctx.props.owner))return pluginHTTP('This demo has ended.',401)
   return rpc(request,env.BUCKET,ctx.props.owner,[{type:'oauth2',scopes:[pluginScope]}])
  }}
 })
@@ -94,7 +96,9 @@ async function publicPluginRequest(request,env,ctx){
  try{
   // Every request has its own helpers and verified OAuth context. Never reuse
   // the account signed into the calling browser for a plugin tools/call.
-  return await publicPluginAuth.fetch(request,{BUCKET:env.BUCKET,OAUTH_KV:pluginStorage(env.BUCKET)},
+  const interactive=url.pathname==='/plugin/authorize'||url.pathname==='/plugin/connections'
+  const EXAMPLE_OWNER=interactive?await exampleOwner(request,env):null
+  return await publicPluginAuth.fetch(request,{BUCKET:env.BUCKET,OAUTH_KV:pluginStorage(env.BUCKET),EXAMPLE_OWNER,SNIFFER_DEMO_DIGEST:env.SNIFFER_DEMO_DIGEST},
     {waitUntil:work=>ctx?.waitUntil?.(work)})
  }catch(err){
   if(err?.redirectTo&&new URL(err.redirectTo).origin==='https://chatgpt.com')

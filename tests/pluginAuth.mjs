@@ -6,9 +6,9 @@ import {pluginAuthSource} from '../scripts/plugin-auth.mjs'
 import {route} from '../src/session.mjs'
 
 const input=name=>readFileSync(new URL('../src/'+name+'.mjs',import.meta.url),'utf8').replace(/^export /gm,'')
-const {pluginOrigin:site,pluginClientId:client_id,pluginCallback,pluginDirectoryCallback,pluginResource:resource,publicPluginRequest,pluginStorage,sweepPluginStorage}=
- Function(pluginAuthSource()+['session','pluginStorage','publicPlugin'].map(input).join('\n')+
- ';return {pluginOrigin,pluginClientId,pluginCallback,pluginDirectoryCallback,pluginResource,publicPluginRequest,pluginStorage,sweepPluginStorage}')()
+const {pluginOrigin:site,pluginClientId:client_id,pluginCallback,pluginDirectoryCallback,pluginResource:resource,publicPluginRequest,pluginStorage,sweepPluginStorage,reviewerRequest}=
+ Function(pluginAuthSource()+['session','pluginStorage','reviewerAccess','publicPlugin'].map(input).join('\n')+
+ ';return {pluginOrigin,pluginClientId,pluginCallback,pluginDirectoryCallback,pluginResource,publicPluginRequest,pluginStorage,sweepPluginStorage,reviewerRequest}')()
 
 // Only bucket operations are in memory. The real provider issues, verifies,
 // refreshes and revokes each dedicated test grant, without a network request.
@@ -35,12 +35,12 @@ function setup(){
  const api=async(access,method,params={})=>send('/plugin/mcp',{method:'POST',headers:{
    'Content-Type':'application/json',...(access&&{Authorization:'Bearer '+access})},
    body:JSON.stringify({jsonrpc:'2.0',method,id:1,params})})
- const flow=async(owner='demoA',redirect_uri=pluginCallback)=>{
+ const flow=async(owner='demoA',redirect_uri=pluginCallback,example='')=>{
   const verifier=randomBytes(36).toString('base64url')
   const query=new URLSearchParams({client_id,redirect_uri,resource,response_type:'code',scope:'studio.review offline_access',
    state:'test-run',code_challenge_method:'S256',code_challenge:createHash('sha256').update(verifier).digest('base64url')})
   const path='/plugin/authorize?'+query
-  const headers={'oai-authenticated-user-id':owner}
+  const headers={'oai-authenticated-user-id':owner,...(example&&{Cookie:example})}
   const sign=await send(path)
   assert.equal(sign.status,302)
   assert.equal(new URL(sign.headers.get('location')).searchParams.get('return_to'),path)
@@ -48,13 +48,14 @@ function setup(){
   assert.equal(consent.status,200)
   const html=await consent.text()
   assert.match(html,/chatgpt\.com/)
+  if(example)assert.match(html,/Connect the Tide Pool demo/)
   const handle=html.match(/name="handle" value="([^"]+)"/)[1]
   const cookie=consent.headers.get('set-cookie').split(';')[0]
-  const decide=(decision='approve',user=owner)=>form('/plugin/authorize',{handle,decision},{'oai-authenticated-user-id':user,Origin:site,Cookie:cookie})
+  const decide=(decision='approve',user=owner)=>form('/plugin/authorize',{handle,decision},{'oai-authenticated-user-id':user,Origin:site,Cookie:[cookie,example].filter(Boolean).join('; ')})
   return {decide,verifier}
  }
- const login=async(owner='demoA',redirect_uri=pluginCallback)=>{
-  const {decide,verifier}=await flow(owner,redirect_uri)
+ const login=async(owner='demoA',redirect_uri=pluginCallback,example='')=>{
+  const {decide,verifier}=await flow(owner,redirect_uri,example)
   const ok=await decide()
   assert.equal(ok.status,303)
   const callback=new URL(ok.headers.get('location'))
@@ -184,4 +185,59 @@ test('Only the authorized directory client can pair a single active review and n
  await app('/review/stop',{code:first})
  assert.equal((await read()).isError,true)
  assert.equal([...env.BUCKET.data.keys()].some(k=>k.startsWith('connections/v1/active/')),false)
+})
+
+test('Directory reviewers share only Tide Pool and signing out ends only that demo',async()=>{
+ const {env,api,login}=setup()
+ const username='example-test',password=randomBytes(32).toString('base64url')
+ const demo=(path,init={})=>reviewerRequest(new Request(site+'/demo'+path,init),env)
+ const form=(path,data,headers={})=>demo(path,{method:'POST',headers:{Origin:site,...headers},body:new URLSearchParams(data)})
+ assert.equal((await demo('')).status,404)
+ env.SNIFFER_DEMO_DIGEST=createHash('sha256').update('sample-sniffer/plugin/v1/example-login/'+username+'\n'+password).digest('hex')
+ assert.equal((await demo('')).status,200)
+ assert.equal((await form('',{username,password:''})).status,401)
+ const open=async()=>{
+  const start=await form('',{username,password})
+  assert.equal(start.status,303)
+  assert.equal(start.headers.get('Location'),site+'/demo/studio')
+  const raw=start.headers.get('Set-Cookie')
+  for(const attribute of ['Secure','HttpOnly','SameSite=Lax','Path=/','Max-Age=7200'])assert.ok(raw.includes(attribute))
+  return raw.split(';')[0]
+ }
+ const first=await open(),second=await open()
+ assert.notEqual(first,second)
+ const headers={'oai-authenticated-user-id':'ordinary-user'}
+ const access=async Cookie=>(await demo('/review/access',{headers:{...headers,Cookie}})).json()
+ assert.equal((await access('')).signedIn,false)
+ const regular=await login('ordinary-user')
+ const grant=await login('ordinary-user',pluginDirectoryCallback,first)
+ const other=await login('ordinary-user',pluginDirectoryCallback,second)
+ const start=async data=>demo('/review/start',{method:'POST',headers:{...headers,Origin:site,Cookie:first,
+  'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const item=(asset,id,name,seconds)=>({asset,id,name,seconds,video:false})
+ const packet={doc:{clips:[],slices:[],length:14},wave:'AQID',previews:[],
+  live:{mode:'target',position:0,playing:false,looping:false,range:null,selection:null,windows:[],pads:[],
+   mix:{volume:.7,muted:0,low:0,high:0}},
+  investigation:{openInChat:true,assets:[item('target','tidepool','Tide Pool',14),item('surf','surf','Surf',3),
+   item('shingle','shingle','Shingle',3),item('undertow','undertow','Undertow',3),item('rebuild','rebuild','Rebuilt layer',14)]}}
+ assert.equal((await start({...packet,investigation:{...packet.investigation,onlineAudio:true}})).status,400)
+ assert.equal((await start({...packet,doc:{...packet.doc,length:42}})).status,400)
+ const started=await start(packet)
+ assert.equal(started.status,200)
+ const {code}=await started.json()
+ const inspect=async key=>(await (await api(key.access_token,'tools/call',{name:'inspect_session',arguments:{code}})).json()).result
+ assert.equal((await inspect(regular)).isError,true)
+ assert.equal((await inspect(other)).isError,true)
+ assert.equal(JSON.parse((await inspect(grant)).content[0].text).length,14)
+ assert.equal((await form('/logout',{},{Cookie:first})).status,303)
+ assert.equal((await access(first)).signedIn,false)
+ assert.equal((await access(second)).signedIn,true)
+ assert.ok([...env.BUCKET.data.keys()].every(k=>!k.includes(code)))
+ assert.equal((await api(grant.access_token,'tools/list')).status,401)
+ assert.equal((await api(other.access_token,'tools/list')).status,200)
+ assert.equal((await api(regular.access_token,'tools/list')).status,200)
+ env.SNIFFER_DEMO_DIGEST=randomBytes(32).toString('hex')
+ assert.equal((await access(second)).signedIn,false)
+ assert.equal((await api(other.access_token,'tools/list')).status,401)
+ assert.equal((await api(regular.access_token,'tools/list')).status,200)
 })

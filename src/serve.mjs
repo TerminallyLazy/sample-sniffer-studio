@@ -1,6 +1,7 @@
 export default {
   async fetch(request,env,ctx){
     const path=new URL(request.url).pathname
+    if(path==='/demo'||path.startsWith('/demo/'))return reviewerRequest(request,env)
     if(publicPluginPaths.has(path))return publicPluginRequest(request,env,ctx)
     if(path==='/review/access'&&request.method==='GET'){
       return Response.json({signedIn:!!request.headers.get('oai-authenticated-user-id')},

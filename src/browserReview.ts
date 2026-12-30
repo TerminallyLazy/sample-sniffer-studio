@@ -90,7 +90,7 @@ function bindChatReview(directions='',online=false){
  const project=p,audio=p.target.pcm,refs=p.refs.map(a=>a.pcm)
  const current=()=>project===p&&audio===p.target.pcm&&refs.length===p.refs.length&&refs.every((pcm,i)=>pcm===p.refs[i].pcm)
  if(share){
-  let checking=false,verified=false
+  let checking=false,verified=false,waiting=null
   const check=async()=>{
    if(checking||!live.open||!share.isConnected||!dialog.open)return
    checking=true
@@ -99,7 +99,7 @@ function bindChatReview(directions='',online=false){
    account.textContent='Checking sign-in…'
    let error=false
    try{
-    const res=await fetch('/review/access',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000)})
+    const res=await fetch(typeof studioExample!=='undefined'?'/demo/review/access':'/review/access',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000)})
     if(!res.ok)throw Error()
     verified=(await res.json()).signedIn===true
    }catch{error=true}finally{checking=false}
@@ -113,9 +113,16 @@ function bindChatReview(directions='',online=false){
     share.disabled=reviewBusy
    }else{
     account.innerHTML=(error?'Review service unavailable.':verified?'Waiting for the scan to finish.':
+     typeof studioExample!=='undefined'?'<a href="/demo">Sign back in to the demo</a>':
      '<a href="/signin-with-chatgpt?return_to=%2Fplugin%2Fconnections" target="_blank" rel="noopener noreferrer">Sign in with ChatGPT ↗</a>')+
      ' <button class="btn compact" type="button" id="checkReviewAccount">Check again</button>'
     $('checkReviewAccount').onclick=check
+    // Opening the review panel during the initial source scan should not
+    // leave the primary action disabled after the map becomes available.
+    if(verified&&linkIndex.pending&&waiting!==linkIndex.done){
+     waiting=linkIndex.done
+     waiting.then(check)
+    }
    }
   }
   live.ontoggle=check

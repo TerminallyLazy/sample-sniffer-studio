@@ -44,8 +44,9 @@ function reviewPacket(investigating=false){
  }
  return {doc,wave:cv.toDataURL('image/png').split(',')[1],previews}
 }
+const reviewPath=action=>(typeof studioExample!=='undefined'?'/demo/review/':'/review/')+action
 async function reviewRequest(action,data){
- const r=await fetch('/review/'+action,{signal:AbortSignal.timeout(action==='poll'?12000:30000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const r=await fetch(reviewPath(action),{signal:AbortSignal.timeout(action==='poll'?12000:30000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
  if(!r.ok)throw Error(r.status===403?'Sign in to the Site with the ChatGPT account that has Sample Sniffer.':'Review service unavailable. Copy the report or try again.')
  return r.json()
 }
@@ -124,6 +125,11 @@ async function startInvestigation(onlineAudio=false,youtube=false,directions='',
  return startReview(true,onlineAudio,youtube,directions,openInChat)
 }
 async function startReview(investigating=false,onlineAudio=false,youtube=false,directions='',openInChat=false){
+ if(typeof studioExample!=='undefined'){
+  if(!studioExample.current()||!investigating||!openInChat)return notify('Reload Tide Pool and choose File → ChatGPT review.')
+  onlineAudio=false
+  youtube=false
+ }
  if(reviewBusy||reviewSession||!onReviewHost||typeof studioBridge!=='undefined'&&studioBridge.codexRunning)return
  reviewBusy=true
  try{
@@ -366,7 +372,7 @@ window.addEventListener('pagehide',()=>{
  if(reviewSession){
    reviewSession.live=false;reviewSession.follow=false;reviewSession.stopping=true
    clearTimeout(pollTimer);clearTimeout(followTimer)
-   navigator.sendBeacon('/review/stop',new Blob([JSON.stringify({code:reviewSession.code})],{type:'application/json'}))
+   navigator.sendBeacon(reviewPath('stop'),new Blob([JSON.stringify({code:reviewSession.code})],{type:'application/json'}))
  }
 })
 

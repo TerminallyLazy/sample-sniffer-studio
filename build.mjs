@@ -51,7 +51,11 @@ if(process.argv.includes('--host')){
  const {pluginAuthSource}=await import('./scripts/plugin-auth.mjs')
  const calibration=fs.readFileSync('scripts/plugin-fixture.mjs','utf8').split('export async function pluginFixture')[0].replace(/^import .*$/gm,'').replace(/^export /gm,'')
  const example='function calibrationFile(){\n'+read('project.ts')+'\n'+calibration+'\nreturn serializeProject(calibrationProject())\n}\n'
- const plugin=pluginAuthSource()+['pluginStorage','publicPlugin','publicPages','reviewCleanup'].map(x=>read(x+'.mjs')).join('\n')+'\n'+example
+ const context=read('exampleContext.js')
+ new Function(context)
+ if(!output.includes('/* EXAMPLE CONTEXT */'))throw Error('Missing example startup hook')
+ const plugin=pluginAuthSource()+['pluginStorage','reviewerAccess','publicPlugin','publicPages','reviewCleanup'].map(x=>read(x+'.mjs')).join('\n')+'\n'+example+
+  'const exampleContext='+JSON.stringify(context)+';\n'
  const manifest=fs.readFileSync('.openai/hosting.json','utf8');
  fs.mkdirSync('dist/server',{recursive:true});
  fs.mkdirSync('dist/.openai',{recursive:true});
